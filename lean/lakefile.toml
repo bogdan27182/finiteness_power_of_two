@@ -1,0 +1,44 @@
+name = "even_power_digits"
+version = "0.1.0"
+defaultTargets = ["Paper"]
+
+[[lean_lib]]
+name = "AppendixCore"
+precompileModules = true
+
+[[lean_lib]]
+name = "SearchCore"
+precompileModules = true
+
+[[lean_lib]]
+name = "TableCore"
+precompileModules = true
+
+[[lean_lib]]
+name = "WeightCore"
+precompileModules = true
+
+[[lean_lib]]
+name = "SparseCore"
+precompileModules = true
+
+[[lean_lib]]
+name = "ExplicitCore"
+precompileModules = true
+
+[[lean_lib]]
+name = "EvenPowerDigits"
+roots = ["x_lemmas", "x_v4", "EvenPowerDigits"]
+
+[[lean_lib]]
+name = "Paper"
+roots = ["Paper"]
+
+[[lean_lib]]
+name = "ProofAudit"
+roots = ["AuditSupport", "AuditPaper"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"

@@ -1,0 +1,14 @@
+h=0 nodes=2 evaluations=3 last_position=2 max_partial_exponent=2
+h=1 nodes=6 evaluations=22 last_position=10 max_partial_exponent=42
+h=2 nodes=41 evaluations=98 last_position=13 max_partial_exponent=15625010
+h=3 nodes=186 evaluations=348 last_position=16 max_partial_exponent=3914062510
+h=4 nodes=709 evaluations=1442 last_position=20 max_partial_exponent=366214125010
+h=5 nodes=2857 evaluations=5641 last_position=24 max_partial_exponent=305419925062510
+h=6 nodes=11279 evaluations=22719 last_position=33 max_partial_exponent=191040283206312510
+h=7 nodes=45362 evaluations=90830 last_position=40 max_partial_exponent=279396810531713883812510
+h=8 nodes=181512 evaluations=362726 last_position=46 max_partial_exponent=21827965974845886328141625010
+h=9 nodes=725930 evaluations=1450559 last_position=49 max_partial_exponent=341060513221472520981079104750010
+h=10 nodes=2900546 evaluations=5798016 last_position=58 max_partial_exponent=56843785569164902009964086930687510
+h=11 nodes=11598355 evaluations=23191880 last_position=63 max_partial_exponent=83266735373399569655388593720731453125010
+h=12 nodes=46387056 evaluations=92784771 last_position=66 max_partial_exponent=347000206355119189538529694080399808601562510
+solutions: 0 1 2 5 10
