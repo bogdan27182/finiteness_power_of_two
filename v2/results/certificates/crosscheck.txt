@@ -1,3 +1,0 @@
-41875 translated affine and quadratic lifts checked for J=3 through 7.
-Exact Fourier masses, uniqueness and valuations checked for products of lengths 1 through 4.
-Both depth-40 examples checked.

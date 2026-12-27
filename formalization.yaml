@@ -1,0 +1,67 @@
+version: v0.4
+project:
+  name: Counting powers of two with few odd decimal digits
+  description: >-
+    For each fixed nonnegative integer K, all but o(X) positive steps a up
+    to X coprime to five have the following property. Uniformly in the
+    integer translation b and the natural multiplier m coprime to five,
+    at most O_K(X^0.497853) indices j between 1 and X have b+a*j positive
+    and m times 2^(b+a*j) with at most K odd decimal digits. This result
+    is unconditional. A second theorem proves the bound O_K(X^0.504513)
+    for the number of positive n up to X with at most K odd digits in 2^n,
+    conditional on explicit analytic bounds on shifted digit sums, Fourier
+    weights, slope classes and three correlations. Those hypotheses include
+    estimates at unbounded lengths. The external numerical comparisons
+    and their propagation to those hypotheses are outside the Lean proof.
+    Neither theorem establishes finiteness.
+  authors: ["Bogdan Dumitru"]
+  responsible_maintainers: ["Bogdan Dumitru"]
+  license: null  # Pending the author's license selection.
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11A63"]
+automation:
+  methods:
+    - method: agent
+      tool_setup: OpenAI Codex (GPT-6)
+      notes: >-
+        The author directed the project. Codex developed Lean proofs,
+        ported modules, drafted the challenge and documentation, and
+        ran mechanical checks. Generative AI also assisted in developing
+        and reviewing the arguments and writing the numerical programs.
+    - method: agent
+      tool_setup: Google Gemini
+      notes: >-
+        The author reported parallel mathematical exploration. The
+        precise version and attribution of individual ideas are unknown.
+review:
+  status: unchecked
+  notes: >-
+    No independent review of these two formal statements against the
+    final manuscript is claimed. Kernel checks address their formal validity.
+sources:
+  - title: Counting powers of two with few odd decimal digits (version 3 manuscript)
+    type: paper
+    authors: ["Bogdan Dumitru"]
+    relationship: formalizes
+    note: >-
+      Unpublished revision. Corollary 3.3 and the deduction of Theorem 1.1
+      conditional on the estimates from Sections 5 and 6. The analytic
+      inputs are grouped as described in README.md. The computational
+      supplement is v3/verification at f7b9662b53c0f50f90deddb691de022f4dad1528.
+  - title: Counting powers of two with few odd decimal digits (version 2)
+    type: paper
+    authors: ["Bogdan Dumitru"]
+    relationship: adapts
+    id: https://hexagonmath.org/2612.03265v2
+    note: The earlier preprint supplies the carry method used in the transfer.
+related_formalizations:
+  - id: https://github.com/bogdan27182/finiteness_power_of_two/tree/5f4f10bdcc48e3006305271946aec8530339a187
+    relationship: builds-on
+    note: Earlier Lean proof of the digit and carry bounds, ported to the module system.
+  - id: https://github.com/bogdan27182/finiteness_power_of_two/tree/f7b9662b53c0f50f90deddb691de022f4dad1528/v3/lean
+    relationship: adapts
+    note: >-
+      Ports the earlier development and adds a derivation using the
+      five-place third moment, the decimal alias bound and summable series.
+      The older alternative finite tests have no known witnesses here.

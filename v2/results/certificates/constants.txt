@@ -1,4 +1,0 @@
-0.56932346646957 < log_5(lambda) < 0.56932346646959
-C < 1.714895, C_upper * lambda^2 < 10.72
-exp(3 C_upper / lambda) < 7.83, C_upper * 7.83 * lambda^2 < 84
-0.56932344303902 < log_5(Lyapunov rate) < 0.56932344303903; C < 1.714895

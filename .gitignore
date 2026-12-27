@@ -1,28 +1,6 @@
-# Local builds
-/build/
 .lake/
 *.olean
-*.olean.*
 *.ilean
-*.ir
-*.o
-__pycache__/
-*.py[cod]
-.venv/
-
-# Editor and OS files
-.DS_Store
-*~
-*.swp
-.vscode/
-.idea/
-
-# Manuscript and private working files
-/paper/
-/collab/
-*.tex
-*.pdf
-*.aux
-*.out
-*.log
-*.zip
+*.trace
+.comparator/
+build/
