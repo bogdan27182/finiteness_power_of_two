@@ -27,9 +27,8 @@ theorem lift_nonneg (i : ℕ) (x : ℝ) : 0 ≤ liftAbs i x := by
   unfold liftAbs
   positivity
 
-theorem filter_bound (s : ℕ) (c : ℤ) (ξ : ZMod (5^s)) :
-    ‖transform s c ξ‖ ≤ liftAbs s ξ.val := by
-  have he : (2:ℂ)^s * transform s c ξ =
+theorem filter_identity (s : ℕ) (c : ℤ) (ξ : ZMod (5^s)) :
+    (2:ℂ)^s * transform s c ξ =
       ∑ v ∈ range (2^s), e (-(c:ℝ)*v/2^s) * digitProduct s ((ξ.val+5^s*v)/10^s) := by
     simp only [transform,fiber,sum_filter,digitProduct,mul_sum]
     rw [sum_comm]
@@ -48,6 +47,10 @@ theorem filter_bound (s : ℕ) (c : ℤ) (ξ : ZMod (5^s)) :
         rw [show (10:ℝ) = 2*5 by norm_num,mul_pow]
         field_simp
         ring
+
+theorem filter_bound (s : ℕ) (c : ℤ) (ξ : ZMod (5^s)) :
+    ‖transform s c ξ‖ ≤ liftAbs s ξ.val := by
+  have he := filter_identity s c ξ
   rw [liftAbs,le_div_iff₀ (by positivity),mul_comm]
   have hb := (congrArg norm he).le.trans (norm_sum_le _ _)
   simpa [norm_mul] using hb
@@ -107,7 +110,7 @@ theorem weight_sum (i j : ℕ) (x : ℝ) :
     residue_sum i _ (mod_product i x) (fun k => 5^j*k)
       (fun _ _ => Nat.ModEq.cancel_left_of_coprime h)
 
-private theorem split_range (a b : ℕ) (ha : 0 < a) (f : ℕ → ℝ) :
+theorem split_range {A : Type} [AddCommMonoid A] (a b : ℕ) (ha : 0 < a) (f : ℕ → A) :
     ∑ v ∈ range (a*b), f v = ∑ k ∈ range a, ∑ w ∈ range b, f (k+a*w) := by
   rw [← sum_product']
   symm

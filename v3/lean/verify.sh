@@ -4,7 +4,8 @@ cd "$(dirname "$0")"
 export LEAN_NUM_THREADS=${LEAN_NUM_THREADS:-4}
 case "${1:-paper}" in
   cache)
-    exec lake exe cache get Mathlib.Tactic Mathlib.Analysis.Calculus.Taylor Mathlib.RingTheory.ZMod.UnitsCyclic \
+    exec lake exe cache get Mathlib.Analysis.Complex.JensenFormula \
+      Mathlib.Tactic Mathlib.Analysis.Calculus.Taylor Mathlib.RingTheory.ZMod.UnitsCyclic \
       Mathlib.Algebra.Order.Floor.Div Mathlib.Combinatorics.Additive.PluenneckeRuzsa \
       Mathlib.Analysis.Calculus.Deriv.MeanValue Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv \
       Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds \

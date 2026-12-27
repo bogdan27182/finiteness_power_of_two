@@ -1,29 +1,48 @@
-import CountingV3.Reduction
-import CountingV3.Valuation
-import CountingV3.Levels
+import CountingV3.Patterns
 import CountingV3.Density
+import CountingV3.DiscCertificate
 
-/-! Public statements. The analytic estimates that remain to be formalized
-are arguments to the theorems below. No numerical reports are imported. -/
+/-! Public statements. Their remaining inputs appear explicitly.
+No numerical reports are imported. -/
 namespace CountingV3.Paper
 open Finset Filter
 open scoped Classical
 
-/-- Theorem 1.1 from the affine and initial slope estimates. -/
-theorem counting (hs : SlopeEstimates) (K : ℕ) :
+/-- The balanced block and the sum over valuations. -/
+theorem individual_sum (G : PairGrid.Classes) (hs : PairGrid.Moments G) : UniformSum :=
+  uniform_sum (balanced (block_estimate (level_estimate (Completion.slope_estimates (PairGrid.bounds G hs)))))
+
+/-- Corollary 6.2, retaining the unrounded exponent. -/
+theorem individual_patterns (G : PairGrid.Classes) (hs : PairGrid.Moments G) : PerPattern :=
+  per_pattern (transfer (by norm_num) (by norm_num)) (individual_sum G hs)
+
+theorem distinct_patterns (G : PairGrid.Classes) (hs : PairGrid.Moments G) :
+    ∃ B : ℝ, 0 < B ∧ ∀ᶠ X : ℝ in atTop,
+      B * X ^ (0.495487:ℝ) ≤ (patterns (2*t 3.82255 X) X).card :=
+  diversity (individual_patterns G hs)
+
+/-- Theorem 1.1 from the ordinary, maximal and projected moments. -/
+theorem counting (G : PairGrid.Classes) (hs : PairGrid.Moments G) (K : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ X : ℝ, 2 ≤ X →
       (((Icc 1 ⌊X⌋₊).filter fun n =>
         ((10:ℕ).digits (2^n)).countP (fun d => decide (Odd d)) ≤ K).card : ℝ)
         ≤ C * X^(0.504513:ℝ) :=
   CountingV3.counting (transfer (by norm_num) (by norm_num))
-    (uniform_sum (balanced (block_estimate (level_estimate hs)))) K
+    (individual_sum G hs) K
 
-/-- Theorem 1.2 from the fixed-carry transform estimate at shift zero. -/
-theorem most_steps (h : TransformBound 1.5379) : MostSteps 3.3126 0.492762 0.99993 :=
+/-- Theorem 1.2 from the finite boundary comparisons of Appendix A. -/
+theorem most_steps (h : Disc.Certificate) : MostSteps 3.3126 0.492762 0.99993 :=
   CountingV3.most_steps (by norm_num) (by norm_num) (by norm_num)
     (by rw [logR]; linarith only [log5000000.1,log2500001.2]) exception_rate
     (transfer (by norm_num) (by norm_num))
-    (averaged_sum (by norm_num) (by norm_num) (by norm_num) h)
+    (averaged_sum (by norm_num) (by norm_num) (by norm_num) (Disc.of_certificate h))
+
+/-- Theorem 1.2 with the union of masks for a fixed number of odd digits. -/
+theorem most_steps_sharp (h : Disc.Certificate) : DensityBound 0.492762 :=
+  density (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (CountingV3.most_steps (by norm_num) (by norm_num) (by norm_num)
+      exponent_most exception_rate (transfer (by norm_num) (by norm_num))
+      (averaged_sum (by norm_num) (by norm_num) (by norm_num) (Disc.of_certificate h)))
 
 /-- A fully formalized most-steps bound for any fixed digit budget.
 The exceptional set is chosen before the multiplier and the starting point. -/

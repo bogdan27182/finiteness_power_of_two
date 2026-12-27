@@ -36,6 +36,21 @@ run_elab do
 #check CountingV3.Paper.most_steps_even
 #print axioms CountingV3.Paper.most_steps_fixed_K
 #print axioms CountingV3.Paper.most_steps_even
+#print CountingV3.PairGrid.Classes
+#print CountingV3.PairGrid.Certificate
+#print CountingV3.PairGrid.Rows
+#check CountingV3.PairGrid.pointwise
+#print CountingV3.PairGrid.Moments
+#print CountingV3.PairGrid.MomentB
+#check CountingV3.Correlations.affine
+#check CountingV3.Correlations.long_block
+#print CountingV3.Completion.Bounds
+#print CountingV3.Completion.Raw
+#print CountingV3.Completion.Ordinary
+#print CountingV3.Completion.Maximal
+#print CountingV3.Completion.Quadratic
+#check CountingV3.Completion.complete
+#check CountingV3.Completion.slope_estimates
 #print CountingV3.SlopeEstimates
 #print CountingV3.Initial
 #print CountingV3.Moment
@@ -48,8 +63,20 @@ run_elab do
 #check CountingV3.uniform_sum
 #print axioms CountingV3.affine_two
 #print axioms CountingV3.uniform_sum
+#print CountingV3.Disc.Certificate
+#print CountingV3.Disc.Grid
+#print CountingV3.Disc.FirstGrid
+#print CountingV3.Disc.Endpoint
+#print CountingV3.Disc.SecondGrid
 #print CountingV3.TransformBound
+#check CountingV3.Disc.of_certificate
+#print axioms CountingV3.Disc.of_certificate
 #print CountingV3.MostSteps
+#print CountingV3.PerPattern
+#check CountingV3.Paper.individual_patterns
+#check CountingV3.Paper.distinct_patterns
+#check CountingV3.Paper.most_steps_sharp
+#print axioms CountingV3.Paper.most_steps_sharp
 #check CountingV3.Paper.counting
 #check CountingV3.Paper.most_steps
 #print axioms CountingV3.transfer

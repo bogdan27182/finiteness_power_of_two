@@ -10,11 +10,12 @@ this corollary, including the passage to ordinary decimal digits.
 
 ## Proof files
 
-* [Lean proofs](lean/README.md) cover the transfer proposition, the deduction
-  from the fixed-carry transform estimate, the slope level sets, the five
-  optimizations, the valuation sum and the final counting arguments.
-  The analytic hypotheses that still
-  require formal proofs appear in the [public statements](lean/CountingV3.lean).
+* [Lean proofs](lean/README.md) reduce Theorem 1.2 to a finite certificate
+  on 51,200 angular cells. For Theorem 1.1 they cover the transfer,
+  completion, the pointwise estimate from finite slope tables, level sets,
+  optimization, valuation sum and final counting argument. The ordinary,
+  maximal and projected quadratic moments remain assumptions in the
+  [public statements](lean/CountingV3.lean).
 * [Computations](verification/README.md) cover the C programs, coefficient
   table, saved reports, and commands for repeating the large calculations.
   The Lean build does not use C output as proof.

@@ -12,8 +12,10 @@ $2^n$ has at most $K$ odd decimal digits. Finiteness for $K=0$ remains open.
 
 For most progression steps coprime to five, the v3 Lean proof establishes
 $O_K(X^{0.497853})$ without any external input. Step one may be exceptional.
-The formal proofs for $0.504513$ and the sharper most-steps exponent
-$0.492762$ retain explicit analytic hypotheses.
+Lean reduces the sharper most-steps exponent $0.492762$ to finite
+comparisons on a fixed grid. The proof of the individual exponent
+$0.504513$ still requires three estimates at arbitrary lengths and
+finite slope comparisons.
 
 ## Checks
 

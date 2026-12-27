@@ -9,19 +9,22 @@ integer $b$ and every positive $m$ coprime to five. Step one may be exceptional.
 
 The [public statements](CountingV3.lean) use namespace `CountingV3.Paper`.
 The [saved audit](../results/lean_audit.txt) prints the types, the definitions
-of the analytic hypotheses, and the transitive axiom dependencies.
+of the remaining hypotheses, and the transitive axiom dependencies.
 
 | Statement | Declaration | Hypotheses still to prove in Lean |
 | --- | --- | --- |
 | Corollary 3.3, any fixed digit budget | `most_steps_fixed_K` | None |
 | Corollary 3.3, every digit even, multiplier one | `most_steps_even` | None |
-| Theorem 1.1, original problem, exponent $0.504513$ | `counting` | `SlopeEstimates` (initial and affine moments) |
-| Theorem 1.2, most steps, exponent $0.492762$ | `most_steps` | `TransformBound 1.5379` |
+| Theorem 1.1, original problem, exponent $0.504513$ | `counting` | `PairGrid.Classes` and `PairGrid.Moments` |
+| Theorem 1.2, most steps, exponent $0.492762$ | `most_steps` | `Disc.Certificate` (finite) |
+| Fixed $K$ on most progressions, exponent $0.492762$ | `most_steps_sharp` | `Disc.Certificate` (finite) |
+| Corollary 6.2, individual patterns and their number | `individual_patterns`, `distinct_patterns` | `PairGrid.Classes` and `PairGrid.Moments` |
 
-The hypotheses in the last two rows are analytic bounds over arbitrary lengths.
-The computations in `../verification/` check finite inequalities used in the
-manuscript. Running those computations cannot supply Lean proofs of these
-hypotheses.
+Theorem 1.2 requires only inequalities on a fixed grid. Theorem 1.1 and
+Corollary 6.2 also need three estimates at arbitrary lengths. The Lean
+build reads no external numerical reports. A successful audit checks
+the deductions and lists the assumptions. It leaves the numerical values
+of the grids unverified.
 
 ## Reproduce the checks
 
@@ -70,9 +73,21 @@ All module names below refer to files in `CountingV3/`.
   $p=3.51295$ with exponent $0.4978529$ and exceptional base $0.999998$.
   `Density.lean` sums over masks and passes from residue classes to steps
   $a\le X$. The strict gap absorbs the mask count for every fixed $K$.
-* For Theorem 1.2, `TransformBound 1.5379` is the shift-zero case of
-  Theorem 3.1. Its proof by complex interpolation and the boundary estimates
-  in Section 3 and Appendix A remain outside Lean.
+* `Disc.lean` applies Jensen's formula to a product of rotations of the
+  analytic family. Weighted AM–GM gives the norm at the center. This proof
+  handles the boundary exponents one and two on the same circle.
+  `Deform.lean` identifies the central value with the required transform.
+* `Weighted.lean`, `FirstArc.lean`, `Renewal.lean` and `SecondArc.lean`
+  give the two boundary estimates. For the second one, a comparison of
+  carry masses at lengths 19 and 20 propagates by positivity.
+  `Boundary.lean` accounts for the visits of the rotations to each cell.
+* `Chord.lean`, `Angular.lean`, `Spatial.lean` and `Knots.lean` bound
+  interpolation errors over the full cells. `FirstGrid.lean` uses 1,601
+  knots. `SecondGrid.lean` uses the odd frequencies at depth 20.
+  `DiscCertificate.lean` deduces the shift-zero transform bound at 1.5379
+  for every carry and length from 51,200 angular cells on the full circle.
+  The C computation reports rates for a half-circle. Its output has
+  not been converted to witnesses for `Disc.Certificate`.
 
 ### Individual steps
 
@@ -88,6 +103,11 @@ All module names below refer to files in `CountingV3/`.
 * `Lift.lean` proves the binary filter, periodicity and the exact splitting
   formula. `LiftWords.lean` splits translated words, computes the slope
   of the reciprocal frequency and proves the affine congruence.
+* `Completion.lean` bounds the interval using a positive kernel of width
+  $5^{\max(0,k-2)}$ and a factor 100. This allows uncentered phases.
+  `Projection.lean` proves the cardinality of every fiber and the contraction
+  of moments under averaging. `RawMoments.lean` normalizes the main and
+  projected terms and the simultaneous bound over carries and shifts.
 * `Slopes.lean` carries a set of slopes through extensions of the word.
   `Moments.lean` applies Hölder and Cauchy–Schwarz on each set.
   `Levels.lean` covers the five classes by at most $5(l+1)(2l+1)$ sets.
@@ -104,28 +124,45 @@ All module names below refer to files in `CountingV3/`.
   geometric series.
 * `Counting.lean` sums over masks and covers bounded real cutoffs. The
   result uses ordinary digits of $2^n$ as in Theorem 1.1.
+* `Patterns.lean` proves the bound for every step and multiplier coprime
+  to five, uniformly over starting points, conditional on the same uniform
+  sum used for Theorem 1.1. Summing over the fibers of the mask gives the
+  lower bound with exponent $0.495487$ for the number of patterns.
 
-### The two remaining inputs for Theorem 1.1
+### Remaining inputs for Theorem 1.1
 
-`SlopeEstimates` in `Levels.lean` requires a common cover by five slope
-classes and the following two bounds. Both allow a uniform factor
-$M=A l^d$ and use the five triples $(b,u,v)$ from Table 1.
+`PairGrid.Classes` specifies a cover at precision $5^8$, parameters from
+Table 1, and finite two-place comparisons. `PairGrid.lean` controls the
+interpolation error in the product of the comparison function and the
+centered two-place sum. `PairCarry.lean` computes the next carry and
+reduces the phase to bounded residues. `PairRows.lean` iterates the
+endpoint comparisons. `Pointwise.lean` deduces the bound $H b^j$ for all
+lengths, carries and shifts. The table uses an unrestricted grid size
+and the entire low residue as the state. The saved C reports do not
+provide Lean witnesses for these tables.
 
-* `Initial` in `Moments.lean` asks for a main term and an error term at
-  length $l+k$ for every $0\le k\le l$. Their normalized majorants have
-  moments of orders $u$ and two on the class. They must work for every
-  subset of that class at once. The manuscript obtains them by completion,
-  the slope moment and the projected quadratic sum, with the translation
-  from Section 6. These steps still need Lean proofs.
-* `AffineMoments` in `Levels.lean` asks for simultaneous bounds on the
-  affine sums at each $j\le l$. The pointwise bound is $M b^j$. The second
-  bound is $M\,4.17643^j\exp(H_j/v)$ with $\sum_{\theta}\exp(H_j(\theta))
-  \le 5^l$ on the class. The estimates for arbitrary lengths, including the
-  comparisons used in the slope moment argument, still need Lean proofs.
+`PairGrid.Moments` asks for the following three estimates on the same
+classes, with a common loss $M=A l^d$. These are the remaining analytic
+hypotheses. The normalization is by $5^l$, and nonunits make no contribution
+to the sums in the application.
 
-The normalization uses $5^l$ in place of the number of units. Their ratio
-is constant for $l\ge1$. Nonunit slopes can be included in the cover since
-only unit slopes enter the sums.
+* `Completion.Ordinary` requires the order-$u$ moment of the translated
+  ordinary slope sum at length $l+k$ for every $0\le k\le l$, with
+  norm at most $M\,3.95541^{l+k}$.
+* `PairGrid.MomentB` requires the order-$v$ moment of a simultaneous
+  majorant for the affine sums over all carries and shifts, with norm
+  at most $M\,4.17643^j$ at length $j\le l$.
+* `Completion.Quadratic` requires a second moment after averaging the
+  twisted sum over lifts, with norm at most
+  $M\,3.27045^{l-k}(3.95541\cdot4.7163)^k$.
+
+`Correlations.lean` proves the single affine block inequality of Section 6
+by expanding the square with one common difference and applying Hölder
+with exponents $3,3,6,6$. It derives the choice of a sufficiently large
+block length from the three correlation bounds with any fixed common
+loss. The iteration over the digits of the quadratic phase and the
+estimates for the weighted moments in Section 5 still require Lean
+proofs.
 
 ### Independent proof of the valuation sum
 

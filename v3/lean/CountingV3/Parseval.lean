@@ -9,15 +9,15 @@ noncomputable section
 open Real Finset EvenPowerDigits
 open scoped ComplexConjugate Classical
 
-theorem orthogonal_fiber {s : ℕ} {c : ℤ} {V W : ℕ}
-    (hv : V ∈ fiber s c) (hw : W ∈ fiber s c) :
+theorem orthogonal_range {s : ℕ} {c : ℤ} {V W : ℕ}
+    (hv : V < 10^s ∧ (2:ℤ)^s ∣ (V:ℤ)-c) (hw : W < 10^s ∧ (2:ℤ)^s ∣ (W:ℤ)-c) :
     (∑ i : ZMod (5^s), e ((i.val:ℝ)*V/10^s) * conj (e ((i.val:ℝ)*W/10^s))) =
       if V = W then (5:ℂ)^s else 0 := by
   by_cases he : V = W
   · subst W
     simp [Complex.mul_conj,Complex.normSq_eq_norm_sq,ZMod.card]
   have hd : (2:ℤ)^s ∣ (V:ℤ)-W := by
-    simpa using dvd_sub (mem_filter.mp hv).2 (mem_filter.mp hw).2
+    simpa using dvd_sub hv.2 hw.2
   obtain ⟨d,hd⟩ := hd
   have hn : ¬ (↑((5:ℕ)^s) : ℤ) ∣ d := by
     intro h
@@ -25,8 +25,7 @@ theorem orthogonal_fiber {s : ℕ} {c : ℤ} {V W : ℕ}
       rw [hd,show (10:ℕ) = 2*5 by decide,mul_pow,Nat.cast_mul]
       exact mul_dvd_mul (by simp) h
     exact he ((Nat.modEq_of_dvd hh).eq_of_lt_of_lt
-      (mem_range.mp (mem_filter.mp (mem_filter.mp hw).1).1)
-      (mem_range.mp (mem_filter.mp (mem_filter.mp hv).1).1)).symm
+      hw.1 hv.1).symm
   have h₀ := orthogonal (N := 5^s) (by positivity) d
   rw [if_neg hn] at h₀
   rw [if_neg he,← h₀,dirichlet]
@@ -43,6 +42,14 @@ theorem orthogonal_fiber {s : ℕ} {c : ℤ} {V W : ℕ}
     rw [hr,show (10:ℝ) = 2*5 by norm_num,mul_pow,Nat.cast_pow,Nat.cast_ofNat]
     congr 1
     field_simp
+
+theorem orthogonal_fiber {s : ℕ} {c : ℤ} {V W : ℕ}
+    (hv : V ∈ fiber s c) (hw : W ∈ fiber s c) :
+    (∑ i : ZMod (5^s), e ((i.val:ℝ)*V/10^s) * conj (e ((i.val:ℝ)*W/10^s))) =
+      if V = W then (5:ℂ)^s else 0 :=
+  orthogonal_range (c := c)
+    ⟨mem_range.mp (mem_filter.mp (mem_filter.mp hv).1).1,(mem_filter.mp hv).2⟩
+    ⟨mem_range.mp (mem_filter.mp (mem_filter.mp hw).1).1,(mem_filter.mp hw).2⟩
 
 theorem parseval (s : ℕ) (c : ℤ) :
     (∑ i, ‖transform s c i‖ ^ 2) = (5:ℝ)^s * (fiber s c).card := by

@@ -55,7 +55,7 @@ def AveragedSum (p σ : ℝ) : Prop :=
     (∑ C, freqSum p X T C ^ q) ≤
       D * Fintype.card (Units5 (t p X)) * ((σ:ℝ)^t p X)^q
 
-private theorem combine {p e X A B D : ℝ} (hp : 3 ≤ p) (hp' : p ≤ 4)
+theorem combine {p e X A B D : ℝ} (hp : 3 ≤ p) (hp' : p ≤ 4)
     (he : 0 ≤ e) (h : log (R p) < (2*p-1)*e*log 5) (hx : 1 ≤ X)
     (ha : 0 < A) (hd : 0 < D) (hb : B ≤ D * R p ^ L p X) :
     A*((t p X : ℝ) + mainTerm p X + B) ≤ A*(5+D) * X^e := by
