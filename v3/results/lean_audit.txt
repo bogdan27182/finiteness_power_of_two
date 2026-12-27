@@ -1,0 +1,92 @@
+Checked 19 v3 modules and 76 v2 modules.
+Checked 1862 declarations including 1504 theorems and generated lemmas.
+Only propext, Classical.choice and Quot.sound are allowed.
+def CountingV3.DensityBound : ℝ → Prop :=
+fun e =>
+  ∀ (K : ℕ),
+    ∃ A,
+      0 < A ∧
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∀ᶠ (X : ℝ) in Filter.atTop,
+              ∃ bad,
+                ↑bad.card ≤ ε * X ∧
+                  ∀ a ∈ Finset.Icc 1 ⌊X⌋₊,
+                    ¬5 ∣ a →
+                      a ∉ bad → ∀ (m : ℕ), ¬5 ∣ m → ∀ (b : ℤ), ↑(CountingV3.progression K X a m b).card ≤ A * X ^ e
+def CountingV3.progression : ℕ → ℝ → ℕ → ℕ → ℤ → Finset ℕ :=
+fun K X a m b => {j ∈ Finset.Icc 1 ⌊X⌋₊ | 1 ≤ b + ↑a * ↑j ∧ CountingV3.oddCount (m * 2 ^ (b + ↑a * ↑j).toNat) ≤ K}
+CountingV3.Paper.most_steps_fixed_K : CountingV3.DensityBound 0.497853
+CountingV3.Paper.most_steps_even :
+  ∃ A,
+    0 < A ∧
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∀ᶠ (X : ℝ) in Filter.atTop,
+            ∃ bad,
+              ↑bad.card ≤ ε * X ∧
+                ∀ a ∈ Finset.Icc 1 ⌊X⌋₊,
+                  ¬5 ∣ a →
+                    a ∉ bad →
+                      ∀ (b : ℤ),
+                        ↑{j ∈ Finset.Icc 1 ⌊X⌋₊ |
+                                1 ≤ b + ↑a * ↑j ∧ ∀ d ∈ Nat.digits 10 (2 ^ (b + ↑a * ↑j).toNat), Even d}.card ≤
+                          A * X ^ 0.497853
+'CountingV3.Paper.most_steps_fixed_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingV3.Paper.most_steps_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CountingV3.BlockEstimate : Prop :=
+∃ A,
+  0 < A ∧
+    ∃ d,
+      ∀ (l : ℕ),
+        1 ≤ l →
+          ∀ (J₀ : ℕ) (C : CountingV3.Units5 (CountingV3.places l)) (x : ℝ),
+            ∃ b u v y,
+              CountingV3.listed b u v ∧
+                0 ≤ y ∧
+                  CountingV3.primitive l J₀ C x ≤
+                    A * ↑l ^ d * Real.exp (↑l * CountingV3.score b u v y (CountingV3.fraction u y))
+def CountingV3.ValuationEstimate : Prop :=
+∃ A,
+  0 < A ∧
+    ∃ d,
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        ∀ T ⊆ Finset.range (2 * CountingV3.t 3.82255 X),
+          ∀ (C : CountingV3.Units5 (CountingV3.t 3.82255 X)),
+            ∃ c x,
+              CountingV3.freqSum 3.82255 X T C ≤
+                A *
+                  ∑ v ∈ Finset.range (CountingV3.L 3.82255 X),
+                    have l := CountingV3.L 3.82255 X - v;
+                    (↑v + 1) ^ d * CountingV3.tailBase ^ v *
+                      CountingV3.primitive l (EvenPowerDigits.shift T % 10 ^ CountingV3.t 3.82255 X) (c l) (x l)
+def CountingV3.TransformBound : ℝ → Prop :=
+fun ρ =>
+  ∃ B,
+    0 < B ∧
+      ∀ (s : ℕ) (c : ℤ),
+        (CountingV3.lp fun i => ‖CountingV3.transform s c i‖) ≤ (5 ^ s) ^ (1 / CountingV3.q) * B * ρ ^ s
+def CountingV3.MostSteps : ℝ → ℝ → ℝ → Prop :=
+fun p e η =>
+  ∃ A D,
+    0 < A ∧
+      0 < D ∧
+        ∀ᶠ (X : ℝ) in Filter.atTop,
+          ∀ T ⊆ Finset.range (2 * CountingV3.t p X),
+            ∃ bad,
+              ↑bad.card ≤ D * ↑(Fintype.card (CountingV3.Units5 (CountingV3.t p X))) * η ^ CountingV3.L p X ∧
+                ∀ u ∉ bad,
+                  ∀ (a m : ℕ) (b : ℤ),
+                    1 ≤ a →
+                      ¬5 ∣ a → ¬5 ∣ m → ↑a = ↑u → ↑(CountingV3.hits (2 * CountingV3.t p X) X a m b T).card ≤ A * X ^ e
+CountingV3.Paper.counting (hb : CountingV3.BlockEstimate) (hv : CountingV3.ValuationEstimate) (K : ℕ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (X : ℝ),
+        2 ≤ X →
+          ↑{n ∈ Finset.Icc 1 ⌊X⌋₊ | List.countP (fun d => decide (Odd d)) (Nat.digits 10 (2 ^ n)) ≤ K}.card ≤
+            C * X ^ 0.504513
+CountingV3.Paper.most_steps (h : CountingV3.TransformBound 1.5379) : CountingV3.MostSteps 3.3126 0.492762 0.99993
+'CountingV3.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingV3.Paper.counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingV3.Paper.most_steps' depends on axioms: [propext, Classical.choice, Quot.sound]

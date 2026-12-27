@@ -1,0 +1,31 @@
+# Version 3
+
+For fixed $K$, Theorem 1.1 gives $S_K(X) \ll_K X^{0.504513}$. Theorem 1.2
+gives $O(X^{0.492762})$ for each prescribed parity pattern outside a small
+exceptional set of progression steps. The exceptional set can contain one.
+
+Corollary 3.3 gives an independent bound of $O_K(X^{0.497853})$ for all
+but $o(X)$ steps up to $X$ coprime to five. Lean checks the entire proof of
+this corollary, including the passage to ordinary decimal digits.
+
+## Proof files
+
+* [Lean proofs](lean/README.md) cover the transfer proposition, the deduction
+  from the fixed-carry transform estimate, the five slope optimizations,
+  and the final counting arguments. The analytic hypotheses that still
+  require formal proofs appear in the [public statements](lean/CountingV3.lean).
+* [Computations](verification/README.md) cover the C programs, coefficient
+  table, saved reports, and commands for repeating the large calculations.
+  The Lean build does not use C output as proof.
+
+Run these commands from this directory.
+
+```sh
+make -C verification quick
+bash lean/verify.sh cache
+bash lean/verify.sh paper
+```
+
+See the [Lean audit](results/lean_audit.txt) for the actual theorem types,
+the definitions of their hypotheses and the permitted axioms. The quick
+numerical checks use the saved results for the large calculations.

@@ -1,0 +1,49 @@
+import CountingV3.Reduction
+import CountingV3.Individual
+import CountingV3.Density
+
+/-! Public statements. The analytic estimates that remain to be formalized
+are arguments to the theorems below. No numerical reports are imported. -/
+namespace CountingV3.Paper
+open Finset Filter
+open scoped Classical
+
+/-- Theorem 1.1 from the bounds on the block contributions and the valuation split. -/
+theorem counting (hb : BlockEstimate) (hv : ValuationEstimate) (K : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ X : ℝ, 2 ≤ X →
+      (((Icc 1 ⌊X⌋₊).filter fun n =>
+        ((10:ℕ).digits (2^n)).countP (fun d => decide (Odd d)) ≤ K).card : ℝ)
+        ≤ C * X^(0.504513:ℝ) :=
+  CountingV3.counting (transfer (by norm_num) (by norm_num)) (uniform_sum (balanced hb) hv) K
+
+/-- Theorem 1.2 from the fixed-carry transform estimate at shift zero. -/
+theorem most_steps (h : TransformBound 1.5379) : MostSteps 3.3126 0.492762 0.99993 :=
+  CountingV3.most_steps (by norm_num) (by norm_num) (by norm_num)
+    (by rw [logR]; linarith only [log5000000.1,log2500001.2]) exception_rate
+    (transfer (by norm_num) (by norm_num))
+    (averaged_sum (by norm_num) (by norm_num) (by norm_num) h)
+
+/-- A fully formalized most-steps bound for any fixed digit budget.
+The exceptional set is chosen before the multiplier and the starting point. -/
+theorem most_steps_fixed_K : DensityBound 0.497853 :=
+  density (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    most_steps_parseval
+
+/-- All digits even in the ordinary decimal expansion, including the leading digit.
+There are no analytic or computational hypotheses in this theorem. -/
+theorem most_steps_even :
+    ∃ A : ℝ, 0 < A ∧ ∀ ε : ℝ, 0 < ε → ∀ᶠ X : ℝ in atTop,
+      ∃ bad : Finset ℕ, (bad.card : ℝ) ≤ ε*X ∧
+        ∀ a ∈ Icc 1 ⌊X⌋₊, ¬ 5 ∣ a → a ∉ bad → ∀ b : ℤ,
+          (((Icc 1 ⌊X⌋₊).filter fun j : ℕ =>
+            1 ≤ b + (a:ℤ)*j ∧ ∀ d ∈ (10:ℕ).digits (2^(b+(a:ℤ)*j).toNat), Even d).card:ℝ)
+            ≤ A * X ^ (0.497853:ℝ) := by
+  obtain ⟨A,hA,h⟩ := most_steps_fixed_K 0
+  refine ⟨A,hA,fun ε he => ?_⟩
+  filter_upwards [h ε he] with X hx
+  obtain ⟨bad,hb,hg⟩ := hx
+  refine ⟨bad,hb,fun a ha h₅ hu b => ?_⟩
+  simpa [progression,oddCount,List.countP_eq_zero,Nat.not_odd_iff_even] using
+    hg a ha h₅ hu 1 (by decide) b
+
+end CountingV3.Paper
