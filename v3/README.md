@@ -11,8 +11,9 @@ this corollary, including the passage to ordinary decimal digits.
 ## Proof files
 
 * [Lean proofs](lean/README.md) cover the transfer proposition, the deduction
-  from the fixed-carry transform estimate, the five slope optimizations,
-  and the final counting arguments. The analytic hypotheses that still
+  from the fixed-carry transform estimate, the slope level sets, the five
+  optimizations, the valuation sum and the final counting arguments.
+  The analytic hypotheses that still
   require formal proofs appear in the [public statements](lean/CountingV3.lean).
 * [Computations](verification/README.md) cover the C programs, coefficient
   table, saved reports, and commands for repeating the large calculations.

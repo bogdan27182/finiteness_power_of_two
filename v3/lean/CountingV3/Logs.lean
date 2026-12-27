@@ -36,6 +36,14 @@ private theorem enclosure (a b p : ℕ) (hb : 0 < b) (ha : 10*a ≤ 7*b)
   change S z 100 < ((p:ℝ)+1)/1000000000000 at hU
   constructor <;> linarith only [h.1,h.2,ht,hL,hU]
 
+theorem logThree : 1.098612288668 < log 3 ∧ log 3 < 1.098612288670 := by
+  convert enclosure 1 2 1098612288668 (by decide) (by decide)
+    (by decide +kernel) (by decide +kernel) (x := 3) (by norm_num) (by norm_num) using 1 <;> norm_num
+
+theorem log117 : 0.157003748809 < log 1.17 ∧ log 1.17 < 0.157003748811 := by
+  convert enclosure 17 217 157003748809 (by decide) (by decide)
+    (by decide +kernel) (by decide +kernel) (x := 1.17) (by norm_num) (by norm_num) using 1 <;> norm_num
+
 theorem log5000000 : 1.609437912434 < log 5 ∧ log 5 < 1.609437912436 := by
   convert enclosure 4000000 6000000 1609437912434 (by decide) (by decide)
     (by decide +kernel) (by decide +kernel) (x := 5) (by norm_num) (by norm_num) using 1 <;> norm_num

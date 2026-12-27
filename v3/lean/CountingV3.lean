@@ -1,5 +1,6 @@
 import CountingV3.Reduction
-import CountingV3.Individual
+import CountingV3.Valuation
+import CountingV3.Levels
 import CountingV3.Density
 
 /-! Public statements. The analytic estimates that remain to be formalized
@@ -8,13 +9,14 @@ namespace CountingV3.Paper
 open Finset Filter
 open scoped Classical
 
-/-- Theorem 1.1 from the bounds on the block contributions and the valuation split. -/
-theorem counting (hb : BlockEstimate) (hv : ValuationEstimate) (K : ℕ) :
+/-- Theorem 1.1 from the affine and initial slope estimates. -/
+theorem counting (hs : SlopeEstimates) (K : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ X : ℝ, 2 ≤ X →
       (((Icc 1 ⌊X⌋₊).filter fun n =>
         ((10:ℕ).digits (2^n)).countP (fun d => decide (Odd d)) ≤ K).card : ℝ)
         ≤ C * X^(0.504513:ℝ) :=
-  CountingV3.counting (transfer (by norm_num) (by norm_num)) (uniform_sum (balanced hb) hv) K
+  CountingV3.counting (transfer (by norm_num) (by norm_num))
+    (uniform_sum (balanced (block_estimate (level_estimate hs)))) K
 
 /-- Theorem 1.2 from the fixed-carry transform estimate at shift zero. -/
 theorem most_steps (h : TransformBound 1.5379) : MostSteps 3.3126 0.492762 0.99993 :=

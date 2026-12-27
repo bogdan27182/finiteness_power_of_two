@@ -1,5 +1,5 @@
-Checked 19 v3 modules and 76 v2 modules.
-Checked 1862 declarations including 1504 theorems and generated lemmas.
+Checked 31 v3 modules and 97 v2 modules.
+Checked 2525 declarations including 1980 theorems and generated lemmas.
 Only propext, Classical.choice and Quot.sound are allowed.
 def CountingV3.DensityBound : ℝ → Prop :=
 fun e =>
@@ -34,32 +34,56 @@ CountingV3.Paper.most_steps_even :
                           A * X ^ 0.497853
 'CountingV3.Paper.most_steps_fixed_K' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CountingV3.Paper.most_steps_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-def CountingV3.BlockEstimate : Prop :=
+def CountingV3.SlopeEstimates : Prop :=
 ∃ A,
   0 < A ∧
     ∃ d,
       ∀ (l : ℕ),
         1 ≤ l →
-          ∀ (J₀ : ℕ) (C : CountingV3.Units5 (CountingV3.places l)) (x : ℝ),
-            ∃ b u v y,
-              CountingV3.listed b u v ∧
-                0 ≤ y ∧
-                  CountingV3.primitive l J₀ C x ≤
-                    A * ↑l ^ d * Real.exp (↑l * CountingV3.score b u v y (CountingV3.fraction u y))
-def CountingV3.ValuationEstimate : Prop :=
-∃ A,
-  0 < A ∧
-    ∃ d,
-      ∀ᶠ (X : ℝ) in Filter.atTop,
-        ∀ T ⊆ Finset.range (2 * CountingV3.t 3.82255 X),
-          ∀ (C : CountingV3.Units5 (CountingV3.t 3.82255 X)),
-            ∃ c x,
-              CountingV3.freqSum 3.82255 X T C ≤
-                A *
-                  ∑ v ∈ Finset.range (CountingV3.L 3.82255 X),
-                    have l := CountingV3.L 3.82255 X - v;
-                    (↑v + 1) ^ d * CountingV3.tailBase ^ v *
-                      CountingV3.primitive l (EvenPowerDigits.shift T % 10 ^ CountingV3.t 3.82255 X) (c l) (x l)
+          ∃ T,
+            (∀ (a : ZMod (5 ^ l)), ∃ i, a ∈ T i) ∧
+              ∀ (i : Fin 5),
+                ∃ b u v,
+                  CountingV3.listed b u v ∧
+                    CountingV3.Initial (T i) (A * ↑l ^ d) u ∧ ∃ H, CountingV3.AffineMoments (T i) (A * ↑l ^ d) b v H
+def CountingV3.Initial : {l : ℕ} → Finset (ZMod (5 ^ l)) → ℝ → ℝ → Prop :=
+fun {l} T M u =>
+  ∀ k ≤ l,
+    ∀ (J C : ℕ),
+      ¬5 ∣ C →
+        ∀ (x : ℝ),
+          ∃ g t,
+            CountingV3.Moment T u g ∧
+              CountingV3.Moment T 2 t ∧
+                ∀ P ⊆ T,
+                  CountingV3.partialSum l (l + k) J C x P ≤
+                    M / 5 ^ l *
+                      (Real.exp ((↑l + ↑k) * Real.log 3.95541) * ∑ a ∈ P, g a +
+                        if k = 0 then 0
+                        else
+                          Real.exp ((↑l - ↑k) * Real.log 3.27045 + ↑k * (Real.log 3.95541 + Real.log 4.7163)) *
+                            ∑ a ∈ P, t a)
+def CountingV3.Moment : {l : ℕ} → Finset (ZMod (5 ^ l)) → ℝ → (ZMod (5 ^ l) → ℝ) → Prop :=
+fun {l} T u g => (∀ (a : ZMod (5 ^ l)), 0 ≤ g a) ∧ ∑ a ∈ T, g a ^ u ≤ 5 ^ l
+def CountingV3.AffineMoments : {l : ℕ} → Finset (ZMod (5 ^ l)) → ℝ → ℝ → ℝ → (ℕ → ZMod (5 ^ l) → ℝ) → Prop :=
+fun {l} T M b v H =>
+  ∀ j ≤ l,
+    ∑ a ∈ T, Real.exp (H j a) ≤ 5 ^ l ∧
+      ∀ (a : ℕ),
+        ¬5 ∣ a →
+          ↑a ∈ T →
+            ∀ (c : ℤ) (x : ℝ),
+              ∑ w ∈ EvenPowerDigits.fiber j c, CountingV3.liftAbs j (x + ↑(a * w)) ≤
+                M * Real.exp (min (↑j * Real.log b) (↑j * Real.log 4.17643 + H j ↑a / v))
+CountingV3.level_estimate (h : CountingV3.SlopeEstimates) : CountingV3.LevelEstimate
+CountingV3.block_estimate (h : CountingV3.LevelEstimate) : CountingV3.BlockEstimate
+CountingV3.balanced (h : CountingV3.BlockEstimate) : CountingV3.Balanced
+CountingV3.affine_two (c : ℤ) (x : ℝ) (a : ℕ) (ha : ¬5 ∣ a) :
+  ∑ v ∈ EvenPowerDigits.fiber 2 c, CountingV3.liftAbs 2 (x + ↑(a * v)) ≤ 5.85 ^ 2
+CountingV3.tail_lt : CountingV3.tailRatio < 1
+CountingV3.uniform_sum (h : CountingV3.Balanced) : CountingV3.UniformSum
+'CountingV3.affine_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingV3.uniform_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 def CountingV3.TransformBound : ℝ → Prop :=
 fun ρ =>
   ∃ B,
@@ -79,7 +103,7 @@ fun p e η =>
                   ∀ (a m : ℕ) (b : ℤ),
                     1 ≤ a →
                       ¬5 ∣ a → ¬5 ∣ m → ↑a = ↑u → ↑(CountingV3.hits (2 * CountingV3.t p X) X a m b T).card ≤ A * X ^ e
-CountingV3.Paper.counting (hb : CountingV3.BlockEstimate) (hv : CountingV3.ValuationEstimate) (K : ℕ) :
+CountingV3.Paper.counting (hs : CountingV3.SlopeEstimates) (K : ℕ) :
   ∃ C,
     0 < C ∧
       ∀ (X : ℝ),

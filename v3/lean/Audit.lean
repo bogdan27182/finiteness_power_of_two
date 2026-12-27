@@ -36,8 +36,18 @@ run_elab do
 #check CountingV3.Paper.most_steps_even
 #print axioms CountingV3.Paper.most_steps_fixed_K
 #print axioms CountingV3.Paper.most_steps_even
-#print CountingV3.BlockEstimate
-#print CountingV3.ValuationEstimate
+#print CountingV3.SlopeEstimates
+#print CountingV3.Initial
+#print CountingV3.Moment
+#print CountingV3.AffineMoments
+#check CountingV3.level_estimate
+#check CountingV3.block_estimate
+#check CountingV3.balanced
+#check CountingV3.affine_two
+#check CountingV3.tail_lt
+#check CountingV3.uniform_sum
+#print axioms CountingV3.affine_two
+#print axioms CountingV3.uniform_sum
 #print CountingV3.TransformBound
 #print CountingV3.MostSteps
 #check CountingV3.Paper.counting
