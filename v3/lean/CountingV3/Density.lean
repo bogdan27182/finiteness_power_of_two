@@ -25,7 +25,7 @@ private theorem union_bound {α β : Type} [DecidableEq β] (S : Finset α) (f :
     _ ≤ ∑ _i ∈ S, B := sum_le_sum h
     _ = _ := by simp
 
-private theorem prog_le {s a m K : ℕ} {b : ℤ} {X B : ℝ}
+theorem prog_le {s a m K : ℕ} {b : ℤ} {X B : ℝ}
     (h : ∀ i ∈ families s K, ((hits s X a m b i).card:ℝ) ≤ B) :
     ((progression K X a m b).card:ℝ) ≤ (families s K).card * B := by
   refine le_trans (Nat.cast_le.mpr (card_le_card ?_)) (union_bound _ _ h)

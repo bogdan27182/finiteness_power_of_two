@@ -7,7 +7,23 @@ open Real Finset Filter EvenPowerDigits Completion
 open scoped Classical ComplexConjugate
 set_option maxHeartbeats 1500000
 
-variable {r h : ℕ}
+variable {i j r h : ℕ}
+
+theorem sum_join (f : R5 (i+j) → ℝ) :
+    ∑ a, f a = ∑ a : R5 i, ∑ u : R5 j, f (join a u) := by
+  have hh := av_join (i := i) (j := j) f
+  simp only [av,← sum_div,div_div,pow_add (5:ℝ),mul_comm ((5:ℝ)^j)] at hh
+  exact (div_left_inj' (by positivity)).mp hh
+
+theorem mix_join_split (f : R5 (i+r) → R5 (j+h) → ℝ) :
+    mix 0 f = mix 0 (fun (y : R5 i) (b : R5 j) =>
+      mix 0 (fun (t : R5 r) (u : R5 h) => f (join y t) (join b u))) := by
+  apply (sq_eq_sq₀ (mix_nn ..) (mix_nn ..)).mp
+  rw [mix_zero,mix_zero,av_join (i := i) (j := r)]
+  congr 1
+  funext y
+  simp_rw [mix_zero,← av_sum]
+  exact congrArg av (funext fun t => sum_join (i := j) (j := h) _)
 
 /-- An expansion by positive sums and rows of the affine block estimate.
 The index c records the mass outside the three factors. The first
@@ -23,11 +39,11 @@ inductive Expands : ∀ {r h : ℕ}, (R5 r → R5 h → ℝ) → ℝ → Prop wh
   | step {r h u : ℕ} (f : R5 (u+r) → R5 (u+h) → ℝ) (row : Row u)
       (c : ℝ) (hc : 0 ≤ c)
       (children : ∀ a b : R5 u,
-        Expands (fun (t : R5 r) (v : R5 h) => f (pack a t) (pack b v)) (c * row.entry a b)) :
+        Expands (fun (t : R5 r) (v : R5 h) => f (join a t) (join b v)) (c * row.entry a b)) :
       Expands f c
   | initial {r h u : ℕ} (f : R5 (u+r) → R5 (u+h) → ℝ) (c : ℝ) (hc : 0 ≤ c)
       (children : ∀ a b : R5 u,
-        Expands (fun (t : R5 r) (v : R5 h) => f (pack a t) (pack b v)) c) :
+        Expands (fun (t : R5 r) (v : R5 h) => f (join a t) (join b v)) c) :
       Expands f (c * √((5:ℝ)^u))
 
 theorem iterated (data : LiftData) : ∃ C : ℝ, 1 ≤ C ∧
@@ -51,7 +67,7 @@ theorem iterated (data : LiftData) : ∃ C : ℝ, 1 ≤ C ∧
     rw [mix_scale _ (hw i),mul_left_comm (C * factorRate r h)]
     exact mul_le_mul_of_nonneg_left (ih i) (hw i)
   | @step r h u f t c hc _ ih =>
-    rw [mix_split (i := u) (j := u),he]
+    rw [mix_join_split (i := u) (j := u),he]
     have hl : 0 ≤ C * factorRate r h * c := by unfold factorRate; positivity
     refine (mix_mono (g := fun a b => C * factorRate r h * c * t.entry a b)
       (fun a b => mix_nn ..) (fun a b => (ih a b).trans (le_of_eq (by ring)))).trans ?_
@@ -60,7 +76,7 @@ theorem iterated (data : LiftData) : ∃ C : ℝ, 1 ≤ C ∧
   | @initial r h u f c hc _ ih =>
     let L := C * factorRate r h * c
     have hl : 0 ≤ L := by unfold L factorRate; positivity
-    rw [mix_split (i := u) (j := u),he]
+    rw [mix_join_split (i := u) (j := u),he]
     refine (mix_mono (fun a b => mix_nn ..) ih).trans ?_
     have hh : mix 0 (fun (_ _ : R5 u) => L) = L * √((5:ℝ)^u) := by
       apply (sq_eq_sq₀ (mix_nn ..) (by positivity)).mp

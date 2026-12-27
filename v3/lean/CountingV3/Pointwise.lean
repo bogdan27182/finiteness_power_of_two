@@ -75,7 +75,7 @@ structure Classes where
   params : ∀ i, listed (b i) (u i) (v i)
   grid : ∀ i, Certificate (S i) (b i) H
 
-/-- The outstanding estimates in Sections 5 and 6. -/
+/-- The three moment estimates in Sections 5 and 6. -/
 def Moments (G : Classes) : Prop :=
   ∃ A : ℝ, G.H ≤ A ∧ ∃ d : ℕ, ∀ l : ℕ, 1 ≤ l → ∀ i,
     let T := slopes (G.S i) l

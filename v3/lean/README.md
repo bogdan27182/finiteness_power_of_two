@@ -15,16 +15,33 @@ of the remaining hypotheses, and the transitive axiom dependencies.
 | --- | --- | --- |
 | Corollary 3.3, any fixed digit budget | `most_steps_fixed_K` | None |
 | Corollary 3.3, every digit even, multiplier one | `most_steps_even` | None |
-| Theorem 1.1, original problem, exponent $0.504513$ | `counting` | `PairGrid.Classes`, `Slope.LiftData`, `Weighted.Data G`, `Slope.Remaining` |
+| Theorem 1.1, original problem, exponent $0.504513$ | `counting`, `counting_even` | `IndividualCertificates` (finite tests) |
+| Proposition 1.3, uniform in individual steps and translates | `individual_steps_even`, `individual_steps` | `IndividualCertificates` (finite tests) |
 | Theorem 1.2, most steps, exponent $0.492762$ | `most_steps` | `Disc.Certificate` (finite) |
 | Fixed $K$ on most progressions, exponent $0.492762$ | `most_steps_sharp` | `Disc.Certificate` (finite) |
-| Corollary 6.2, individual patterns and their number | `individual_patterns`, `distinct_patterns` | `PairGrid.Classes`, `Slope.LiftData`, `Weighted.Data G`, `Slope.Remaining` |
+| Corollary 6.2, individual patterns and their number | `individual_patterns`, `distinct_patterns` | `IndividualCertificates` (finite tests) |
 
-Theorem 1.2 requires only inequalities on a fixed grid. Theorem 1.1 and
-Corollary 6.2 also need two estimates at arbitrary lengths in Section 6. The Lean
-build reads no external numerical reports. A successful audit checks
-the deductions and lists the assumptions. It leaves the numerical values
-of the grids unverified.
+Theorem 1.2 uses a fixed grid. For Theorem 1.1, the public hypothesis
+`IndividualCertificates` has the five components below. The proof now
+derives every estimate over arbitrary lengths from these inputs.
+All comparisons are finite once the lengths, meshes and tables are
+specified. No witness for the joint hypothesis is supplied. The
+verification programs use other sufficient conditions for the paper.
+A successful Lean audit alone therefore gives no unconditional proof
+of the individual bound.
+
+| Input | Data a numerical verifier would have to supply |
+| --- | --- |
+| `PairGrid.Classes` | Five classes, their parameters, a cover of residues modulo $5^8$ and tables for the two-place rows |
+| `Slope.LiftData` | Shifted moment grids of orders $1,2,7/2$ at rates $1.582161,\sqrt{2.56365},1.761024$ |
+| `Weighted.Data G` | Five polynomial majorants and the finite moment, mass, affine and zero-frequency checks for each |
+| `Projected.SupGrid` | A shifted supremum grid with rate $2.500032$ |
+| `Projected.Sample.Certificate` | Three polynomial approximations with error bounds and tests for the one-digit, lower and upper frequency tables |
+
+The last four inputs include choices of lengths and grid sizes.
+A direct check at a sufficiently long block length may be impractical.
+The audit checks the deductions, including the error estimates. It
+does not determine whether feasible witnesses exist.
 
 ## Reproduce the checks
 
@@ -128,6 +145,8 @@ All module names below refer to files in `CountingV3/`.
   to five, uniformly over starting points, conditional on the same uniform
   sum used for Theorem 1.1. Summing over the fibers of the mask gives the
   lower bound with exponent $0.495487$ for the number of patterns.
+  The theorem `individual_steps` sums the masks for every fixed $K$.
+  Its specialization `individual_steps_even` gives Proposition 1.3.
 
 ### Remaining inputs for Theorem 1.1
 
@@ -188,10 +207,10 @@ kernel frequency. `LowProduct.lean` uses Hölder with exponents
 $166/43$ and $4.15$ for the two factors in the second moment.
 `SliceRate.lean` bounds the geometric sum by 35. `SumPrefixes.lean`
 combines these results with the ordinary slope moment.
-`Remaining.lean` supplies all three inputs of `PairGrid.Moments`.
+`SlopeMoments.lean` supplies all three inputs of `PairGrid.Moments`.
 
-The analytic hypothesis `Slope.Remaining` asks for a constant $D$ and
-`Projected.Profiles D`. For each $0<k\le j$ the same nonnegative array
+The intermediate statement `Projected.Profiles D` records the two
+bounds proved in `Sample.profiles_from_samples`. For each $0<k\le j$ the same nonnegative array
 $U$ on residues modulo $5^k$ must satisfy both bounds below. In the
 paper the array comes from absolute Fourier coefficients in a prescribed
 residue class. Write $w$ for the valuation and $s=k-w$.
@@ -202,15 +221,13 @@ residue class. Write $w$ for the valuation and $s=k-w$.
   norm over extensions by the low weights times
   $D(2.500001\sqrt{2.56365})^{i-j+w}3.27045^{2(j-k)}$.
 
-Both bounds range over arbitrary lengths. There is also a second
-proof of the implication to Theorem 1.1, described below.
+### Construction of the common coefficient array
 
-### Reduction to a common coefficient array
-
-`counting_of_expansion` takes the same finite inputs as `counting`,
-an additional finite upper test `SupGrid`, and the structural hypothesis
-`Projected.Tables M D` of `HighExpansion.lean`. The latter requires, for every
-pair of lengths, one common array satisfying the following conditions.
+The intermediate assertion `Projected.Tables M D` in
+`HighExpansion.lean` requires one array for every pair of lengths.
+`LawTables.lean` constructs it, and `SampleCertificate.lean` supplies
+the uniform inputs to this construction. The alternative entry point
+`counting_of_expansion` makes the following properties explicit.
 
 1. Its lower residues after removing the initial power of ten are
    dominated by mixtures of signed block tables as in `AliasMass.lean`.
@@ -243,13 +260,61 @@ in the affine expansion once the number of fixed digits reaches the
 block length. `HighExpansion.lean` peels the two lifts, combines their
 branches with the upper frequency table and proves `Splits` from `Upper`.
 
-The remaining mathematical task for this route is to construct
-`Tables` from the actual Fourier coefficients for arbitrary lengths.
-This includes the common array, domination on the lower residues and
-the decomposition of the nonlinear arguments on the upper digits.
-A separate finite test at each length would leave an infinite family
-of proof obligations. The current development gives no finite
-certificate for `Tables`.
+The shape of the reciprocal term is preserved when a block of digits
+is removed. `Shape.lean` gives the exact updated denominator, coefficients
+and shifts. `ShapeRow.lean` checks the six units after reduction to one
+block and applies the finite mesh in `RowGrid.lean`. `LayerStep.lean`
+splits the two lifts together with the frequency table. `Regular.lean`
+iterates the result with a bounded loss for the first block, and
+`ShapeStart.lean` identifies the initial shape in the actual word sum.
+
+`FrequencyLaw.lean` keeps separate labels for signed frequencies.
+`Model.lean` proves multiplication and the exact binary and base-five
+filters on a sampling grid divisible by $10^j$. `LawSplit.lean` computes
+the integer carry for each signed frequency. `LawHigh.lean` uses that
+carry for the upper rows. `LawResidue.lean` and `LawCover.lean` project
+the masses to the lower residues and handle an incomplete block.
+`LawOffset.lean` translates a carry $c$ by adding $(10^M-1)c$ to each
+block frequency. Over $t$ places the change is $(10^t-1)c$.
+`LawTables.lean` takes the minimum over the finitely many possible
+valuations at each residue. This works because each candidate bounds
+the Fourier supremum for all extensions of that residue. The minimum
+also satisfies every required lower-digit upper bound.
+
+### From one finite mesh to all sampling resolutions
+
+`SampleCertificate.lean` requires three tables. Each table specifies a
+trigonometric polynomial, a finite mesh, an integer $T>0$ and an error
+allowance. Let $f$ be the difference between the absolute digit product
+and the polynomial evaluated at the negative argument. The mesh checks
+$\|f\|_\infty\le E$ using an explicit Lipschitz bound $L$.
+
+For a sample size $N=KT^2$, `SampleWindow.lean` expresses $Kf$ as a
+sum of $K$ consecutive samples and a triangularly weighted sum of their
+first differences. Parseval and Cauchy–Schwarz in `SampleNorm.lean`
+give $TE+L/T$ for the sum of absolute normalized Fourier coefficients.
+The shift variation costs at most another $L/T$ in `SampleShift.lean`.
+Thus one array of masses independent of the shift covers the residual
+with total mass at most $TE+2L/T$. The proof chooses $N$ divisible by
+$10^j$ and by the squares of all three window parameters. No test
+depends on this auxiliary resolution.
+
+`Approximation.lean` checks the error transfer from the mesh.
+`Augment.lean` and `SampleModel.lean` append the residual frequencies
+to the polynomial. The three tests absorb the resulting mass as follows.
+
+* `Digit` bounds masses on the ten residue classes by $1.81$.
+* `Low` checks the binary mass bound and the order-$7/2$ and pointwise
+  bounds with margins for the added frequencies. `SampleOffset.lean`
+  proves the translation rules and `SampleCore.lean` restores the mesh
+  after translation.
+* `Rows` checks the correlation product with the residual allowance
+  added at every residue. Monotonicity in `SampleTests.lean` transfers
+  the test to the exact sampled expansion.
+
+The intermediate statements `Law.Data`, `Tables` and `Profiles`
+quantify over sampling resolutions or lengths. Lean proves all three
+from the finite inputs listed above.
 
 ### Independent proof of the valuation sum
 

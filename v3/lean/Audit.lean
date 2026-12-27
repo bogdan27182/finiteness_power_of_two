@@ -64,7 +64,9 @@ run_elab do
 #print CountingV3.Projected.Profiles
 #check CountingV3.Projected.factors
 #print axioms CountingV3.Projected.factors
-#print CountingV3.Slope.Remaining
+#print CountingV3.Paper.IndividualCertificates
+#print CountingV3.Weighted.Alphabet
+#print CountingV3.Weighted.Alphabet.Mesh
 #print CountingV3.Projected.SupGrid
 #print CountingV3.Weighted.Alphabet.LowCore
 #check CountingV3.Weighted.Alphabet.low_growth
@@ -84,6 +86,24 @@ run_elab do
 #check CountingV3.Projected.upper_splits
 #check CountingV3.Paper.counting_of_expansion
 #print axioms CountingV3.Paper.counting_of_expansion
+#print CountingV3.Projected.Shape.Test
+#check CountingV3.Projected.Shape.regular
+#check CountingV3.Projected.Shape.expanded
+#print CountingV3.Projected.Law.Model
+#print CountingV3.Projected.Law.Data
+#check CountingV3.Projected.Law.alias_le
+#check CountingV3.Projected.Law.cover
+#check CountingV3.Projected.Law.tables
+#print CountingV3.Projected.Sample.Approx
+#print CountingV3.Projected.Sample.Digit
+#print CountingV3.Projected.Sample.Low
+#print CountingV3.Projected.Sample.Rows
+#print CountingV3.Projected.Sample.Certificate
+#check CountingV3.Projected.Sample.bound_l1
+#check CountingV3.Projected.Sample.control
+#check CountingV3.Projected.Sample.finite_tables
+#check CountingV3.Projected.Sample.profiles_from_samples
+#print axioms CountingV3.Projected.Sample.profiles_from_samples
 #print CountingV3.PairGrid.Moments
 #print CountingV3.PairGrid.MomentB
 #check CountingV3.Correlations.affine
@@ -117,11 +137,17 @@ run_elab do
 #print axioms CountingV3.Disc.of_certificate
 #print CountingV3.MostSteps
 #print CountingV3.PerPattern
+#check CountingV3.Paper.individual_steps
+#check CountingV3.Paper.individual_steps_even
+#print axioms CountingV3.Paper.individual_steps_even
 #check CountingV3.Paper.individual_patterns
 #check CountingV3.Paper.distinct_patterns
 #check CountingV3.Paper.most_steps_sharp
 #print axioms CountingV3.Paper.most_steps_sharp
 #check CountingV3.Paper.counting
+#check CountingV3.Paper.counting_even
+#print axioms CountingV3.Paper.counting_even
+#print axioms CountingV3.Paper.distinct_patterns
 #check CountingV3.Paper.most_steps
 #print axioms CountingV3.transfer
 #print axioms CountingV3.Paper.counting

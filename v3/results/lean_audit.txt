@@ -1,5 +1,5 @@
-Checked 122 v3 modules and 97 v2 modules.
-Checked 3935 declarations including 3071 theorems and generated lemmas.
+Checked 153 v3 modules and 97 v2 modules.
+Checked 4336 declarations including 3372 theorems and generated lemmas.
 Only propext, Classical.choice and Quot.sound are allowed.
 def CountingV3.DensityBound : ℝ → Prop :=
 fun e =>
@@ -213,8 +213,27 @@ CountingV3.Projected.factors (G : CountingV3.PairGrid.Classes) (data : CountingV
   (h : CountingV3.Projected.Profiles D) :
   ∃ M, G.H ≤ M ∧ ∀ (l k : ℕ), k ≤ l → k ≠ 0 → CountingV3.Projected.ThreeFactors l k M
 'CountingV3.Projected.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
-def CountingV3.Slope.Remaining : Prop :=
-∃ D, 1 ≤ D ∧ CountingV3.Projected.Profiles D
+def CountingV3.Paper.IndividualCertificates : Prop :=
+∃ G,
+  CountingV3.Slope.LiftData ∧
+    CountingV3.Weighted.Data G ∧ CountingV3.Projected.SupGrid ∧ CountingV3.Projected.Sample.Certificate
+structure CountingV3.Weighted.Alphabet : Type
+number of parameters: 0
+fields:
+  CountingV3.Weighted.Alphabet.m : ℕ
+  CountingV3.Weighted.Alphabet.hm : 8 ≤ self.m
+  CountingV3.Weighted.Alphabet.size : ℕ
+  CountingV3.Weighted.Alphabet.hs : 0 < self.size
+  CountingV3.Weighted.Alphabet.val : Fin self.size → ℤ
+  CountingV3.Weighted.Alphabet.coef : Fin self.size → ℂ
+  CountingV3.Weighted.Alphabet.mass : Fin self.size → ℝ
+  CountingV3.Weighted.Alphabet.dominates : ∀ (i : Fin self.size), ‖self.coef i‖ ≤ self.mass i
+constructor:
+  CountingV3.Weighted.Alphabet.mk (m : ℕ) (hm : 8 ≤ m) (size : ℕ) (hs : 0 < size) (val : Fin size → ℤ)
+    (coef : Fin size → ℂ) (mass : Fin size → ℝ) (dominates : ∀ (i : Fin size), ‖coef i‖ ≤ mass i) :
+    CountingV3.Weighted.Alphabet
+def CountingV3.Weighted.Alphabet.Mesh : ℕ → ℕ → (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun s M f L b => 0 < M ∧ ∀ t ≤ M * 5 ^ s, f (↑t / ↑M) + L * (1 / ↑M) ≤ b
 def CountingV3.Projected.SupGrid : Prop :=
 ∃ m M,
   0 < m ∧ CountingV3.Weighted.Alphabet.Mesh m M (CountingV3.liftAbs m) (CountingV3.Slope.cost m / 10 ^ m) (2.500032 ^ m)
@@ -299,14 +318,14 @@ CountingV3.Projected.Expands.step : ∀ {r h u : ℕ}
   (c : ℝ),
   0 ≤ c →
     (∀ (a b : CountingV3.Completion.R5 u),
-        CountingV3.Projected.Expands (fun t v => f (CountingV3.Slope.pack a t) (CountingV3.Slope.pack b v))
+        CountingV3.Projected.Expands (fun t v => f (CountingV3.Slope.join a t) (CountingV3.Slope.join b v))
           (c * row.entry a b)) →
       CountingV3.Projected.Expands f c
 CountingV3.Projected.Expands.initial : ∀ {r h u : ℕ}
   (f : CountingV3.Completion.R5 (u + r) → CountingV3.Completion.R5 (u + h) → ℝ) (c : ℝ),
   0 ≤ c →
     (∀ (a b : CountingV3.Completion.R5 u),
-        CountingV3.Projected.Expands (fun t v => f (CountingV3.Slope.pack a t) (CountingV3.Slope.pack b v)) c) →
+        CountingV3.Projected.Expands (fun t v => f (CountingV3.Slope.join a t) (CountingV3.Slope.join b v)) c) →
       CountingV3.Projected.Expands f (c * √(5 ^ u))
 CountingV3.Projected.iterated (data : CountingV3.Slope.LiftData) :
   ∃ C,
@@ -419,6 +438,106 @@ CountingV3.Paper.counting_of_expansion (G : CountingV3.PairGrid.Classes) (data :
           ↑{n ∈ Finset.Icc 1 ⌊X⌋₊ | List.countP (fun d => decide (Odd d)) (Nat.digits 10 (2 ^ n)) ≤ K}.card ≤
             C * X ^ 0.504513
 'CountingV3.Paper.counting_of_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CountingV3.Projected.Shape.Test : {i : ℕ} → (CountingV3.Completion.R5 i → ℝ) → Prop :=
+fun {i} B =>
+  ∃ M,
+    0 < M ∧
+      ∀ (c : ZMod (2 ^ i)),
+        ∀ t ≤ M * 5 ^ i,
+          ∀ u ≤ M * 5 ^ i,
+            CountingV3.Correlations.cube (CountingV3.Correlations.corr (CountingV3.Projected.Shape.counts i ↑c.val)) ^
+                      2 *
+                    CountingV3.Correlations.cube (CountingV3.Correlations.corr B) ^ 2 *
+                  CountingV3.Correlations.cube
+                    (CountingV3.Correlations.energy (CountingV3.Projected.Shape.sample i M t)) *
+                CountingV3.Correlations.cube
+                  (CountingV3.Correlations.energy (CountingV3.Projected.Shape.sample i M u)) ≤
+              (5 ^ i * 3.27045 ^ (4 * i)) ^ 6
+CountingV3.Projected.Shape.regular {n r h R : ℕ} (S : CountingV3.Projected.Shape n) (hn : 0 < n) (hv : S.valid)
+  (hr : r ≤ n) (hh : h ≤ r) (ht : h = 0 ∨ 5 ^ R ∣ S.t) {F : CountingV3.Completion.R5 h → ℝ}
+  (hf : CountingV3.Projected.Shape.Regular R F) (c : ℤ) (x y : ℝ) : CountingV3.Projected.Expands (S.value r h c F x y) 1
+CountingV3.Projected.Shape.expanded {s r k h R : ℕ} {B : ℝ} (hb : 1 ≤ B) (hs : 0 < s) (hh : 0 < h) (hr : h ≤ r)
+  (a : CountingV3.Completion.R5 s) (ha : ¬5 ∣ ZMod.val a) (p : ℕ) (hp : ¬5 ∣ p) (L : CountingV3.Completion.R5 (k + h))
+  (hL : IsUnit L) (c : ℤ) {F : CountingV3.Completion.R5 h → ℝ} (hf : CountingV3.Projected.Shape.Initial R B F)
+  (x y : ℝ) :
+  CountingV3.Projected.Expands (CountingV3.Projected.innerSum s r k h a p L c F x y)
+    (CountingV3.Projected.Shape.overhead R B)
+def CountingV3.Projected.Law.Model : CountingV3.Projected.Law → ℕ → ℕ → Prop :=
+fun P i N =>
+  ∀ (x : ℝ),
+    ∃ b,
+      (∀ a ∈ P.t, ‖b a‖ ≤ P.mass a) ∧
+        ∀ (u : ℕ),
+          ↑‖CountingV3.digitProduct i (x + ↑u / ↑N)‖ = ∑ a ∈ P.t, b a * EvenPowerDigits.e (-↑(P.val a) * ↑u / ↑N)
+def CountingV3.Projected.Law.Data : ℕ → ℕ → ℕ → ℝ → Prop :=
+fun M R N E =>
+  (∃ P, P.Model 1 N ∧ (∀ (c : ℤ) (z : CountingV3.Completion.R5 1), P.total 1 c z ≤ 1.81) ∧ P.norm ≤ E) ∧
+    (∃ A,
+        A.m = M ∧
+          (CountingV3.Projected.Law.ofAlphabet A A.m).Model A.m N ∧
+            ∀ (c : ℤ), (CountingV3.Projected.Law.offset A c).LowCore) ∧
+      ∃ Q, Q.Model R N ∧ Q.Pass R
+CountingV3.Projected.Law.alias_le {P : CountingV3.Projected.Law} {j N : ℕ} (hp : P.Model j N) (hn : 10 ^ j ∣ N)
+  (ξ : CountingV3.Completion.R5 j) (hN : 0 < N) : CountingV3.Projected.supFT j ξ ≤ P.total j 0 (2 ^ j * ξ)
+CountingV3.Projected.Law.cover {w j t m M : ℕ} {D : ℝ} {P Q V : CountingV3.Projected.Law} (hj : w ≤ j) (hm : m < M)
+  (ht : M ∣ t) (hp : P.total w 0 0 ≤ 1.81 ^ w) (hq : 5 ^ m * Q.norm ≤ D) (hv : V.Shift M t)
+  {U : CountingV3.Completion.R5 (w + (t + m)) → ℝ}
+  (hu :
+    ∀ d ∈ CountingV3.Projected.residues (w + (t + m)) w,
+      U d ≤ (P.times (V.times Q t) w).total (w + (t + m)) 0 (2 ^ j * d)) :
+  CountingV3.Projected.Cover M (t + m) j w U D
+CountingV3.Projected.Law.tables {M R : ℕ} {E : ℝ} (hr : 0 < R) (he : 1 ≤ E)
+  (h : ∀ (j : ℕ), ∃ N, 0 < N ∧ 10 ^ j ∣ N ∧ CountingV3.Projected.Law.Data M R N E) :
+  ∃ D, 1 ≤ D ∧ CountingV3.Projected.Tables M D
+def CountingV3.Projected.Sample.Approx : CountingV3.Weighted.Alphabet → ℕ → ℕ → ℝ → Prop :=
+fun A i T ε =>
+  0 < T ∧
+    ∃ E M,
+      0 ≤ E ∧
+        CountingV3.Weighted.Alphabet.Mesh 0 M (fun x => ‖CountingV3.Projected.Sample.err A i x‖)
+            (CountingV3.Projected.Sample.lip A i) E ∧
+          ↑T * E + CountingV3.Projected.Sample.lip A i / ↑T + CountingV3.Projected.Sample.lip A i / ↑T ≤ ε
+def CountingV3.Projected.Sample.Digit : CountingV3.Weighted.Alphabet → ℕ → ℝ → Prop :=
+fun A T ε =>
+  CountingV3.Projected.Sample.Approx A 1 T ε ∧
+    ∀ (c : ZMod 10) (z : CountingV3.Completion.R5 1),
+      (CountingV3.Projected.Law.ofAlphabet A A.m).total 1 (↑c.val) z + ε ≤ 1.81
+def CountingV3.Projected.Sample.Low : CountingV3.Weighted.Alphabet → ℕ → ℝ → Prop :=
+fun A T ε =>
+  CountingV3.Projected.Sample.Approx A A.m T ε ∧
+    (∀ (c : ZMod (2 ^ A.m)), A.massAt A.m ↑c.val + ε ≤ 2.9809 ^ A.m) ∧
+      (∃ B M,
+          B + ε < 1.96 ^ A.m ∧
+            CountingV3.Weighted.Alphabet.Mesh A.m M (fun x => CountingV3.Slope.N 3.5 (A.psi A.m x)) (A.Lpsi A.m) B) ∧
+        ∀ (a : CountingV3.Completion.R5 A.m),
+          CountingV3.Slope.good Finset.univ a →
+            ∀ (c : ZMod (2 ^ A.m)),
+              ∃ B M,
+                B + ε * 3 ^ A.m < 5.634 ^ A.m ∧
+                  CountingV3.Weighted.Alphabet.Mesh A.m M (fun x => A.V A.m (↑c.val) x a 0) (A.Lval A.m ↑c.val) B
+def CountingV3.Projected.Sample.Rows : CountingV3.Weighted.Alphabet → ℕ → ℕ → ℝ → Prop :=
+fun A i T ε =>
+  CountingV3.Projected.Sample.Approx A i T ε ∧
+    ∀ (c : ZMod (10 ^ i)),
+      CountingV3.Projected.Shape.Test fun z => (CountingV3.Projected.Law.ofAlphabet A A.m).total i (↑c.val) z + ε
+def CountingV3.Projected.Sample.Certificate : Prop :=
+∃ A B C R S T U a b c,
+  0 < R ∧
+    CountingV3.Projected.Sample.Digit A S a ∧
+      CountingV3.Projected.Sample.Low B T b ∧ CountingV3.Projected.Sample.Rows C R U c
+CountingV3.Projected.Sample.bound_l1 {N K T : ℕ} [NeZero N] {L E : ℝ} (hk : 0 < K) (ht : 0 < T) (hn : N = K * T ^ 2)
+  (hl : 0 ≤ L) (he : 0 ≤ E) {f : ZMod N → ℂ} (hf : ∀ (a : ZMod N), ‖f a‖ ≤ E)
+  (hd : ∀ (a : ZMod N), ‖CountingV3.Projected.Sample.diff f a‖ ≤ L / ↑N) :
+  ∑ ξ, ‖CountingV3.Projected.Sample.dft f ξ‖ ≤ ↑T * E + L / ↑T
+CountingV3.Projected.Sample.control {N K T : ℕ} [NeZero N] {L E : ℝ} {f : ℝ → ℂ} (hk : 0 < K) (ht : 0 < T)
+  (hn : N = K * T ^ 2) (hl : 0 ≤ L) (he : 0 ≤ E) (hp : Function.Periodic f 1) (hf : ∀ (x : ℝ), ‖f x‖ ≤ E)
+  (hd : ∀ (x y : ℝ), ‖f x - f y‖ ≤ L * |x - y|) : CountingV3.Projected.Sample.Controls N f (↑T * E + L / ↑T + L / ↑T)
+CountingV3.Projected.Sample.finite_tables (h : CountingV3.Projected.Sample.Certificate) :
+  ∃ M D, 0 < M ∧ 1 ≤ D ∧ CountingV3.Projected.Tables M D
+CountingV3.Projected.Sample.profiles_from_samples (data : CountingV3.Slope.LiftData)
+  (grid : CountingV3.Projected.SupGrid) (h : CountingV3.Projected.Sample.Certificate) :
+  ∃ D, 1 ≤ D ∧ CountingV3.Projected.Profiles D
+'CountingV3.Projected.Sample.profiles_from_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
 def CountingV3.PairGrid.Moments : CountingV3.PairGrid.Classes → Prop :=
 fun G =>
   ∃ A,
@@ -622,21 +741,37 @@ def CountingV3.PerPattern : Prop :=
       ∀ T ⊆ Finset.range (2 * CountingV3.t 3.82255 X),
         ∀ (a m : ℕ) (b : ℤ),
           1 ≤ a → ¬5 ∣ a → ¬5 ∣ m → ↑(CountingV3.hits (2 * CountingV3.t 3.82255 X) X a m b T).card ≤ A * X ^ 0.504512581
-CountingV3.Paper.individual_patterns (G : CountingV3.PairGrid.Classes) (data : CountingV3.Slope.LiftData)
-  (w : CountingV3.Weighted.Data G) (hs : CountingV3.Slope.Remaining) : CountingV3.PerPattern
-CountingV3.Paper.distinct_patterns (G : CountingV3.PairGrid.Classes) (data : CountingV3.Slope.LiftData)
-  (w : CountingV3.Weighted.Data G) (hs : CountingV3.Slope.Remaining) :
+CountingV3.Paper.individual_steps (h : CountingV3.Paper.IndividualCertificates) (K : ℕ) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        ∀ (a m : ℕ) (b : ℤ), 1 ≤ a → ¬5 ∣ a → ¬5 ∣ m → ↑(CountingV3.progression K X a m b).card ≤ C * X ^ 0.504513
+CountingV3.Paper.individual_steps_even (h : CountingV3.Paper.IndividualCertificates) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        ∀ (a : ℕ) (b : ℤ),
+          1 ≤ a →
+            ¬5 ∣ a →
+              ↑{j ∈ Finset.Icc 1 ⌊X⌋₊ | 1 ≤ b + ↑a * ↑j ∧ ∀ d ∈ Nat.digits 10 (2 ^ (b + ↑a * ↑j).toNat), Even d}.card ≤
+                C * X ^ 0.504513
+'CountingV3.Paper.individual_steps_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountingV3.Paper.individual_patterns (h : CountingV3.Paper.IndividualCertificates) : CountingV3.PerPattern
+CountingV3.Paper.distinct_patterns (h : CountingV3.Paper.IndividualCertificates) :
   ∃ B, 0 < B ∧ ∀ᶠ (X : ℝ) in Filter.atTop, B * X ^ 0.495487 ≤ ↑(CountingV3.patterns (2 * CountingV3.t 3.82255 X) X).card
 CountingV3.Paper.most_steps_sharp (h : CountingV3.Disc.Certificate) : CountingV3.DensityBound 0.492762
 'CountingV3.Paper.most_steps_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
-CountingV3.Paper.counting (G : CountingV3.PairGrid.Classes) (data : CountingV3.Slope.LiftData)
-  (w : CountingV3.Weighted.Data G) (hs : CountingV3.Slope.Remaining) (K : ℕ) :
+CountingV3.Paper.counting (h : CountingV3.Paper.IndividualCertificates) (K : ℕ) :
   ∃ C,
     0 < C ∧
       ∀ (X : ℝ),
         2 ≤ X →
           ↑{n ∈ Finset.Icc 1 ⌊X⌋₊ | List.countP (fun d => decide (Odd d)) (Nat.digits 10 (2 ^ n)) ≤ K}.card ≤
             C * X ^ 0.504513
+CountingV3.Paper.counting_even (h : CountingV3.Paper.IndividualCertificates) :
+  ∃ C, 0 < C ∧ ∀ (X : ℝ), 2 ≤ X → ↑{n ∈ Finset.Icc 1 ⌊X⌋₊ | ∀ d ∈ Nat.digits 10 (2 ^ n), Even d}.card ≤ C * X ^ 0.504513
+'CountingV3.Paper.counting_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingV3.Paper.distinct_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
 CountingV3.Paper.most_steps (h : CountingV3.Disc.Certificate) : CountingV3.MostSteps 3.3126 0.492762 0.99993
 'CountingV3.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CountingV3.Paper.counting' depends on axioms: [propext, Classical.choice, Quot.sound]

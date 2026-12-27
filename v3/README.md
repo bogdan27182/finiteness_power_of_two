@@ -11,18 +11,18 @@ this corollary, including the passage to ordinary decimal digits.
 ## Proof files
 
 * [Lean proofs](lean/README.md) reduce Theorem 1.2 to a finite certificate
-  on 51,200 angular cells. For Theorem 1.1 they cover the transfer,
-  completion, both slope moments from finite tests, the shared frequency
-  calculation, summation over valuations and the final counting argument.
-  Two analytic bounds remain in [SumPrefixes.lean](lean/CountingV3/SumPrefixes.lean).
-  They concern the low digits and extensions of a prefix. An alternative
-  reduction proves both from conditions on a common coefficient array.
-  Constructing this array for arbitrary lengths remains open in Lean.
-  The new block tests differ from the tests
-  in the C supplement. Their numerical values have yet to be verified.
+  on 51,200 angular cells. For Theorem 1.1 and Corollary 6.2 they give
+  a deduction from the five finite inputs in `IndividualCertificates`.
+  This includes both slope moments, the projected quadratic estimate
+  and the passage to ordinary decimal digits. The theorem
+  `counting_even` specializes the conclusion to step one with every
+  digit even. The block lengths, polynomial coefficients, comparison
+  tables and numerical bounds for these inputs still need witnesses.
+  Some of the sufficient tests may require very large blocks.
 * [Computations](verification/README.md) cover the C programs, coefficient
   table, saved reports, and commands for repeating the large calculations.
-  The Lean build does not use C output as proof.
+  These programs check the conditions used in the paper. They do not
+  discharge the different conditions in the Lean argument.
 
 Run these commands from this directory.
 

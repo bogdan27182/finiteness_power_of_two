@@ -1,4 +1,4 @@
-import CountingV3.HighExpansion
+import CountingV3.SampleCertificate
 
 namespace CountingV3.Slope
 noncomputable section
@@ -6,11 +6,10 @@ open Real Finset Filter EvenPowerDigits Completion
 open scoped Classical ComplexConjugate
 set_option maxHeartbeats 1500000
 
-/-! Bridge from the remaining inputs to the public counting theorem. -/
+/-! Combine the two slope moments with the projected estimate. -/
 
-def Remaining := ∃ D : ℝ, 1 ≤ D ∧ Projected.Profiles D
-
-theorem moments (G : PairGrid.Classes) (data : LiftData) (w : Weighted.Data G) (h : Remaining) : PairGrid.Moments G := by
+theorem moments (G : PairGrid.Classes) (data : LiftData) (w : Weighted.Data G)
+    (h : ∃ D : ℝ, 1 ≤ D ∧ Projected.Profiles D) : PairGrid.Moments G := by
   obtain ⟨B,hB,hO⟩ := ordinary_uniform G data
   obtain ⟨D,hD,hBmax⟩ := Weighted.maximal_uniform G data w
   obtain ⟨L,hL,h⟩ := h

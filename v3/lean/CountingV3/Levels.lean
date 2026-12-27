@@ -18,7 +18,7 @@ def AffineMoments {l : ℕ} (T : Finset (ZMod (5^l))) (M b v : ℝ)
       (∑ w ∈ fiber j c, liftAbs j (x+↑(a*w))) ≤
         M * exp (min (j*log b) (j*log 4.17643 + H j a / v))
 
-/-- The outstanding analytic inputs, uniformly in the length. The
+/-- Uniform moment bounds used to define level sets. The
 first-block estimate is for arbitrary translations and shifts. -/
 def SlopeEstimates : Prop :=
   ∃ A : ℝ, 0 < A ∧ ∃ d : ℕ, ∀ l : ℕ, 1 ≤ l →

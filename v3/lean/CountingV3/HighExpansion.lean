@@ -77,7 +77,7 @@ theorem upper_splits (he : s+w = k) (hw : w < k) (hj : k+h ≤ s+r)
     Fin.sum_univ_eq_sum_range (fun l => weight k h l (0+Q.val) *
       phi h (branch k h l (0+Q.val)) (reduce k h (2^h*gArg a.val p (10^s) L v b.val u.val)))]
 
-/-- The outstanding construction uses one array for the lower masses
+/-- The joint coefficient construction uses one array for the lower masses
 and for the upper coefficient majorants. -/
 def Tables (M : ℕ) (D : ℝ) :=
   ∀ k h : ℕ, 0 < k → ∃ U : R5 k → ℝ, (∀ d, 0 ≤ U d) ∧

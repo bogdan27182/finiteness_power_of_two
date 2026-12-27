@@ -19,7 +19,7 @@ def LevelCover (l : ℕ) (M : ℝ) : Prop :=
     ∀ P ∈ S, ∃ b u v y : ℝ, listed b u v ∧ 0 ≤ y ∧
       (∀ j ≤ l, AffineBound P j (M * exp (affineLog l j b v y))) ∧ FirstBound P M u y
 
-/-- The outstanding estimates in Section 4, for one affine block and the
+/-- The level estimates in Section 4, for one affine block and the
 initial interval on the same level set. The nonunit slopes can be added
 to any set, as neither estimate tests them. -/
 def LevelEstimate : Prop :=

@@ -8,15 +8,16 @@ $2^n$ has at most $K$ odd decimal digits. Finiteness for $K=0$ remains open.
 | Version | Counting bound in the paper | Proof files |
 | --- | --- | --- |
 | [v2](v2/README.md) | $S_K(X) \ll_K X^{0.55635}$ | [Lean](v2/lean/README.md), [certificates](v2/certificates/), [searches](v2/searches/) |
-| [v3](v3/README.md) | $S_K(X) \ll_K X^{0.504513}$ | [Partial Lean formalization](v3/lean/README.md), [numerical verification](v3/verification/README.md) |
+| [v3](v3/README.md) | $S_K(X) \ll_K X^{0.504513}$ | [Lean proofs and assumptions](v3/lean/README.md), [numerical verification](v3/verification/README.md) |
 
 For most progression steps coprime to five, the v3 Lean proof establishes
 $O_K(X^{0.497853})$ without any external input. Step one may be exceptional.
 Lean reduces the sharper most-steps exponent $0.492762$ to finite
-comparisons on a fixed grid. The proof of the individual exponent
-$0.504513$ derives the two slope moments from finite block tests. It still
-requires two estimates for arbitrary lengths in Section 6. The block
-tests are sufficient conditions whose numerical values remain unchecked.
+comparisons on a fixed grid. For the individual exponent $0.504513$, Lean proves the
+deduction from five groups of finite tests, including the two prefix
+estimates in Section 6. The tests in the Lean argument differ from
+those in the paper. No witnesses for these tests are supplied and the
+C reports do not establish them.
 
 ## Checks
 
