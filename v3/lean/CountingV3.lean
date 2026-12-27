@@ -31,6 +31,17 @@ theorem counting (G : PairGrid.Classes) (data : Slope.LiftData) (w : Weighted.Da
   CountingV3.counting (transfer (by norm_num) (by norm_num))
     (individual_sum G data w hs) K
 
+/-- Alternative reduction via the low coefficient classes and affine rows. -/
+theorem counting_of_expansion (G : PairGrid.Classes) (data : Slope.LiftData) (w : Weighted.Data G)
+    (grid : Projected.SupGrid) {M : ℕ} (hm : 0 < M) {D : ℝ} (hd : 1 ≤ D)
+    (h : Projected.Tables M D) (K : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ X : ℝ, 2 ≤ X →
+      (((Icc 1 ⌊X⌋₊).filter fun n =>
+        ((10:ℕ).digits (2^n)).countP (fun d => decide (Odd d)) ≤ K).card : ℝ)
+        ≤ C * X^(0.504513:ℝ) :=
+  counting G data w (Projected.profiles_of_expansion hm data grid hd
+    (Projected.assembly hd (Projected.bands_of_tables hd h))) K
+
 /-- Theorem 1.2 from the finite boundary comparisons of Appendix A. -/
 theorem most_steps (h : Disc.Certificate) : MostSteps 3.3126 0.492762 0.99993 :=
   CountingV3.most_steps (by norm_num) (by norm_num) (by norm_num)

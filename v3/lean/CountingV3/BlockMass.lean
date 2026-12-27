@@ -56,9 +56,9 @@ theorem Q_split (hi : A.m ∣ i) (j : ℕ) (a : ℕ) (x : ℝ) (c : ℤ) {e : �
     exact A.break_word hi j a u hu x v (mem_range.mp (mem_filter.mp hv).1) _
   simp [hx]
 
-variable {S : PairGrid.Class} {T : ℝ}
+variable {S : PairGrid.Class} {T H d : ℝ}
 
-theorem V_top (h : A.Scalars S T) (hs : A.m ∣ s)
+theorem V_top (h : A.Core S T H d) (hs : A.m ∣ s)
     (a : ℕ) (ha : ¬5 ∣ a) (ht : (a:R5 8) ∈ S) (c : ℤ) (x : ℝ) (u : R5 s) :
     A.V s c x a u ≤ T^s := by
   obtain ⟨n,rfl⟩ := hs

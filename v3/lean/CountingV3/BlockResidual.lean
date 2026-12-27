@@ -10,7 +10,7 @@ set_option maxHeartbeats 1500000
 namespace Alphabet
 variable (A : Alphabet) {i j s : ℕ}
 
-variable {S : PairGrid.Class} {T p : ℝ} {k : ℕ}
+variable {S : PairGrid.Class} {T H d p : ℝ} {k : ℕ}
 
 theorem high_sq (hi : A.m ∣ i) (hm : A.m ≤ j) (hj : j ≤ i) (hk : k ≤ j)
     {B : R5 j → ℝ} (hB : ∀ x ξ, ‖ft (Slope.phi j x) ξ‖ ≤ B ξ) (x : ℝ) (a : R5 i) :
@@ -47,7 +47,7 @@ theorem high_sq (hi : A.m ∣ i) (hm : A.m ≤ j) (hj : j ≤ i) (hk : k ≤ j)
   simp only [high,P,inc_join hk,Y,good_join (A.hm.trans (hm.trans hj)),ha,if_false,av_const,
     sub_self,abs_zero,ne_eq,OfNat.ofNat_ne_zero,not_false_eq_true,zero_pow,mul_zero,le_refl]
 
-theorem residual (h : A.Scalars S T) (ht : 1 ≤ T)
+theorem residual (h : A.Core S T H d) (ht : 1 ≤ T)
     (hi : A.m ∣ i) (hj : j ≤ i) (hj' : A.m ∣ j) (hm : A.m ≤ j)
     (hk : k ≤ j) (hp : 2 ≤ p) {B : R5 j → ℝ}
     (hB : ∀ x ξ, ‖ft (Slope.phi j x) ξ‖ ≤ B ξ) (x : ℝ) :

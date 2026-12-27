@@ -13,7 +13,7 @@ variable {S : PairGrid.Class} {T p : ℝ}
 
 theorem deleted_le (h : A.Scalars S T) (x : ℝ) :
     (∑ v ∈ A.deleted, A.W A.m v) * liftAbs A.m x ≤ 1/2 * 4.17643^A.m := by
-  obtain ⟨M,B,_,hg,hb⟩ := h.2.2.2.2.2
+  obtain ⟨M,B,_,hg,hb⟩ := h.2.2.2
   refine le_trans (mul_le_mul_of_nonneg_left ?_ (sum_nonneg fun _ _ => A.W_nn ..)) hb
   apply mesh hg (fun z => by simpa using CountingV3.lift_add A.m z 1)
     (div_nonneg (cost_nonneg _) (by positivity)) _ x
@@ -61,7 +61,7 @@ theorem X_growth (h : A.Scalars S T) (ht : 1 ≤ T) (data : LiftData)
       have hh (a : R5 A.m) : A.X S A.m x a ≤ T^A.m := by
         unfold X
         split
-        · exact A.first_V h _ _ ‹_›
+        · exact A.first_V h.2.1 _ _ ‹_›
         positivity
       refine (N_mono hp' (A.X_nn S A.m x) hh).trans ?_
       rw [N_const hp' _ (by positivity)]

@@ -1,4 +1,4 @@
-import CountingV3.SumPrefixes
+import CountingV3.HighExpansion
 
 namespace CountingV3.Slope
 noncomputable section

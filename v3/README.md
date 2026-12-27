@@ -15,8 +15,10 @@ this corollary, including the passage to ordinary decimal digits.
   completion, both slope moments from finite tests, the shared frequency
   calculation, summation over valuations and the final counting argument.
   Two analytic bounds remain in [SumPrefixes.lean](lean/CountingV3/SumPrefixes.lean).
-  They concern the same coefficient array, one for the low digits and one
-  for extensions of a prefix. The new block tests differ from the tests
+  They concern the low digits and extensions of a prefix. An alternative
+  reduction proves both from conditions on a common coefficient array.
+  Constructing this array for arbitrary lengths remains open in Lean.
+  The new block tests differ from the tests
   in the C supplement. Their numerical values have yet to be verified.
 * [Computations](verification/README.md) cover the C programs, coefficient
   table, saved reports, and commands for repeating the large calculations.

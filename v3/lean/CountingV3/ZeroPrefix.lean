@@ -34,11 +34,11 @@ theorem zero_split (h : A.Scalars S T) (j : ℕ) (g : ℕ → ℝ) :
     · rintro ⟨h₂,h₅⟩
       have hh := (pow_dvd_pow (2:ℤ) (Nat.le_add_right A.m j)).trans h₂
       have ha := (dvd_add_left (dvd_mul_of_dvd_left (pow_dvd_pow_of_dvd (by decide : (2:ℤ) ∣ 10) _) _)).mp hh
-      have he := h.2.2.2.2.1 v (mem_filter.mpr ⟨mem_filter.mpr ⟨hv,by simpa using ha⟩,h₅⟩)
+      have he := h.2.2.1 v (mem_filter.mpr ⟨mem_filter.mpr ⟨hv,by simpa using ha⟩,h₅⟩)
       rw [he,zero_add,hz] at h₂
       exact ⟨⟨ha,h₅⟩,h₂⟩
     · rintro ⟨⟨ha,h₅⟩,h₂⟩
-      have he := h.2.2.2.2.1 v (mem_filter.mpr ⟨mem_filter.mpr ⟨hv,by simpa using ha⟩,h₅⟩)
+      have he := h.2.2.1 v (mem_filter.mpr ⟨mem_filter.mpr ⟨hv,by simpa using ha⟩,h₅⟩)
       rw [he,zero_add,hz]
       exact ⟨h₂,dvd_zero _⟩
   simp_rw [hd]
@@ -73,7 +73,7 @@ theorem X_eq (h : A.Scalars S T) (hj : 8 ≤ j) (x : ℝ) (a : R5 (A.m+j)) :
     · simp [Q,set,cond,A.mp.ne',f]
     refine sum_congr rfl fun v hv => ?_
     have h₀ := mem_range.mp (mem_filter.mp (mem_filter.mp hv).1).1
-    have hw := h.2.2.2.2.1 v hv
+    have hw := h.2.2.1 v hv
     have hu := A.break_word dvd_rfl j a.val 0 (Or.inr rfl) x v h₀ 0
     simpa only [f,hw,low,Int.cast_zero,mul_zero,Nat.cast_zero,ZMod.val_zero,add_zero,
       ZMod.natCast_zmod_val] using hu

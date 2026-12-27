@@ -11,7 +11,7 @@ set_option maxHeartbeats 1500000
 namespace Alphabet
 variable (A : Alphabet) {i j s : ℕ}
 
-variable {S : PairGrid.Class} {T : ℝ} {k : ℕ}
+variable {S : PairGrid.Class} {T H d : ℝ} {k : ℕ}
 
 def Y (S : PairGrid.Class) (s : ℕ) (x : ℝ) (a : R5 s) :=
   if Slope.good S a then A.Q A.m s 0 x a else 0
@@ -19,7 +19,7 @@ def Y (S : PairGrid.Class) (s : ℕ) (x : ℝ) (a : R5 s) :=
 theorem Y_nn (S : PairGrid.Class) (s : ℕ) (x : ℝ) (a : R5 s) : 0 ≤ A.Y S s x a := by
   unfold Y; split; exact A.Q_nn ..; exact le_rfl
 
-theorem sup_Y (h : A.Scalars S T) (ht : 1 ≤ T) (hs : A.m ∣ s) (x : ℝ) (a : R5 s) :
+theorem sup_Y (h : A.Core S T H d) (ht : 1 ≤ T) (hs : A.m ∣ s) (x : ℝ) (a : R5 s) :
     A.Y S s x a ≤ T^s := by
   unfold Y
   split
@@ -50,16 +50,16 @@ theorem V_av (a : R5 j) (c : ℤ) (x : ℝ) :
   rw [av_mul]
   exact congrArg (A.W j v * ·) (av_perm (Equiv.addLeft (a*(A.valAt j v:R5 j))) (Slope.phi j x))
 
-def Small (k : ℕ) := ∀ c x, 5^A.m * (A.massAt k c * av (Slope.phi k x)) ≤ 1/2 * 4.17643^k
+def Small (D : ℝ) (k : ℕ) := ∀ c x, 5^A.m * (A.massAt k c * av (Slope.phi k x)) ≤ 1/2 * D^k
 
-theorem P_low (hi : A.m ∣ i) (hm : A.m ≤ j) (hj : j ≤ i)
-    (h : A.Small j) (x : ℝ) (a : R5 i) (u : R5 j) :
-    P j (A.Y S (i+j) x) (Slope.join a u) ≤ 1/2*4.17643^j * A.Y S i x a := by
+theorem P_low {D : ℝ} (hi : A.m ∣ i) (hm : A.m ≤ j) (hj : j ≤ i)
+    (h : A.Small D j) (x : ℝ) (a : R5 i) (u : R5 j) :
+    P j (A.Y S (i+j) x) (Slope.join a u) ≤ 1/2*D^j * A.Y S i x a := by
   rw [P_join]
   by_cases ha : Slope.good S a
   · obtain ⟨F,r,c,y,hF,hr,he⟩ := A.split_Y hi (hm.trans hj) hj ha x
     simp_rw [he]
-    rw [av_sum,← hr,mul_comm (1/2*4.17643^j),sum_mul]
+    rw [av_sum,← hr,mul_comm (1/2*D^j),sum_mul]
     refine sum_le_sum fun w hw => ?_
     rw [av_mul]
     refine mul_le_mul_of_nonneg_left ?_ (hF w hw).1
@@ -68,7 +68,7 @@ theorem P_low (hi : A.m ∣ i) (hm : A.m ≤ j) (hj : j ≤ i)
     exact h _ _
   simp only [Y,good_join (A.hm.trans (hm.trans hj)),ha,if_false,av_const,mul_zero,le_refl]
 
-theorem fiber_top (h : A.Scalars S T) (hi : A.m ∣ i) (hm : A.m ≤ j) (hj : j ≤ i)
+theorem fiber_top (h : A.Core S T H d) (hi : A.m ∣ i) (hm : A.m ≤ j) (hj : j ≤ i)
     (hj' : A.m ∣ j) (x : ℝ) (a : R5 i) (u : R5 j) :
     A.Y S (i+j) x (Slope.join a u) ≤ T^j * A.Y S i x a := by
   by_cases ha : Slope.good S a
@@ -78,7 +78,7 @@ theorem fiber_top (h : A.Scalars S T) (hi : A.m ∣ i) (hm : A.m ≤ j) (hj : j 
       (A.V_top h hj' a.val ha.1 ha.2 _ _ _) (hF w hw).1
   simp only [Y,good_join (A.hm.trans (hm.trans hj)),ha,if_false,mul_zero,le_refl]
 
-theorem high_top (h : A.Scalars S T) (hi : A.m ∣ i) (hm : A.m ≤ j) (hj : j ≤ i)
+theorem high_top (h : A.Core S T H d) (hi : A.m ∣ i) (hm : A.m ≤ j) (hj : j ≤ i)
     (hj' : A.m ∣ j) (hk : k ≤ j) (x : ℝ) (a : R5 i) (u : R5 j) :
     |high k (A.Y S (i+j) x) (Slope.join a u)| ≤ T^j * A.Y S i x a := by
   have h₀ := A.fiber_top h hi hm hj hj' x a

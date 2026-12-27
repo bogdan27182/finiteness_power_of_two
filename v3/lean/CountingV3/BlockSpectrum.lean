@@ -111,23 +111,24 @@ theorem noise_norm (B : R5 s → ℝ) (k : ℕ) {D : ℝ} (hd : 0 ≤ D)
     (sum_le_sum_of_subset_of_nonneg (subset_univ S) (by intros; positivity)) (by norm_num))
       (by unfold G; positivity)
 
-theorem envelope {S : PairGrid.Class} {T : ℝ} (h : A.Scalars S T)
+theorem envelope {d : ℝ}
     (h₂ : Grid 2 (√2.56365)) (k : ℕ) :
-    ∃ E : ℝ, 0 < E ∧ ∀ j : ℕ, A.m ∣ j → ∃ B : R5 j → ℝ,
+    ∃ E : ℝ, 0 < E ∧ ∀ (A : Alphabet) {S T H}, A.Core S T H d → ∀ j : ℕ, A.m ∣ j → ∃ B : R5 j → ℝ,
       (∀ x ξ, ‖ft (Slope.phi j x) ξ‖ ≤ B ξ) ∧
-        N 1.75 (A.noiseW k B) ≤ E*(variance 1.808928)^j := by
+        N 1.75 (A.noiseW k B) ≤ E*(variance d)^j := by
   have hd : 1 ≤ √2.56365 := by rw [Real.le_sqrt (by norm_num) (by norm_num)]; norm_num
   obtain ⟨B,hB,hb⟩ := growth (by norm_num) hd h₂
   have hc := cost_nonneg 1
   have hB' := zero_lt_one.trans_le hB
-  refine ⟨4*((2+Slope.cost 1)*B)^2*(5^k:ℝ)^(1/1.75:ℝ),by positivity,fun j hj => ?_⟩
+  refine ⟨4*((2+Slope.cost 1)*B)^2*(5^k:ℝ)^(1/1.75:ℝ),by positivity,fun A _ _ _ h j hj => ?_⟩
+  have hd₀ := h.2.1
   obtain ⟨F,hF,h₀⟩ := max_energy hd hB hb j
   refine ⟨F,hF,(A.noise_norm F k (by positivity) (A.psi_growth h hj 0)).trans ?_⟩
   refine (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h₀ (by norm_num : (0:ℝ) ≤ 4))
     (by positivity)).trans (le_of_eq ?_)
   unfold variance
   rw [mul_pow _ _ 2,mul_pow _ _ j,← pow_mul (√2.56365),Nat.mul_comm j 2,
-    pow_mul,Real.sq_sqrt (by norm_num),← pow_mul (1.808928:ℝ) j 2,Nat.mul_comm j 2,pow_mul]
+    pow_mul,Real.sq_sqrt (by norm_num),← pow_mul (d:ℝ) j 2,Nat.mul_comm j 2,pow_mul]
   ring
 
 end Alphabet

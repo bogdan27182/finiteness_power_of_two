@@ -48,6 +48,7 @@ run_elab do
 #print axioms CountingV3.Slope.ordinary_uniform
 #print CountingV3.Weighted.Alphabet.Major
 #print CountingV3.Weighted.Alphabet.Positive
+#print CountingV3.Weighted.Alphabet.Core
 #print CountingV3.Weighted.Alphabet.Scalars
 #print CountingV3.Weighted.Data
 #check CountingV3.Weighted.maximal_uniform
@@ -64,6 +65,25 @@ run_elab do
 #check CountingV3.Projected.factors
 #print axioms CountingV3.Projected.factors
 #print CountingV3.Slope.Remaining
+#print CountingV3.Projected.SupGrid
+#print CountingV3.Weighted.Alphabet.LowCore
+#check CountingV3.Weighted.Alphabet.low_growth
+#print CountingV3.Projected.Cover
+#check CountingV3.Projected.low_moment
+#print CountingV3.Projected.Row
+#print CountingV3.Projected.Expands
+#check CountingV3.Projected.iterated
+#print CountingV3.Projected.Splits
+#print CountingV3.Projected.Assembly
+#check CountingV3.Projected.terminal
+#print CountingV3.Projected.Bands
+#check CountingV3.Projected.row_mod
+#check CountingV3.Projected.high_identity
+#print CountingV3.Projected.Upper
+#print CountingV3.Projected.Tables
+#check CountingV3.Projected.upper_splits
+#check CountingV3.Paper.counting_of_expansion
+#print axioms CountingV3.Paper.counting_of_expansion
 #print CountingV3.PairGrid.Moments
 #print CountingV3.PairGrid.MomentB
 #check CountingV3.Correlations.affine

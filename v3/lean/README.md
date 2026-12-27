@@ -202,11 +202,54 @@ residue class. Write $w$ for the valuation and $s=k-w$.
   norm over extensions by the low weights times
   $D(2.500001\sqrt{2.56365})^{i-j+w}3.27045^{2(j-k)}$.
 
-Both bounds range over arbitrary lengths. `Correlations.lean` proves the
-one-block inequality with the common difference and exponents $3,3,6,6$.
-The formalization still needs the passage from the Fourier coefficients
-to the low moment and the iteration through the digits of the nonlinear
-arguments. These are mathematical proofs in addition to finite checks.
+Both bounds range over arbitrary lengths. There is also a second
+proof of the implication to Theorem 1.1, described below.
+
+### Reduction to a common coefficient array
+
+`counting_of_expansion` takes the same finite inputs as `counting`,
+an additional finite upper test `SupGrid`, and the structural hypothesis
+`Projected.Tables M D` of `HighExpansion.lean`. The latter requires, for every
+pair of lengths, one common array satisfying the following conditions.
+
+1. Its lower residues after removing the initial power of ten are
+   dominated by mixtures of signed block tables as in `AliasMass.lean`.
+   The total mixture weight is at most $D 1.81^w$.
+2. For $j=k$ it bounds the Fourier supremum. For $j>k$ a mixture of
+   upper frequency tables must dominate the Fourier supremum in each
+   lower residue. Each table must allow the positive expansion of the
+   resulting word sum specified in `HighMixture.lean`.
+
+`BlockMoment.lean` proves a uniform contraction with a constant that
+depends on block length and rates but is independent of the number of
+signed frequencies. `LowContraction.lean` specializes this to order
+4.15. This variant uses a transform test of order 7/2 at 1.96 and a
+pointwise test at 5.634. The paper uses order 3 for this weight.
+`AliasLift.lean` peels the first $w$ places, `AliasBound.lean` controls
+the mixture and the incomplete block, and `AliasMoment.lean` derives
+the required moment of `sigma`.
+
+`Correlations.lean` proves the one-block inequality with one common
+difference and exponents $3,3,6,6$. `BlockNorm.lean` keeps counting
+measure on the frequency and probability measure on the slope.
+`EndBlock.lean` bounds the final word using the carry count and the
+second moment. `BlockIteration.lean` iterates the affine inequality
+over any finite positive decomposition, allowing an incomplete block.
+`Terminal.lean` proves the endpoint $j=k$ from the Fourier supremum.
+
+`HighIdentity.lean` computes both upper arguments in the residue ring.
+`HighLinear.lean` proves that all six required multipliers are units
+in the affine expansion once the number of fixed digits reaches the
+block length. `HighExpansion.lean` peels the two lifts, combines their
+branches with the upper frequency table and proves `Splits` from `Upper`.
+
+The remaining mathematical task for this route is to construct
+`Tables` from the actual Fourier coefficients for arbitrary lengths.
+This includes the common array, domination on the lower residues and
+the decomposition of the nonlinear arguments on the upper digits.
+A separate finite test at each length would leave an infinite family
+of proof obligations. The current development gives no finite
+certificate for `Tables`.
 
 ### Independent proof of the valuation sum
 

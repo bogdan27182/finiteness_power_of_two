@@ -1,5 +1,5 @@
-Checked 104 v3 modules and 97 v2 modules.
-Checked 3744 declarations including 2947 theorems and generated lemmas.
+Checked 122 v3 modules and 97 v2 modules.
+Checked 3935 declarations including 3071 theorems and generated lemmas.
 Only propext, Classical.choice and Quot.sound are allowed.
 def CountingV3.DensityBound : ℝ → Prop :=
 fun e =>
@@ -119,25 +119,29 @@ fun A =>
   (∃ r,
       ∀ (v : Fin (A.count A.m)), A.valAt A.m ↑(r v) = -A.valAt A.m ↑v ∧ A.C A.m ↑(r v) = (starRingEnd ℂ) (A.C A.m ↑v)) ∧
     ∃ M, 0 < M ∧ ∀ t ≤ M, A.costW A.m (A.C A.m) * (1 / ↑M) ≤ (A.polyC A.m (↑t / ↑M)).re
-def CountingV3.Weighted.Alphabet.Scalars : CountingV3.Weighted.Alphabet → CountingV3.PairGrid.Class → ℝ → Prop :=
-fun A S T =>
-  A.Major ∧
-    (∀ (c : ZMod (2 ^ A.m)), A.massAt A.m ↑c.val ≤ 2.639205 ^ A.m) ∧
-      (∃ M,
-          CountingV3.Weighted.Alphabet.Mesh A.m M (fun x => CountingV3.Slope.N 3.5 (A.psi A.m x)) (A.Lpsi A.m)
-            (1.808928 ^ A.m)) ∧
-        (∀ (a : CountingV3.Completion.R5 A.m),
+def CountingV3.Weighted.Alphabet.Core : CountingV3.Weighted.Alphabet → CountingV3.PairGrid.Class → ℝ → ℝ → ℝ → Prop :=
+fun A S T H d =>
+  0 < H ∧
+    0 < d ∧
+      (∀ (c : ZMod (2 ^ A.m)), A.massAt A.m ↑c.val ≤ H ^ A.m) ∧
+        (∃ M,
+            CountingV3.Weighted.Alphabet.Mesh A.m M (fun x => CountingV3.Slope.N 3.5 (A.psi A.m x)) (A.Lpsi A.m)
+              (d ^ A.m)) ∧
+          ∀ (a : CountingV3.Completion.R5 A.m),
             CountingV3.Slope.good S a →
               ∀ (c : ZMod (2 ^ A.m)),
                 ∃ M,
                   CountingV3.Weighted.Alphabet.Mesh A.m M (fun x => A.V A.m (↑c.val) x a 0) (A.Lval A.m ↑c.val)
-                    (T ^ A.m)) ∧
-          (∀ w ∈ A.deleted, A.valAt A.m w = 0) ∧
-            ∃ M B,
-              0 ≤ B ∧
-                CountingV3.Weighted.Alphabet.Mesh A.m M (CountingV3.liftAbs A.m) (CountingV3.Slope.cost A.m / 10 ^ A.m)
-                    B ∧
-                  (∑ w ∈ A.deleted, A.W A.m w) * B ≤ 1 / 2 * 4.17643 ^ A.m
+                    (T ^ A.m)
+def CountingV3.Weighted.Alphabet.Scalars : CountingV3.Weighted.Alphabet → CountingV3.PairGrid.Class → ℝ → Prop :=
+fun A S T =>
+  A.Major ∧
+    A.Core S T 2.639205 1.808928 ∧
+      (∀ w ∈ A.deleted, A.valAt A.m w = 0) ∧
+        ∃ M B,
+          0 ≤ B ∧
+            CountingV3.Weighted.Alphabet.Mesh A.m M (CountingV3.liftAbs A.m) (CountingV3.Slope.cost A.m / 10 ^ A.m) B ∧
+              (∑ w ∈ A.deleted, A.W A.m w) * B ≤ 1 / 2 * 4.17643 ^ A.m
 def CountingV3.Weighted.Data : CountingV3.PairGrid.Classes → Prop :=
 fun G => ∀ (i : Fin 5), ∃ A, A.Positive ∧ A.Scalars (G.S i) (CountingV3.Weighted.rowBound (G.b i))
 CountingV3.Weighted.maximal_uniform (G : CountingV3.PairGrid.Classes) (data : CountingV3.Slope.LiftData)
@@ -211,6 +215,210 @@ CountingV3.Projected.factors (G : CountingV3.PairGrid.Classes) (data : CountingV
 'CountingV3.Projected.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
 def CountingV3.Slope.Remaining : Prop :=
 ∃ D, 1 ≤ D ∧ CountingV3.Projected.Profiles D
+def CountingV3.Projected.SupGrid : Prop :=
+∃ m M,
+  0 < m ∧ CountingV3.Weighted.Alphabet.Mesh m M (CountingV3.liftAbs m) (CountingV3.Slope.cost m / 10 ^ m) (2.500032 ^ m)
+def CountingV3.Weighted.Alphabet.LowCore : CountingV3.Weighted.Alphabet → Prop :=
+fun A => A.Core Finset.univ 5.634 2.9809 1.96
+CountingV3.Weighted.Alphabet.low_growth (M : ℕ) (hm : 0 < M) (data : CountingV3.Slope.LiftData) :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ (A : CountingV3.Weighted.Alphabet),
+        A.m = M →
+          A.LowCore → ∀ (s : ℕ), M ∣ s → ∀ (x : ℝ), CountingV3.Slope.N 4.15 (A.Y Finset.univ s x) ≤ C * 4.7163 ^ s
+def CountingV3.Projected.Cover : {k : ℕ} → ℕ → ℕ → ℕ → ℕ → (CountingV3.Completion.R5 k → ℝ) → ℝ → Prop :=
+fun {k} M s j w U D =>
+  ∃ R,
+    ∃ t ≤ s,
+      s < t + M ∧
+        M ∣ t ∧
+          (∀ d ∈ CountingV3.Projected.residues k w, 2 ^ j * d = 10 ^ w * ↑(ZMod.val (R d))) ∧
+            ∃ n A b,
+              (∀ (i : Fin n), (A i).m = M ∧ (A i).LowCore ∧ 0 ≤ b i) ∧
+                ∑ i, b i ≤ D * 1.81 ^ w ∧
+                  ∀ (z : CountingV3.Completion.R5 t),
+                    CountingV3.Projected.source w t U R z ≤ ∑ i, b i * CountingV3.Projected.distribution (A i) t z
+CountingV3.Projected.low_moment {M : ℕ} {D : ℝ} (hm : 0 < M) (data : CountingV3.Slope.LiftData)
+  (grid : CountingV3.Projected.SupGrid) (hd : 1 ≤ D) :
+  ∃ L,
+    D ≤ L ∧
+      ∀ {s w k j : ℕ},
+        s + w = k →
+          ∀ {U : CountingV3.Completion.R5 k → ℝ},
+            (∀ (d : CountingV3.Completion.R5 k), 0 ≤ U d) →
+              CountingV3.Projected.Cover M s j w U D →
+                CountingV3.Slope.N 4.15 (CountingV3.Projected.sigma s j w U) ≤ L * CountingV3.Projected.frontCost s w
+structure CountingV3.Projected.Row (r : ℕ) : Type
+number of parameters: 1
+fields:
+  CountingV3.Projected.Row.D : CountingV3.Completion.R5 r → ℝ
+  CountingV3.Projected.Row.M : CountingV3.Completion.R5 r → ℝ
+  CountingV3.Projected.Row.P : CountingV3.Completion.R5 r → ℝ
+  CountingV3.Projected.Row.Q : CountingV3.Completion.R5 r → ℝ
+  CountingV3.Projected.Row.A : (CountingV3.Completion.R5 r)ˣ
+  CountingV3.Projected.Row.B : (CountingV3.Completion.R5 r)ˣ
+  CountingV3.Projected.Row.C : (CountingV3.Completion.R5 r)ˣ
+  CountingV3.Projected.Row.E : (CountingV3.Completion.R5 r)ˣ
+  CountingV3.Projected.Row.L : (CountingV3.Completion.R5 r)ˣ
+  CountingV3.Projected.Row.T : (CountingV3.Completion.R5 r)ˣ
+  CountingV3.Projected.Row.z : CountingV3.Completion.R5 r
+  CountingV3.Projected.Row.J : CountingV3.Completion.R5 r
+  CountingV3.Projected.Row.hd : ∀ (i : CountingV3.Completion.R5 r), 0 ≤ self.D i
+  CountingV3.Projected.Row.hm : ∀ (i : CountingV3.Completion.R5 r), 0 ≤ self.M i
+  CountingV3.Projected.Row.test : CountingV3.Correlations.cube (CountingV3.Correlations.corr self.D) ^ 2 *
+            CountingV3.Correlations.cube (CountingV3.Correlations.corr self.M) ^ 2 *
+          CountingV3.Correlations.cube (CountingV3.Correlations.energy self.P) *
+        CountingV3.Correlations.cube (CountingV3.Correlations.energy self.Q) ≤
+      (5 ^ r * 3.27045 ^ (4 * r)) ^ 6
+constructor:
+  CountingV3.Projected.Row.mk {r : ℕ} (D M P Q : CountingV3.Completion.R5 r → ℝ)
+    (A B C E L T : (CountingV3.Completion.R5 r)ˣ) (z J : CountingV3.Completion.R5 r)
+    (hd : ∀ (i : CountingV3.Completion.R5 r), 0 ≤ D i) (hm : ∀ (i : CountingV3.Completion.R5 r), 0 ≤ M i)
+    (test :
+      CountingV3.Correlations.cube (CountingV3.Correlations.corr D) ^ 2 *
+              CountingV3.Correlations.cube (CountingV3.Correlations.corr M) ^ 2 *
+            CountingV3.Correlations.cube (CountingV3.Correlations.energy P) *
+          CountingV3.Correlations.cube (CountingV3.Correlations.energy Q) ≤
+        (5 ^ r * 3.27045 ^ (4 * r)) ^ 6) :
+    CountingV3.Projected.Row r
+inductive CountingV3.Projected.Expands : {r h : ℕ} →
+  (CountingV3.Completion.R5 r → CountingV3.Completion.R5 h → ℝ) → ℝ → Prop
+number of parameters: 0
+constructors:
+CountingV3.Projected.Expands.last : ∀ {r : ℕ} (f : CountingV3.Completion.R5 r → CountingV3.Completion.R5 0 → ℝ),
+  CountingV3.Projected.Last f → CountingV3.Projected.Expands f 1
+CountingV3.Projected.Expands.sum : ∀ {r h n : ℕ} (f : CountingV3.Completion.R5 r → CountingV3.Completion.R5 h → ℝ)
+  (g : Fin n → CountingV3.Completion.R5 r → CountingV3.Completion.R5 h → ℝ) (w d : Fin n → ℝ) (c : ℝ),
+  (∀ (i : Fin n), 0 ≤ w i) →
+    (∀ (i : Fin n), 0 ≤ d i) →
+      (∀ (a : CountingV3.Completion.R5 r) (b : CountingV3.Completion.R5 h), 0 ≤ f a b ∧ f a b ≤ ∑ i, w i * g i a b) →
+        ∑ i, w i * d i ≤ c →
+          (∀ (i : Fin n), CountingV3.Projected.Expands (g i) (d i)) → CountingV3.Projected.Expands f c
+CountingV3.Projected.Expands.step : ∀ {r h u : ℕ}
+  (f : CountingV3.Completion.R5 (u + r) → CountingV3.Completion.R5 (u + h) → ℝ) (row : CountingV3.Projected.Row u)
+  (c : ℝ),
+  0 ≤ c →
+    (∀ (a b : CountingV3.Completion.R5 u),
+        CountingV3.Projected.Expands (fun t v => f (CountingV3.Slope.pack a t) (CountingV3.Slope.pack b v))
+          (c * row.entry a b)) →
+      CountingV3.Projected.Expands f c
+CountingV3.Projected.Expands.initial : ∀ {r h u : ℕ}
+  (f : CountingV3.Completion.R5 (u + r) → CountingV3.Completion.R5 (u + h) → ℝ) (c : ℝ),
+  0 ≤ c →
+    (∀ (a b : CountingV3.Completion.R5 u),
+        CountingV3.Projected.Expands (fun t v => f (CountingV3.Slope.pack a t) (CountingV3.Slope.pack b v)) c) →
+      CountingV3.Projected.Expands f (c * √(5 ^ u))
+CountingV3.Projected.iterated (data : CountingV3.Slope.LiftData) :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ {r h : ℕ} {f : CountingV3.Completion.R5 r → CountingV3.Completion.R5 h → ℝ} {c : ℝ},
+        CountingV3.Projected.Expands f c → CountingV3.Projected.mix 0 f ≤ C * CountingV3.Projected.factorRate r h * c
+def CountingV3.Projected.Splits : ℕ → ℕ → ℕ → (k : ℕ) → ℕ → (CountingV3.Completion.R5 k → ℝ) → ℝ → Prop :=
+fun s r j k w U D =>
+  ∀ (B : ℕ),
+    ¬5 ∣ B →
+      ∀ (x : ℝ) (a : CountingV3.Completion.R5 s),
+        ¬5 ∣ ZMod.val a →
+          ∀ (p : ℕ),
+            ¬5 ∣ p →
+              ∀ m ∈ CountingV3.Projected.slice k w,
+                ∀ (c : ℤ),
+                  CountingV3.Projected.Expands (CountingV3.Projected.prefixArray s r k (j - k) B x a p m c)
+                    (D *
+                      (CountingV3.Slope.phi s x (a * ↑p) *
+                        CountingV3.Projected.headCost j U a (CountingV3.Projected.lowD (s + r) k B p m)))
+def CountingV3.Projected.Assembly : ℕ → ℝ → Prop :=
+fun M D =>
+  ∀ (k j : ℕ),
+    0 < k →
+      k ≤ j →
+        ∃ U,
+          (∀ (d : CountingV3.Completion.R5 k), 0 ≤ U d) ∧
+            ∀ w < k,
+              ∀ (s : ℕ),
+                s + w = k →
+                  CountingV3.Projected.Cover M s j w U D ∧
+                    ∀ (r : ℕ), j ≤ s + r → s + r ≤ j + 1 → CountingV3.Projected.Splits s r j k w U D
+CountingV3.Projected.terminal {s r k w : ℕ} (hs : s + w = k) (hs' : 0 < s) (hk : k ≤ s + r)
+  {U : CountingV3.Completion.R5 k → ℝ} (hu : ∀ (d : CountingV3.Completion.R5 k), CountingV3.Projected.supFT k d ≤ U d)
+  {D : ℝ} (hd : 1 ≤ D) : CountingV3.Projected.Splits s r k k w U D
+def CountingV3.Projected.Bands : ℕ → ℝ → Prop :=
+fun M D =>
+  ∀ (k j : ℕ),
+    0 < k →
+      k ≤ j →
+        ∃ U,
+          (∀ (d : CountingV3.Completion.R5 k), 0 ≤ U d) ∧
+            (j = k → ∀ (d : CountingV3.Completion.R5 k), CountingV3.Projected.supFT k d ≤ U d) ∧
+              ∀ w < k,
+                ∀ (s : ℕ),
+                  s + w = k →
+                    CountingV3.Projected.Cover M s j w U D ∧
+                      (k < j → ∀ (r : ℕ), j ≤ s + r → s + r ≤ j + 1 → CountingV3.Projected.Splits s r j k w U D)
+CountingV3.Projected.row_mod {r m : ℕ} (hm : 0 < m) (hr : r ≤ m) {a p L : CountingV3.Completion.R5 (m + r)}
+  (ha : IsUnit a) (hp : IsUnit p) (hL : IsUnit L) (V b y : CountingV3.Completion.R5 (m + r)) {s : ℕ} (hs : 0 < s) :
+  ∃ A B C E H T J,
+    ∀ (v q u : CountingV3.Completion.R5 (m + r)),
+      CountingV3.Projected.fArg a p (10 ^ s) (V + 5 ^ m * v) (y + 5 ^ m * u) =
+          CountingV3.Projected.fArg a p (10 ^ s) V y + 5 ^ m * (↑A * v + ↑B * u) ∧
+        CountingV3.Projected.mArg p (10 ^ s) L (V + 5 ^ m * v) (b + 5 ^ m * q) =
+            CountingV3.Projected.mArg p (10 ^ s) L V b + 5 ^ m * (↑H * v + ↑T * q) ∧
+          CountingV3.Projected.gArg a p (10 ^ s) L (V + 5 ^ m * v) (b + 5 ^ m * q) (y + 5 ^ m * u) =
+            CountingV3.Projected.gArg a p (10 ^ s) L V b y + 5 ^ m * (↑C * v + J * q + ↑E * u)
+CountingV3.Projected.high_identity {s w k r h : ℕ} (he : s + w = k) (hw : w < k) (hj : k + h ≤ s + r) {m : ℤ}
+  (hm : m ∈ CountingV3.Projected.slice k w) {B : ℕ} (hb : ¬5 ∣ B) (p : ℕ) (a : CountingV3.Completion.R5 s) :
+  ∃ L,
+    IsUnit L ∧
+      ∀ (v : ℕ) (b : CountingV3.Completion.R5 h) (u : CountingV3.Completion.R5 r),
+        2 ^ (k + h) * CountingV3.Projected.shifted s r k h B p v m b =
+            2 ^ (k + h) * CountingV3.Projected.lowD (s + r) (k + h) B p m +
+              10 ^ k * (2 ^ h * CountingV3.Projected.mArg (↑p) (10 ^ s) L ↑v ↑(ZMod.val b)) ∧
+          2 ^ (k + h) * CountingV3.Projected.reflected s r k h B p v m b * ↑(ZMod.val (CountingV3.Slope.join a u)) =
+            2 ^ (k + h) * CountingV3.Projected.lowD (s + r) (k + h) B p m * ↑(ZMod.val a) +
+              10 ^ k *
+                (2 ^ h * CountingV3.Projected.gArg (↑(ZMod.val a)) (↑p) (10 ^ s) L ↑v ↑(ZMod.val b) ↑(ZMod.val u))
+def CountingV3.Projected.Upper : (k : ℕ) → ℕ → (CountingV3.Completion.R5 k → ℝ) → ℝ → Prop :=
+fun k h U D =>
+  ∀ (d : CountingV3.Completion.R5 (k + h)),
+    ∃ n F b,
+      (∀ (i : Fin n), 0 ≤ b i ∧ ∀ (z : CountingV3.Completion.R5 h), 0 ≤ F i z) ∧
+        ∑ i, b i ≤ U ((CountingV3.Projected.first k h) d) ∧
+          (∀ (ξ t : CountingV3.Completion.R5 (k + h)),
+              2 ^ (k + h) * ξ = 2 ^ (k + h) * d + 10 ^ k * t →
+                CountingV3.Projected.supFT (k + h) ξ ≤ ∑ i, b i * F i ((CountingV3.Projected.reduce k h) t)) ∧
+            ∀ (i : Fin n) (s r : ℕ),
+              0 < s →
+                h ≤ r →
+                  ∀ (a : CountingV3.Completion.R5 s),
+                    ¬5 ∣ ZMod.val a →
+                      ∀ (p : ℕ),
+                        ¬5 ∣ p →
+                          ∀ (L : CountingV3.Completion.R5 (k + h)),
+                            IsUnit L →
+                              ∀ (c : ℤ) (x y : ℝ),
+                                CountingV3.Projected.Expands (CountingV3.Projected.innerSum s r k h a p L c (F i) x y) D
+def CountingV3.Projected.Tables : ℕ → ℝ → Prop :=
+fun M D =>
+  ∀ (k h : ℕ),
+    0 < k →
+      ∃ U,
+        (∀ (d : CountingV3.Completion.R5 k), 0 ≤ U d) ∧
+          (∀ w < k, ∀ (s : ℕ), s + w = k → CountingV3.Projected.Cover M s (k + h) w U D) ∧
+            (h = 0 → ∀ (d : CountingV3.Completion.R5 k), CountingV3.Projected.supFT k d ≤ U d) ∧
+              (0 < h → CountingV3.Projected.Upper k h U D)
+CountingV3.Projected.upper_splits {s r k w h : ℕ} {D : ℝ} {U : CountingV3.Completion.R5 k → ℝ} (he : s + w = k)
+  (hw : w < k) (hj : k + h ≤ s + r) (hu : ∀ (d : CountingV3.Completion.R5 k), 0 ≤ U d) (hd : 1 ≤ D)
+  (hh : CountingV3.Projected.Upper k h U D) : CountingV3.Projected.Splits s r (k + h) k w U D
+CountingV3.Paper.counting_of_expansion (G : CountingV3.PairGrid.Classes) (data : CountingV3.Slope.LiftData)
+  (w : CountingV3.Weighted.Data G) (grid : CountingV3.Projected.SupGrid) {M : ℕ} (hm : 0 < M) {D : ℝ} (hd : 1 ≤ D)
+  (h : CountingV3.Projected.Tables M D) (K : ℕ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (X : ℝ),
+        2 ≤ X →
+          ↑{n ∈ Finset.Icc 1 ⌊X⌋₊ | List.countP (fun d => decide (Odd d)) (Nat.digits 10 (2 ^ n)) ≤ K}.card ≤
+            C * X ^ 0.504513
+'CountingV3.Paper.counting_of_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
 def CountingV3.PairGrid.Moments : CountingV3.PairGrid.Classes → Prop :=
 fun G =>
   ∃ A,

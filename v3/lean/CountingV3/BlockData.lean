@@ -13,12 +13,15 @@ variable (A : Alphabet) {i j s : ℕ}
 def deleted :=
   (A.words A.m 0).filter fun w => (5:ℤ)^A.m ∣ A.valAt A.m w
 
-def Scalars (S : PairGrid.Class) (T : ℝ) :=
-  A.Major ∧
-  (∀ c : ZMod (2^A.m), A.massAt A.m c.val ≤ 2.639205^A.m) ∧
-  (∃ M, Mesh A.m M (fun x => N 3.5 (A.psi A.m x)) (A.Lpsi A.m) (1.808928^A.m)) ∧
+def Core (S : PairGrid.Class) (T H d : ℝ) :=
+  0 < H ∧ 0 < d ∧
+  (∀ c : ZMod (2^A.m), A.massAt A.m c.val ≤ H^A.m) ∧
+  (∃ M, Mesh A.m M (fun x => N 3.5 (A.psi A.m x)) (A.Lpsi A.m) (d^A.m)) ∧
   (∀ a : R5 A.m, good S a → ∀ c : ZMod (2^A.m), ∃ M,
-    Mesh A.m M (fun x => A.V A.m c.val x a 0) (A.Lval A.m c.val) (T^A.m)) ∧
+    Mesh A.m M (fun x => A.V A.m c.val x a 0) (A.Lval A.m c.val) (T^A.m))
+
+def Scalars (S : PairGrid.Class) (T : ℝ) :=
+  A.Major ∧ A.Core S T 2.639205 1.808928 ∧
   (∀ w ∈ A.deleted, A.valAt A.m w = 0) ∧
   ∃ M B, 0 ≤ B ∧ Mesh A.m M (liftAbs A.m) (Slope.cost A.m / 10^A.m) B ∧
     (∑ w ∈ A.deleted, A.W A.m w) * B ≤ 1/2 * 4.17643^A.m
@@ -38,16 +41,17 @@ theorem words_eq (s : ℕ) (c : ℤ) :
   · rintro ⟨hv,h⟩
     exact ⟨hv,by simpa [z] using dvd_add h hd⟩
 
-variable {S : PairGrid.Class} {T : ℝ}
+variable {S : PairGrid.Class} {T H d : ℝ}
 
-theorem first_V (h : A.Scalars S T) (c : ℤ) (x : ℝ) {a : R5 A.m} (ha : good S a) :
+theorem first_V (h : A.Core S T H d) (c : ℤ) (x : ℝ) {a : R5 A.m} (ha : good S a) :
     A.V A.m c x a 0 ≤ T^A.m := by
-  obtain ⟨M,hM⟩ := h.2.2.2.1 a ha (c:ZMod (2^A.m))
+  obtain ⟨M,hM⟩ := h.2.2.2.2 a ha (c:ZMod (2^A.m))
   rw [V,A.words_eq]
   exact A.V_mesh hM x
 
-theorem mass_growth (h : A.Scalars S T) (hs : A.m ∣ s) (c : ℤ) :
-    A.massAt s c ≤ (2.639205:ℝ)^s := by
+theorem mass_growth (h : A.Core S T H d) (hs : A.m ∣ s) (c : ℤ) :
+    A.massAt s c ≤ (H:ℝ)^s := by
+  have hH := h.1
   obtain ⟨n,rfl⟩ := hs
   induction n generalizing c with
   | zero =>
@@ -56,9 +60,9 @@ theorem mass_growth (h : A.Scalars S T) (hs : A.m ∣ s) (c : ℤ) :
     rw [Nat.mul_succ,add_comm (A.m*n)]
     obtain ⟨U,hU⟩ := A.words_split dvd_rfl (A.m*n) c
     rw [massAt,hU,pow_add]
-    have hm : A.massAt A.m c ≤ 2.639205^A.m := by
+    have hm : A.massAt A.m c ≤ H^A.m := by
       rw [massAt,A.words_eq]
-      exact h.2.1 _
+      exact h.2.2.1 _
     refine le_trans ?_ (mul_le_mul_of_nonneg_right hm (by positivity))
     rw [massAt,sum_mul]
     refine sum_le_sum fun v hv => ?_
@@ -66,8 +70,8 @@ theorem mass_growth (h : A.Scalars S T) (hs : A.m ∣ s) (c : ℤ) :
     simp_rw [fun w => A.W_split dvd_rfl (A.m*n) v w h₀,← mul_sum]
     exact mul_le_mul_of_nonneg_left (ih _) (A.W_nn ..)
 
-theorem psi_growth (h : A.Scalars S T) (hs : A.m ∣ s) (x : ℝ) :
-    N 3.5 (A.psi s x) ≤ 1.808928^s := by
+theorem psi_growth (h : A.Core S T H d) (hs : A.m ∣ s) (x : ℝ) :
+    N 3.5 (A.psi s x) ≤ d^s := by
   obtain ⟨n,rfl⟩ := hs
   induction n generalizing x with
   | zero =>
@@ -77,9 +81,10 @@ theorem psi_growth (h : A.Scalars S T) (hs : A.m ∣ s) (x : ℝ) :
       simp [psi,lift,polyW,poly,count,W,muls,valAt,ix]
     rw [he,N_const (by norm_num) _ (by norm_num)]
   | succ n ih =>
-    obtain ⟨M,hM⟩ := h.2.2.1
-    rw [Nat.mul_succ,add_comm (A.m*n),pow_add,mul_comm (1.808928^A.m)]
-    let B := (1.808928:ℝ)^(A.m*n)
+    obtain ⟨M,hM⟩ := h.2.2.2.1
+    have hd := h.2.1
+    rw [Nat.mul_succ,add_comm (A.m*n),pow_add,mul_comm (d^A.m)]
+    let B := (d:ℝ)^(A.m*n)
     have hb : 0 ≤ B := by unfold B; positivity
     refine (conditional (by norm_num : (0:ℝ) < 3.5) (A.psi_nn _ _) (g := fun a => B*A.psi A.m x a)
       (fun a => mul_nonneg hb (A.psi_nn ..)) ?_).trans ?_
