@@ -2,6 +2,30 @@
 
 Bogdan Dumitru
 
+## Version 3
+
+For each fixed integer $K \ge 0$, the number of exponents $1 \le n \le X$
+for which $2^n$ has at most $K$ odd decimal digits is $O_K(X^{0.504513})$.
+For all but $o(X)$ steps $1 \le a \le X$ coprime to five, at most
+$O(X^{0.492762})$ positive exponents $b+aj$ with $1 \le j \le X$ give
+powers of two with only even digits, uniformly in $b$. Step one may be
+exceptional. Finiteness remains open.
+
+The [computational supplement](v3/verification/README.md) maps the proofs in
+Appendices A–E to the C programs, coefficient table and numerical reports.
+Run the short checks from the repository root with GCC, GNU Make, OpenMP,
+MPFR 4.2 or newer and GMP installed.
+
+```sh
+make -C v3/verification quick
+```
+
+The short checks read the saved reports for the large calculations.
+The supplement gives separate commands to repeat those calculations.
+The Lean proofs and the remaining instructions below concern version 2.
+
+## Version 2
+
 For every fixed $K \ge 0$, the number of exponents $1 \le n \le X$ for which
 $2^n$ has at most $K$ odd decimal digits is $O_K(X^{0.55635})$.
 

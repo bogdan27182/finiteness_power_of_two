@@ -1,0 +1,41 @@
+Setup done in 5.00s (q=2 P5=25 Nmod=390625 Nfft=1048576 D_cert=8 [16-bin], threads=4)
+
+=== Certifying 16-bin q=2 cone lam=103192 (mod 390625, theta=25798, d=88572) ===
+    [timing] K=1.8s P=116.1s mul64=30.5s invFFT=41.3s
+  warm1 it 1: t_mid ~ 5.7027223 (T^6 ~ 34394.8455) [194.6s]
+    [timing] K=2.4s P=121.7s mul64=29.7s invFFT=44.7s
+  warm1 it 2: t_mid ~ 5.0737009 (T^6 ~ 17058.8278) [393.1s]
+    [timing] K=2.3s P=132.3s mul64=31.6s invFFT=51.7s
+  warm1 it 3: t_mid ~ 5.0150113 (T^6 ~ 15908.5838) [611.0s]
+    [timing] K=89.4s P=94.0s mul64=208.9s invFFT=282.1s
+    [DIRECT AUDIT] (c=0, beta=0, g=7, X=390623): direct=6306.322285 fft=6306.322285 rel_err=2.60e-15
+  CERT(ALL) it 1: t <= 5.4307939 (T^6 <= 25655.4684) V in [0.0998, 1.0000] [1285.4s]
+    [timing] K=102.9s P=106.2s mul64=226.9s invFFT=313.9s
+    [DIRECT AUDIT] (c=5, beta=48, g=4, X=245276): direct=3860.761436 fft=3860.761436 rel_err=4.71e-16
+  CERT(ALL) it 2: t <= 5.0193567 (T^6 <= 15991.4695) V in [0.0833, 1.0000] [2035.3s]
+    [timing] K=79.6s P=116.7s mul64=235.0s invFFT=355.4s
+    [DIRECT AUDIT] (c=63, beta=63, g=0, X=88572): direct=8840.143849 fft=8840.143849 rel_err=6.17e-16
+  CERT(ALL) it 3: t <= 5.0125308 (T^6 <= 15861.4290) V in [0.0832, 1.0000] [2822.1s]
+  >>> CERTIFIED 16-bin q=2 lam=103192 (mod 390625): t <= 5.0125308 <<<
+
+=== Certifying 16-bin q=2 cone lam=214442 (mod 390625, theta=248923, d=306072) ===
+    [timing] K=1.5s P=90.8s mul64=26.8s invFFT=35.5s
+  warm1 it 1: t_mid ~ 5.7020388 (T^6 ~ 34370.1161) [2976.6s]
+    [timing] K=2.5s P=109.3s mul64=30.6s invFFT=42.1s
+  warm1 it 2: t_mid ~ 5.0699336 (T^6 ~ 16982.9688) [3161.2s]
+    [timing] K=3.0s P=115.3s mul64=26.1s invFFT=43.6s
+  warm1 it 3: t_mid ~ 5.0114675 (T^6 ~ 15841.2526) [3349.1s]
+    [timing] K=78.2s P=97.9s mul64=193.2s invFFT=291.2s
+    [DIRECT AUDIT] (c=0, beta=0, g=7, X=390623): direct=6279.975688 fft=6279.975688 rel_err=8.69e-16
+  CERT(ALL) it 1: t <= 5.4273683 (T^6 <= 25558.5241) V in [0.0989, 1.0000] [4009.7s]
+    [timing] K=66.3s P=82.0s mul64=146.6s invFFT=253.6s
+    [DIRECT AUDIT] (c=43, beta=26, g=3, X=140537): direct=5638.610919 fft=5638.610919 rel_err=6.45e-15
+  CERT(ALL) it 2: t <= 5.0052685 (T^6 <= 15724.0442) V in [0.0838, 1.0000] [4558.3s]
+    [timing] K=55.3s P=84.7s mul64=141.7s invFFT=239.3s
+    [DIRECT AUDIT] (c=1, beta=0, g=0, X=390624): direct=5752.115224 fft=5752.115224 rel_err=6.01e-15
+  CERT(ALL) it 3: t <= 5.0011065 (T^6 <= 15645.7591) V in [0.0829, 1.0000] [5079.4s]
+  >>> CERTIFIED 16-bin q=2 lam=214442 (mod 390625): t <= 5.0011065 <<<
+
+====================================================================
+MAX CERTIFIED 16-BIN q=2 BOUND OVER ALL 2 CONES: t <= 5.0125308 (elapsed 5079.4s)
+====================================================================

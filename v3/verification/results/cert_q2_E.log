@@ -1,0 +1,33 @@
+Setup done in 4.27s (q=2 P5=25 Nmod=390625 Nfft=1048576 D_cert=8 [16-bin], threads=4)
+
+=== Certifying 16-bin q=2 cone lam=103192 (mod 390625, theta=25798, d=88572) ===
+    [timing] K=1.2s P=84.1s mul64=21.3s invFFT=31.6s
+  warm1 it 1: t_mid ~ 5.7027223 (T^6 ~ 34394.8455) [142.4s]
+    [timing] K=1.6s P=98.1s mul64=22.7s invFFT=36.8s
+  warm1 it 2: t_mid ~ 5.0737009 (T^6 ~ 17058.8278) [301.7s]
+    [timing] K=1.8s P=82.9s mul64=20.4s invFFT=31.3s
+  warm1 it 3: t_mid ~ 5.0150113 (T^6 ~ 15908.5838) [438.1s]
+    [timing] K=1.5s P=82.5s mul64=18.0s invFFT=31.4s
+  warm1 it 4: t_mid ~ 5.0061374 (T^6 ~ 15740.4295) [571.4s]
+    [timing] K=1.4s P=82.6s mul64=18.1s invFFT=31.5s
+  warm1 it 5: t_mid ~ 5.0046692 (T^6 ~ 15712.7527) [705.1s]
+    [timing] K=56.4s P=80.6s mul64=147.2s invFFT=248.9s
+    [DIRECT AUDIT] (c=0, beta=0, g=7, X=390623): direct=6292.727203 fft=6292.727203 rel_err=8.67e-16
+  CERT(ALL) it 1: t <= 5.4308295 (T^6 <= 25656.4771) V in [0.0994, 1.0000] [1238.3s]
+    [timing] K=54.9s P=54.4s mul64=180.4s invFFT=154.6s
+    [DIRECT AUDIT] (c=5, beta=48, g=4, X=245276): direct=3859.180041 fft=3859.180041 rel_err=2.59e-15
+  CERT(ALL) it 2: t <= 5.0194932 (T^6 <= 15994.0778) V in [0.0832, 1.0000] [1682.6s]
+    [timing] K=23.6s P=40.6s mul64=197.7s invFFT=123.6s
+    [DIRECT AUDIT] (c=33, beta=37, g=0, X=156785): direct=4908.112532 fft=4908.112532 rel_err=2.04e-15
+  CERT(ALL) it 3: t <= 5.0125046 (T^6 <= 15860.9330) V in [0.0832, 1.0000] [2068.0s]
+    [timing] K=23.8s P=40.5s mul64=197.6s invFFT=123.6s
+    [DIRECT AUDIT] (c=1, beta=0, g=0, X=390624): direct=5836.352352 fft=5836.352352 rel_err=2.03e-15
+  CERT(ALL) it 4: t <= 5.0122630 (T^6 <= 15856.3452) V in [0.0831, 1.0000] [2453.5s]
+    [timing] K=23.7s P=40.5s mul64=197.8s invFFT=123.3s
+    [DIRECT AUDIT] (c=1, beta=0, g=0, X=390624): direct=5836.067331 fft=5836.067331 rel_err=4.68e-15
+  CERT(ALL) it 5: t <= 5.0122216 (T^6 <= 15855.5597) V in [0.0831, 1.0000] [2838.9s]
+  >>> CERTIFIED 16-bin q=2 lam=103192 (mod 390625): t <= 5.0122216 <<<
+
+====================================================================
+MAX CERTIFIED 16-BIN q=2 BOUND OVER ALL 1 CONES: t <= 5.0122216 (elapsed 2838.9s)
+====================================================================
