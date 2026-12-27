@@ -14,8 +14,9 @@ For most progression steps coprime to five, the v3 Lean proof establishes
 $O_K(X^{0.497853})$ without any external input. Step one may be exceptional.
 Lean reduces the sharper most-steps exponent $0.492762$ to finite
 comparisons on a fixed grid. The proof of the individual exponent
-$0.504513$ still requires three estimates at arbitrary lengths and
-finite slope comparisons.
+$0.504513$ derives the two slope moments from finite block tests. It still
+requires two estimates for arbitrary lengths in Section 6. The block
+tests are sufficient conditions whose numerical values remain unchecked.
 
 ## Checks
 

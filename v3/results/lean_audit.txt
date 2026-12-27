@@ -1,5 +1,5 @@
-Checked 54 v3 modules and 97 v2 modules.
-Checked 3075 declarations including 2398 theorems and generated lemmas.
+Checked 104 v3 modules and 97 v2 modules.
+Checked 3744 declarations including 2947 theorems and generated lemmas.
 Only propext, Classical.choice and Quot.sound are allowed.
 def CountingV3.DensityBound : ℝ → Prop :=
 fun e =>
@@ -77,6 +77,140 @@ fun {r q N} V b a =>
 CountingV3.PairGrid.pointwise {S : CountingV3.PairGrid.Class} {b H : ℝ} (h : CountingV3.PairGrid.Certificate S b H)
   (hb : 1 ≤ b) {l s a : ℕ} (hs : s ≤ l) (ha : ¬5 ∣ a) (hm : ↑a ∈ CountingV3.PairGrid.slopes S l) (c : ℤ) (x : ℝ) :
   CountingV3.PairGrid.affine a s c x ≤ H * Real.exp (↑s * Real.log b)
+def CountingV3.Slope.LiftData : Prop :=
+CountingV3.Slope.Grid 1 1.582161 ∧ CountingV3.Slope.Grid 2 √2.56365 ∧ CountingV3.Slope.Grid 3.5 1.761024
+def CountingV3.Slope.Grid : ℝ → ℝ → Prop :=
+fun p d =>
+  ∃ L M,
+    0 < L ∧
+      0 < M ∧
+        ∀ i ≤ M,
+          CountingV3.Slope.N p (CountingV3.Slope.phi L (↑i / ↑M)) + CountingV3.Slope.cost L * (1 / ↑M) / 10 ^ L ≤ d ^ L
+CountingV3.Slope.max_energy {B d : ℝ} (hd : 1 ≤ d) (hb : 1 ≤ B)
+  (h : ∀ (s : ℕ) (x : ℝ), CountingV3.Slope.N 2 (CountingV3.Slope.phi s x) ≤ B * d ^ s) (s : ℕ) :
+  ∃ A,
+    (∀ (x : ℝ) (ξ : CountingV3.Completion.R5 s), ‖CountingV3.Slope.ft (CountingV3.Slope.phi s x) ξ‖ ≤ A ξ) ∧
+      ∑ ξ, A ξ ^ 2 ≤ ((2 + CountingV3.Slope.cost 1) * B * d ^ s) ^ 2
+CountingV3.Slope.residual {i j k : ℕ} {S : CountingV3.PairGrid.Class} {b D p : ℝ} (hb : 1 ≤ b)
+  (hD : CountingV3.PairGrid.Certificate S b D) (hi : 8 ≤ i) (h : j ≤ i) (hk : k ≤ j) (hp : 2 ≤ p)
+  {A : CountingV3.Completion.R5 j → ℝ}
+  (hA : ∀ (x : ℝ) (ξ : CountingV3.Completion.R5 j), ‖CountingV3.Slope.ft (CountingV3.Slope.phi j x) ξ‖ ≤ A ξ) (J : ℕ)
+  (x : ℝ) :
+  (CountingV3.Slope.av fun a => |CountingV3.Slope.high k (CountingV3.Slope.Z S (i + j) J x) a| ^ p) ≤
+    (D * b ^ j) ^ (p - 2) *
+      ((D * b ^ i) ^ (2 * p / 3.5) *
+        (CountingV3.Slope.N p (CountingV3.Slope.Z S i J x) ^ (p * (3 / 7)) *
+          CountingV3.Slope.N 1.75 (CountingV3.Slope.noise k A)))
+CountingV3.Slope.ordinary_uniform (G : CountingV3.PairGrid.Classes) (data : CountingV3.Slope.LiftData) :
+  ∃ B,
+    1 ≤ B ∧
+      ∀ (i : Fin 5) (l : ℕ) (M : ℝ),
+        B ≤ M → CountingV3.Completion.Ordinary (CountingV3.PairGrid.slopes (G.S i) l) (G.u i) M
+'CountingV3.Slope.ordinary_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CountingV3.Weighted.Alphabet.Major : CountingV3.Weighted.Alphabet → Prop :=
+fun A =>
+  ∃ M,
+    0 < M ∧
+      ∀ t ≤ M,
+        ‖CountingV3.digitProduct A.m (↑t / ↑M)‖ + (CountingV3.Slope.cost A.m + A.costW A.m (A.C A.m)) * (1 / ↑M) ≤
+          ‖A.polyC A.m (↑t / ↑M)‖
+def CountingV3.Weighted.Alphabet.Positive : CountingV3.Weighted.Alphabet → Prop :=
+fun A =>
+  (∃ r,
+      ∀ (v : Fin (A.count A.m)), A.valAt A.m ↑(r v) = -A.valAt A.m ↑v ∧ A.C A.m ↑(r v) = (starRingEnd ℂ) (A.C A.m ↑v)) ∧
+    ∃ M, 0 < M ∧ ∀ t ≤ M, A.costW A.m (A.C A.m) * (1 / ↑M) ≤ (A.polyC A.m (↑t / ↑M)).re
+def CountingV3.Weighted.Alphabet.Scalars : CountingV3.Weighted.Alphabet → CountingV3.PairGrid.Class → ℝ → Prop :=
+fun A S T =>
+  A.Major ∧
+    (∀ (c : ZMod (2 ^ A.m)), A.massAt A.m ↑c.val ≤ 2.639205 ^ A.m) ∧
+      (∃ M,
+          CountingV3.Weighted.Alphabet.Mesh A.m M (fun x => CountingV3.Slope.N 3.5 (A.psi A.m x)) (A.Lpsi A.m)
+            (1.808928 ^ A.m)) ∧
+        (∀ (a : CountingV3.Completion.R5 A.m),
+            CountingV3.Slope.good S a →
+              ∀ (c : ZMod (2 ^ A.m)),
+                ∃ M,
+                  CountingV3.Weighted.Alphabet.Mesh A.m M (fun x => A.V A.m (↑c.val) x a 0) (A.Lval A.m ↑c.val)
+                    (T ^ A.m)) ∧
+          (∀ w ∈ A.deleted, A.valAt A.m w = 0) ∧
+            ∃ M B,
+              0 ≤ B ∧
+                CountingV3.Weighted.Alphabet.Mesh A.m M (CountingV3.liftAbs A.m) (CountingV3.Slope.cost A.m / 10 ^ A.m)
+                    B ∧
+                  (∑ w ∈ A.deleted, A.W A.m w) * B ≤ 1 / 2 * 4.17643 ^ A.m
+def CountingV3.Weighted.Data : CountingV3.PairGrid.Classes → Prop :=
+fun G => ∀ (i : Fin 5), ∃ A, A.Positive ∧ A.Scalars (G.S i) (CountingV3.Weighted.rowBound (G.b i))
+CountingV3.Weighted.maximal_uniform (G : CountingV3.PairGrid.Classes) (data : CountingV3.Slope.LiftData)
+  (d : CountingV3.Weighted.Data G) :
+  ∃ B,
+    1 ≤ B ∧
+      ∀ (i : Fin 5) (l : ℕ) (M : ℝ),
+        B ≤ M → CountingV3.PairGrid.MomentB (CountingV3.PairGrid.slopes (G.S i) l) (G.v i) M
+'CountingV3.Weighted.maximal_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CountingV3.Projected.productTerm : {i j : ℕ} →
+  CountingV3.Completion.R5 i → CountingV3.Completion.R5 j → ℤ → ℝ → ℕ → ℝ :=
+fun {i j} a ξ β x p =>
+  CountingV3.Slope.phi i x (a * ↑p) *
+    CountingV3.Projected.factor (↑(ZMod.val a)) (↑p) (CountingV3.Projected.phaseD i j β p) ξ
+def CountingV3.Projected.shared : {i j : ℕ} →
+  ℕ → ℕ → ℕ → ℝ → CountingV3.Completion.R5 i → CountingV3.Completion.R5 j → ℝ :=
+fun {i j} k J B x a ξ =>
+  if ¬5 ∣ ZMod.val a then
+    ∑ m ∈ CountingV3.Projected.band k,
+      ∑ p ∈ CountingV3.lowerWords i J, CountingV3.Projected.productTerm a ξ (-m * ↑B) x p
+  else 0
+def CountingV3.Projected.total : ℕ → ℕ → ℕ → ℕ → ℕ → ℝ → ℝ :=
+fun i j k J B x => CountingV3.Slope.av fun a => ∑ ξ with 5 ^ k ∣ ZMod.val ξ, CountingV3.Projected.shared k J B x a ξ ^ 2
+def CountingV3.Projected.ThreeFactors : ℕ → ℕ → ℝ → Prop :=
+fun l k M =>
+  ∀ (i j : ℕ),
+    l + k = i + j →
+      k ≤ j →
+        j ≤ i →
+          i ≤ j + 1 →
+            ∀ (J B : ℕ),
+              ¬5 ∣ B →
+                ∀ (x : ℝ), CountingV3.Projected.total i j k J B x ≤ (M * CountingV3.Completion.errorScale l k) ^ 2
+CountingV3.Projected.quadratic_of_factors {l : ℕ} {M : ℝ} (hl : 1 ≤ l) (T : Finset (CountingV3.Completion.R5 l))
+  (h : ∀ k ≤ l, k ≠ 0 → CountingV3.Projected.ThreeFactors l k M) : CountingV3.Completion.Quadratic T M
+'CountingV3.Projected.quadratic_of_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CountingV3.Projected.sigma : {k : ℕ} →
+  (s : ℕ) → ℕ → ℕ → (CountingV3.Completion.R5 k → ℝ) → CountingV3.Completion.R5 s → ℝ :=
+fun {k} s j w U a =>
+  if ¬5 ∣ ZMod.val a then ∑ d ∈ CountingV3.Projected.residues k w, CountingV3.Projected.headCost j U a d else 0
+def CountingV3.Projected.Prefix : ℕ → ℕ → ℕ → (k : ℕ) → ℕ → (CountingV3.Completion.R5 k → ℝ) → ℝ → Prop :=
+fun s r j k w U D =>
+  ∀ (B : ℕ),
+    ¬5 ∣ B →
+      ∀ (x : ℝ) (a : CountingV3.Completion.R5 s),
+        ¬5 ∣ ZMod.val a →
+          ∀ (p : ℕ),
+            ¬5 ∣ p →
+              ∀ m ∈ CountingV3.Projected.slice k w,
+                ∀ (c : ℤ),
+                  CountingV3.Projected.extension r j k B x a p m c ≤
+                    D * CountingV3.Projected.tailCost r j k *
+                      (CountingV3.Slope.phi s x (a * ↑p) *
+                        CountingV3.Projected.headCost j U a (CountingV3.Projected.lowD (s + r) k B p m))
+def CountingV3.Projected.Profiles : ℝ → Prop :=
+fun D =>
+  ∀ (k j : ℕ),
+    0 < k →
+      k ≤ j →
+        ∃ U,
+          (∀ (d : CountingV3.Completion.R5 k), 0 ≤ U d) ∧
+            ∀ w < k,
+              ∀ (s : ℕ),
+                s + w = k →
+                  CountingV3.Slope.N 4.15 (CountingV3.Projected.sigma s j w U) ≤
+                      D * CountingV3.Projected.frontCost s w ∧
+                    ∀ (r : ℕ), j ≤ s + r → s + r ≤ j + 1 → CountingV3.Projected.Prefix s r j k w U D
+CountingV3.Projected.factors (G : CountingV3.PairGrid.Classes) (data : CountingV3.Slope.LiftData) {D : ℝ} (hd : 1 ≤ D)
+  (h : CountingV3.Projected.Profiles D) :
+  ∃ M, G.H ≤ M ∧ ∀ (l k : ℕ), k ≤ l → k ≠ 0 → CountingV3.Projected.ThreeFactors l k M
+'CountingV3.Projected.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CountingV3.Slope.Remaining : Prop :=
+∃ D, 1 ≤ D ∧ CountingV3.Projected.Profiles D
 def CountingV3.PairGrid.Moments : CountingV3.PairGrid.Classes → Prop :=
 fun G =>
   ∃ A,
@@ -280,13 +414,15 @@ def CountingV3.PerPattern : Prop :=
       ∀ T ⊆ Finset.range (2 * CountingV3.t 3.82255 X),
         ∀ (a m : ℕ) (b : ℤ),
           1 ≤ a → ¬5 ∣ a → ¬5 ∣ m → ↑(CountingV3.hits (2 * CountingV3.t 3.82255 X) X a m b T).card ≤ A * X ^ 0.504512581
-CountingV3.Paper.individual_patterns (G : CountingV3.PairGrid.Classes) (hs : CountingV3.PairGrid.Moments G) :
-  CountingV3.PerPattern
-CountingV3.Paper.distinct_patterns (G : CountingV3.PairGrid.Classes) (hs : CountingV3.PairGrid.Moments G) :
+CountingV3.Paper.individual_patterns (G : CountingV3.PairGrid.Classes) (data : CountingV3.Slope.LiftData)
+  (w : CountingV3.Weighted.Data G) (hs : CountingV3.Slope.Remaining) : CountingV3.PerPattern
+CountingV3.Paper.distinct_patterns (G : CountingV3.PairGrid.Classes) (data : CountingV3.Slope.LiftData)
+  (w : CountingV3.Weighted.Data G) (hs : CountingV3.Slope.Remaining) :
   ∃ B, 0 < B ∧ ∀ᶠ (X : ℝ) in Filter.atTop, B * X ^ 0.495487 ≤ ↑(CountingV3.patterns (2 * CountingV3.t 3.82255 X) X).card
 CountingV3.Paper.most_steps_sharp (h : CountingV3.Disc.Certificate) : CountingV3.DensityBound 0.492762
 'CountingV3.Paper.most_steps_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
-CountingV3.Paper.counting (G : CountingV3.PairGrid.Classes) (hs : CountingV3.PairGrid.Moments G) (K : ℕ) :
+CountingV3.Paper.counting (G : CountingV3.PairGrid.Classes) (data : CountingV3.Slope.LiftData)
+  (w : CountingV3.Weighted.Data G) (hs : CountingV3.Slope.Remaining) (K : ℕ) :
   ∃ C,
     0 < C ∧
       ∀ (X : ℝ),

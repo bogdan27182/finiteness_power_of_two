@@ -1,4 +1,5 @@
 import CountingV3.Patterns
+import CountingV3.Remaining
 import CountingV3.Density
 import CountingV3.DiscCertificate
 
@@ -9,26 +10,26 @@ open Finset Filter
 open scoped Classical
 
 /-- The balanced block and the sum over valuations. -/
-theorem individual_sum (G : PairGrid.Classes) (hs : PairGrid.Moments G) : UniformSum :=
-  uniform_sum (balanced (block_estimate (level_estimate (Completion.slope_estimates (PairGrid.bounds G hs)))))
+theorem individual_sum (G : PairGrid.Classes) (data : Slope.LiftData) (w : Weighted.Data G) (hs : Slope.Remaining) : UniformSum :=
+  uniform_sum (balanced (block_estimate (level_estimate (Completion.slope_estimates (PairGrid.bounds G (Slope.moments G data w hs))))))
 
 /-- Corollary 6.2, retaining the unrounded exponent. -/
-theorem individual_patterns (G : PairGrid.Classes) (hs : PairGrid.Moments G) : PerPattern :=
-  per_pattern (transfer (by norm_num) (by norm_num)) (individual_sum G hs)
+theorem individual_patterns (G : PairGrid.Classes) (data : Slope.LiftData) (w : Weighted.Data G) (hs : Slope.Remaining) : PerPattern :=
+  per_pattern (transfer (by norm_num) (by norm_num)) (individual_sum G data w hs)
 
-theorem distinct_patterns (G : PairGrid.Classes) (hs : PairGrid.Moments G) :
+theorem distinct_patterns (G : PairGrid.Classes) (data : Slope.LiftData) (w : Weighted.Data G) (hs : Slope.Remaining) :
     ∃ B : ℝ, 0 < B ∧ ∀ᶠ X : ℝ in atTop,
       B * X ^ (0.495487:ℝ) ≤ (patterns (2*t 3.82255 X) X).card :=
-  diversity (individual_patterns G hs)
+  diversity (individual_patterns G data w hs)
 
-/-- Theorem 1.1 from the ordinary, maximal and projected moments. -/
-theorem counting (G : PairGrid.Classes) (hs : PairGrid.Moments G) (K : ℕ) :
+/-- Theorem 1.1 from finite comparisons and the two prefix estimates in Section 6. -/
+theorem counting (G : PairGrid.Classes) (data : Slope.LiftData) (w : Weighted.Data G) (hs : Slope.Remaining) (K : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ X : ℝ, 2 ≤ X →
       (((Icc 1 ⌊X⌋₊).filter fun n =>
         ((10:ℕ).digits (2^n)).countP (fun d => decide (Odd d)) ≤ K).card : ℝ)
         ≤ C * X^(0.504513:ℝ) :=
   CountingV3.counting (transfer (by norm_num) (by norm_num))
-    (individual_sum G hs) K
+    (individual_sum G data w hs) K
 
 /-- Theorem 1.2 from the finite boundary comparisons of Appendix A. -/
 theorem most_steps (h : Disc.Certificate) : MostSteps 3.3126 0.492762 0.99993 :=

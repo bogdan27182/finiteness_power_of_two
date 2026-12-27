@@ -12,10 +12,12 @@ this corollary, including the passage to ordinary decimal digits.
 
 * [Lean proofs](lean/README.md) reduce Theorem 1.2 to a finite certificate
   on 51,200 angular cells. For Theorem 1.1 they cover the transfer,
-  completion, the pointwise estimate from finite slope tables, level sets,
-  optimization, valuation sum and final counting argument. The ordinary,
-  maximal and projected quadratic moments remain assumptions in the
-  [public statements](lean/CountingV3.lean).
+  completion, both slope moments from finite tests, the shared frequency
+  calculation, summation over valuations and the final counting argument.
+  Two analytic bounds remain in [SumPrefixes.lean](lean/CountingV3/SumPrefixes.lean).
+  They concern the same coefficient array, one for the low digits and one
+  for extensions of a prefix. The new block tests differ from the tests
+  in the C supplement. Their numerical values have yet to be verified.
 * [Computations](verification/README.md) cover the C programs, coefficient
   table, saved reports, and commands for repeating the large calculations.
   The Lean build does not use C output as proof.

@@ -15,13 +15,13 @@ of the remaining hypotheses, and the transitive axiom dependencies.
 | --- | --- | --- |
 | Corollary 3.3, any fixed digit budget | `most_steps_fixed_K` | None |
 | Corollary 3.3, every digit even, multiplier one | `most_steps_even` | None |
-| Theorem 1.1, original problem, exponent $0.504513$ | `counting` | `PairGrid.Classes` and `PairGrid.Moments` |
+| Theorem 1.1, original problem, exponent $0.504513$ | `counting` | `PairGrid.Classes`, `Slope.LiftData`, `Weighted.Data G`, `Slope.Remaining` |
 | Theorem 1.2, most steps, exponent $0.492762$ | `most_steps` | `Disc.Certificate` (finite) |
 | Fixed $K$ on most progressions, exponent $0.492762$ | `most_steps_sharp` | `Disc.Certificate` (finite) |
-| Corollary 6.2, individual patterns and their number | `individual_patterns`, `distinct_patterns` | `PairGrid.Classes` and `PairGrid.Moments` |
+| Corollary 6.2, individual patterns and their number | `individual_patterns`, `distinct_patterns` | `PairGrid.Classes`, `Slope.LiftData`, `Weighted.Data G`, `Slope.Remaining` |
 
 Theorem 1.2 requires only inequalities on a fixed grid. Theorem 1.1 and
-Corollary 6.2 also need three estimates at arbitrary lengths. The Lean
+Corollary 6.2 also need two estimates at arbitrary lengths in Section 6. The Lean
 build reads no external numerical reports. A successful audit checks
 the deductions and lists the assumptions. It leaves the numerical values
 of the grids unverified.
@@ -141,28 +141,72 @@ lengths, carries and shifts. The table uses an unrestricted grid size
 and the entire low residue as the state. The saved C reports do not
 provide Lean witnesses for these tables.
 
-`PairGrid.Moments` asks for the following three estimates on the same
-classes, with a common loss $M=A l^d$. These are the remaining analytic
-hypotheses. The normalization is by $5^l$, and nonunits make no contribution
-to the sums in the application.
+### Slope moments from finite comparisons
 
-* `Completion.Ordinary` requires the order-$u$ moment of the translated
-  ordinary slope sum at length $l+k$ for every $0\le k\le l$, with
-  norm at most $M\,3.95541^{l+k}$.
-* `PairGrid.MomentB` requires the order-$v$ moment of a simultaneous
-  majorant for the affine sums over all carries and shifts, with norm
-  at most $M\,4.17643^j$ at length $j\le l$.
-* `Completion.Quadratic` requires a second moment after averaging the
-  twisted sum over lifts, with norm at most
-  $M\,3.27045^{l-k}(3.95541\cdot4.7163)^k$.
+`Slope.LiftData` requires three finite tests at orders 1, 2 and 7/2.
+`LiftGrid.lean` proves that one block per order suffices. The mesh covers
+the fractional shift and includes a Lipschitz error. `Variation.lean`,
+`Spectral.lean` and `ShiftMax.lean` control the maximum Fourier
+coefficient over shifts separately at each frequency by finite variation
+and Parseval. This avoids differentiation at the zeros of the digit
+product. The projection in `HighPass.lean` averages over the final digits.
+`OrdinarySplit.lean` keeps the translate of the lower word through each
+split. The moment induction in `OrdinaryMoment.lean` gives
+`ordinary_uniform` in `Ordinary.lean`, with rate $3.95541$.
 
-`Correlations.lean` proves the single affine block inequality of Section 6
-by expanding the square with one common difference and applying Hölder
-with exponents $3,3,6,6$. It derives the choice of a sufficiently large
-block length from the three correlation bounds with any fixed common
-loss. The iteration over the digits of the quadratic phase and the
-estimates for the weighted moments in Section 5 still require Lean
-proofs.
+`Weighted.Data G` requires a finite signed frequency table for each of
+the five rows. Its block length is at least eight decimal places.
+`Alphabet.lean` keeps representations separate when
+their integer sums coincide. The tests in `BlockData.lean` and
+`Positive.lean` record the polynomial majorant, conjugate symmetry,
+mass in binary classes, the transform moment, a uniform affine bound
+and the contribution from zero frequencies. `BlockMoment.lean` proves
+the moment induction with the initial zero frequencies removed.
+`ZeroMoment.lean` restores them. `BlockMajor.lean` filters the majorant
+by the binary characters. `BlockTail.lean` bounds a final incomplete
+block. The conclusion `maximal_uniform` in `Maximal.lean` gives a
+simultaneous majorant for every carry and shift, with rate $4.17643$.
+
+These finite conditions include choices of block lengths, grids and
+coefficients. The formalization proves sufficiency. It does not construct
+these data. The tests differ from the ones used in the appendices.
+A direct grid at a long block length can be prohibitively large. The
+saved C reports do not establish the new tests.
+
+### The projected quadratic term
+
+`KernelBand.lean` expands the short kernel into integer frequencies
+and checks their coefficients. `ProjectedModes.lean` identifies the
+frequencies surviving the projection. `QuadraticPhase.lean` and
+`SharedFrequency.lean` expand each prefix at a common Fourier index.
+`TwistBound.lean` adds contributions at that index before squaring.
+`ThreeFactors.lean` deduces the projected estimate from the nonnegative
+three-factor bound of Section 6.
+
+`LowIndices.lean` proves that a residue and the sign determine the
+kernel frequency. `LowProduct.lean` uses Hölder with exponents
+$166/43$ and $4.15$ for the two factors in the second moment.
+`SliceRate.lean` bounds the geometric sum by 35. `SumPrefixes.lean`
+combines these results with the ordinary slope moment.
+`Remaining.lean` supplies all three inputs of `PairGrid.Moments`.
+
+The analytic hypothesis `Slope.Remaining` asks for a constant $D$ and
+`Projected.Profiles D`. For each $0<k\le j$ the same nonnegative array
+$U$ on residues modulo $5^k$ must satisfy both bounds below. In the
+paper the array comes from absolute Fourier coefficients in a prescribed
+residue class. Write $w$ for the valuation and $s=k-w$.
+
+* The order-$4.15$ norm of `sigma` on unit slopes, with nonunits set
+  to zero, is at most $D(1.81\cdot 2.500032)^w 4.7163^s$.
+* For every fixed prefix and kernel frequency, `Prefix` bounds the
+  norm over extensions by the low weights times
+  $D(2.500001\sqrt{2.56365})^{i-j+w}3.27045^{2(j-k)}$.
+
+Both bounds range over arbitrary lengths. `Correlations.lean` proves the
+one-block inequality with the common difference and exponents $3,3,6,6$.
+The formalization still needs the passage from the Fourier coefficients
+to the low moment and the iteration through the digits of the nonlinear
+arguments. These are mathematical proofs in addition to finite checks.
 
 ### Independent proof of the valuation sum
 

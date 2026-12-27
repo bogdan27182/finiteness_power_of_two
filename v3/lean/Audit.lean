@@ -40,6 +40,30 @@ run_elab do
 #print CountingV3.PairGrid.Certificate
 #print CountingV3.PairGrid.Rows
 #check CountingV3.PairGrid.pointwise
+#print CountingV3.Slope.LiftData
+#print CountingV3.Slope.Grid
+#check CountingV3.Slope.max_energy
+#check CountingV3.Slope.residual
+#check CountingV3.Slope.ordinary_uniform
+#print axioms CountingV3.Slope.ordinary_uniform
+#print CountingV3.Weighted.Alphabet.Major
+#print CountingV3.Weighted.Alphabet.Positive
+#print CountingV3.Weighted.Alphabet.Scalars
+#print CountingV3.Weighted.Data
+#check CountingV3.Weighted.maximal_uniform
+#print axioms CountingV3.Weighted.maximal_uniform
+#print CountingV3.Projected.productTerm
+#print CountingV3.Projected.shared
+#print CountingV3.Projected.total
+#print CountingV3.Projected.ThreeFactors
+#check CountingV3.Projected.quadratic_of_factors
+#print axioms CountingV3.Projected.quadratic_of_factors
+#print CountingV3.Projected.sigma
+#print CountingV3.Projected.Prefix
+#print CountingV3.Projected.Profiles
+#check CountingV3.Projected.factors
+#print axioms CountingV3.Projected.factors
+#print CountingV3.Slope.Remaining
 #print CountingV3.PairGrid.Moments
 #print CountingV3.PairGrid.MomentB
 #check CountingV3.Correlations.affine
