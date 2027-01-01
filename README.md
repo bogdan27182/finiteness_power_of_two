@@ -11,7 +11,7 @@ proofs for two versions of the paper.
 
 | Version | Bound for fixed $K$ in the paper | Proof materials |
 | --- | --- | --- |
-| [Version 3](v3/README.md) | $S_K(X) \ll_K X^{0.504513}$ | [Computational supplement](v3/verification/README.md) · [Lean comparison](https://github.com/bogdan27182/finiteness_power_of_two/tree/3622150c6145ba0be5de468294a7fa9e2712605a) |
+| [Version 3](v3/README.md) | $S_K(X) \ll_K X^{0.504513}$ | [Computational supplement](v3/verification/README.md) · [Lean comparison](v3/palomar/README.md) |
 | [Version 2](v2/README.md) | $S_K(X) \ll_K X^{0.55635}$ | [Lean](v2/lean/README.md) · [Certificates](v2/certificates/) · [Searches](v2/searches/) |
 
 ## What Lean proves for version 3
@@ -33,9 +33,9 @@ Run `make check` at the repository root for the short numerical checks in
 both versions. The [verification guide](v3/verification/README.md) lists
 the dependencies and commands for recomputing the larger comparisons.
 
-The [version 3 guide](v3/README.md) gives the two revisions cited by the
-paper and explains how to check the Lean statements on the `palomar`
-branch. The [earlier Lean development](v3/lean/README.md) on `main`
+Run `bash v3/palomar/verify.sh cache` from the repository root to check
+the two Lean statements in Appendix F. The [version 3 guide](v3/README.md)
+lists the prerequisites and hypotheses. The [earlier Lean development](v3/lean/README.md)
 also includes the finite grid reduction for the sharper most-steps result.
 
 The directory `v2/` preserves the full tree of the
