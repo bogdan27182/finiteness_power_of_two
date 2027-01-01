@@ -103,3 +103,7 @@ module, and runs `con-ron --verified --compare` on those exports. The
 permitted axioms are `propext`, `Quot.sound` and `Classical.choice`.
 The solution imports independent definitions from `CountingV3/Statement.lean`.
 Lean reads no numerical reports during the comparison.
+
+## License
+
+The Lean project in this snapshot is distributed under the [Apache License 2.0](LICENSE).

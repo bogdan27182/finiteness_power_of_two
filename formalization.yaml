@@ -16,7 +16,7 @@ project:
     Finiteness for K = 0 remains open.
   authors: ["Bogdan Dumitru"]
   responsible_maintainers: ["Bogdan Dumitru"]
-  license: null  # Pending the author's license selection.
+  license: Apache-2.0
 classification:
   arxiv: [math.NT]
   msc2020: ["11A63", "11L07"]
