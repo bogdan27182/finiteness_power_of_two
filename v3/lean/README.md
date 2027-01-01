@@ -1,4 +1,10 @@
-# Version 3 Lean proofs
+# Version 3 Lean proofs on main
+
+This Lean 4.33.1 project contains the finite grid reduction for Theorem 1.2
+and an earlier route to Theorem 1.1. For the proof of Theorem 1.1 from
+the analytic estimates in Appendix F, see the
+[standalone Lean 4.37.1 project](https://github.com/bogdan27182/finiteness_power_of_two/tree/3622150c6145ba0be5de468294a7fa9e2712605a)
+and the [comparison instructions](../README.md).
 
 ## What the kernel proves
 

@@ -2,29 +2,41 @@
 
 Bogdan Dumitru
 
-For fixed $K$, let $S_K(X)$ count the positive integers $n \le X$ for which
-$2^n$ has at most $K$ odd decimal digits. Finiteness for $K=0$ remains open.
+Let $S_K(X)$ count the positive integers $n \le X$ for which $2^n$ has at
+most $K$ odd decimal digits. The case $K=0$ asks for powers of two whose
+digits are all even. Whether there are finitely many remains open.
 
-| Version | Counting bound in the paper | Proof files |
+This repository contains the numerical programs, saved results and Lean
+proofs for two versions of the paper.
+
+| Version | Bound for fixed $K$ in the paper | Proof materials |
 | --- | --- | --- |
-| [v2](v2/README.md) | $S_K(X) \ll_K X^{0.55635}$ | [Lean](v2/lean/README.md), [certificates](v2/certificates/), [searches](v2/searches/) |
-| [v3](v3/README.md) | $S_K(X) \ll_K X^{0.504513}$ | [Lean proofs and assumptions](v3/lean/README.md), [numerical verification](v3/verification/README.md) |
+| [Version 3](v3/README.md) | $S_K(X) \ll_K X^{0.504513}$ | [Computational supplement](v3/verification/README.md) · [Lean comparison](https://github.com/bogdan27182/finiteness_power_of_two/tree/3622150c6145ba0be5de468294a7fa9e2712605a) |
+| [Version 2](v2/README.md) | $S_K(X) \ll_K X^{0.55635}$ | [Lean](v2/lean/README.md) · [Certificates](v2/certificates/) · [Searches](v2/searches/) |
 
-For most progression steps coprime to five, the v3 Lean proof establishes
-$O_K(X^{0.497853})$ without any external input. Step one may be exceptional.
-Lean reduces the sharper most-steps exponent $0.492762$ to finite
-comparisons on a fixed grid. For the individual exponent $0.504513$, Lean proves the
-deduction from five groups of finite tests, including the two prefix
-estimates in Section 6. The tests in the Lean argument differ from
-those in the paper. No witnesses for these tests are supplied and the
-C reports do not establish them.
+## What Lean proves for version 3
 
-## Checks
+For the **individual bound** $0.504513$, Lean proves the deduction from
+the analytic estimates in Appendix F. The paper uses finite computations
+and arguments in Appendices B–E to establish these estimates at every
+length. That part of the proof remains outside Lean.
 
-From the repository root, run `make check` for the short numerical checks in
-both versions. Run `make lean-cache` once and `make lean` for the v3 proof
-build and axiom audit. Run `make -C v2 lean-cache` and `make -C v2 lean` to
-check the earlier paper separately.
+For **most progression steps** coprime to five, Lean proves the exponent
+$0.497853$ for every fixed digit budget without external numerical
+hypotheses. The sharper exponent $0.492762$ has a separate Lean proof
+conditional on a finite grid certificate. The exceptional set in both
+results may contain step one.
 
-The complete v2 tree is preserved in `v2/` as it appeared at commit
-`5f4f10bdcc48`. The v3 Lean project imports selected modules from that tree.
+## Reproduce the checks
+
+Run `make check` at the repository root for the short numerical checks in
+both versions. The [verification guide](v3/verification/README.md) lists
+the dependencies and commands for recomputing the larger comparisons.
+
+The [version 3 guide](v3/README.md) gives the two revisions cited by the
+paper and explains how to check the Lean statements on the `palomar`
+branch. The [earlier Lean development](v3/lean/README.md) on `main`
+also includes the finite grid reduction for the sharper most-steps result.
+
+The directory `v2/` preserves the full tree of the
+[original revision](https://github.com/bogdan27182/finiteness_power_of_two/tree/5f4f10bdcc48e3006305271946aec8530339a187).
