@@ -1,14 +1,9 @@
 import x_lemmas
 
 /-!
-Selected results from *Counting powers of two with few odd decimal digits*.
-
 The digit positions are sets of natural numbers. The proof of the counting
 bound uses an injection into the product of admissible endings and period
-indices. The last three comparisons concern the constants in Appendix A.
-They do not establish the analytic estimates or the finite vector bounds.
-
-The modules in EvenPowerDigits build on these results.
+indices. The final comparisons check the constants in the decay estimates.
 -/
 
 namespace EvenPowerDigits

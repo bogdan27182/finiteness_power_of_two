@@ -1,5 +1,4 @@
-/* Reconcile the saved finite comparisons. No transfer iterations here.
-   Run from verification, or pass a replacement results directory. */
+/* Check that the recorded finite comparisons cover every required slope class. */
 #include <assert.h>
 #include <math.h>
 #include <stdio.h>

@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Execute from verification. Keep published results unchanged.
 set -euo pipefail
 export LC_ALL=C
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-20}

@@ -1,4 +1,4 @@
-/* Six-place slope comparison. See Appendix D and reproduce.sh for the parameters. */
+/* Six-place comparison over all unit slopes, with separate bounds for the remaining pairs. */
 #include <assert.h>
 #include <fenv.h>
 #include <math.h>
@@ -137,10 +137,9 @@ static void build_phi_tables(void) {
     free(digit);
 }
 
-/* Rigorous slope-specific V_{d3}(c) certification for unit slope pair (+d3, -d3) mod 15625.
-   Loops over ALL 0 <= u < 4096 with delta in [0, 1/2], which by (n -> -n, x -> -x) covers
-   all delta in [0, 1], and by (n -> -n, theta -> -theta) covers -d3 with the same even V(c)!
-   Also cross-checks the maximizing (u, g, x) by direct binary64 sum to assert agreement < 1e-6! */
+/* Bound the unit slopes d3 and -d3 modulo Q with the same even V(c).
+   Reflecting n and x extends the half interval in delta to the full interval.
+   Reflecting n and theta exchanges the two slopes. */
 static double certify_single_d3(const double *p, int invQ, int d3, const double V_init[L], int iters) {
     double V[L], U[L];
     memcpy(V, V_init, sizeof(V));
@@ -193,7 +192,7 @@ static double certify_single_d3(const double *p, int invQ, int d3, const double 
             double r = out[u] / V[c];
             if (r > worst) { worst = r; worst_u = u; }
         }
-        /* Direct binary64 audit of BOTH u=0 and worst_u to verify FFT accuracy */
+        /* Compare the FFT with direct sums at u = 0 and the maximizing u. */
         if (it == iters - 1) {
             int audit_u[2] = {0, worst_u};
             for (int ai = 0; ai < 2; ai++) {
@@ -253,7 +252,7 @@ int main(int argc, char **argv) {
     int invQ = 1;
     while ((invQ * Q) % L != 1) invQ++;
 
-    /* Step 1: Converge global even V(c) with a1_iters of A1=625 */
+    /* Construct the common even weight V(c) at the coarsest level. */
     double V[L], U[L], out[L * L];
     for (int c = 0; c < L; c++) V[c] = 1.0;
 
@@ -302,8 +301,8 @@ int main(int argc, char **argv) {
         fflush(stdout);
     }
 
-    /* Step 2: Exact hierarchical pruning pass over ALL u in [0, 2048] (evenness covers [0, 4095]),
-       ALL g in [0, D-1], ALL unit d0 in [1, A1-1] (recording exact bound for every unit d3 in [1, Q-1]!) */
+    /* Refine the slope classes that exceed the threshold. Evenness
+       reduces the scan to the first half of the u range. */
     double T_thr_raw = pow(target_t, M) / 1.0002; /* conservative pruning threshold */
     double *d3_max = calloc(Q, sizeof(double));
     assert(d3_max);
@@ -419,8 +418,8 @@ int main(int argc, char **argv) {
         free(loc_d3);
     }
 
-    /* By symmetry u <-> 4096-u, d <-> Q-d (since V is even!), take max(d3_max[d3], d3_max[Q-d3])
-       for every unit d3 in 1..Q/2! */
+    /* Reflection sends u to -u modulo L squared and d to -d modulo Q.
+       Take the larger bound from each pair of slopes. */
     int hot_d3[Q], n_hot3 = 0;
     double glob_worst = 0.0; int glob_worst_d3 = -1;
     double accepted_worst = 0.0;
@@ -439,7 +438,7 @@ int main(int argc, char **argv) {
            target_t, n_hot3, accepted_worst);
     fflush(stdout);
 
-    /* Step 3: Optimize slope-specific V_{d3}(c) for all hot slopes! */
+    /* Optimize V separately for each remaining pair of slopes. */
     double final_worst = accepted_worst;
     int final_worst_d3 = -1;
     if (n_hot3 > 0) {

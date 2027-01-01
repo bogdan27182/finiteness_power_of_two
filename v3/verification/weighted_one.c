@@ -1,4 +1,4 @@
-/* Six-place slope comparison. See Appendix D and reproduce.sh for the parameters. */
+/* Six-place slope bounds for q = 1 with 16 bins. */
 #include <assert.h>
 #include <fenv.h>
 #include <math.h>
@@ -122,7 +122,7 @@ static inline int sym_a(int c, int a, int d_mod) {
     return (((P5 - a) + d_mod) % P5 + P5) % P5;
 }
 
-/* Fill negative bins 0..7 from positive bins 8..15 using exact order-2 symmetry! */
+/* Reflection determines bins 0..7 from bins 8..15. */
 static void reflect_V_from_pos(double V[L][P5][NBIN], int d_mod) {
     for (int c = 0; c < L; c++) {
         int cp = (L - c) & 63;
@@ -144,14 +144,15 @@ static void reflect_V_from_pos(double V[L][P5][NBIN], int d_mod) {
     }
 }
 
-/* Exact child bin for v in 0..63; at a0==0 and 4|v and v!=32 also take max with bin-1! */
+/* Child bin for v in 0..63. At a0 == 0, if 4 divides v and v != 32,
+   also include the preceding bin in the maximum. */
 static inline int child_bin(int v) {
     return (v < 32) ? (8 + (v >> 2)) : ((v - 32) >> 2);
 }
 
 /* Grid range [blo, bhi] for positive bin g in 0..7:
    g = 0..6: [16*g, 16*(g+1)] -> covers [g/16, (g+1)/16] exactly!
-   g = 7:    [112, 129]       -> covers [7/16, 129/256] exactly! */
+   g = 7:    [112, 129]       -> covers [7/16, 129/256] */
 static inline int bin_blo(int g) { return 16 * g; }
 static inline int bin_bhi(int g) { return (g == 7) ? BMAX : (16 * (g + 1)); }
 
@@ -207,7 +208,7 @@ static double eval_pass(const FFTPlan *plan, const FFTPlan *plan64,
     double pad = fast_mode ? 0.0 : ((31000.0 / (8.0 * B * B) + 1e-6) / L);
     memset(U_pos, 0, L * P5 * D_CERT * sizeof(double));
 
-    /* 1. Build Kpos_all[g], Kneg_all[g] for g = 0..7 (NOTE: wp[v], wn[v] depend ONLY on h, qz, a0==0, NOT on g!) */
+    /* For fixed h, qz and the test a0 == 0, the weights wp and wn are independent of g. */
     for (int g = 0; g < D_CERT; g++) {
         int blo = fast_mode ? (16 * g + 8) : bin_blo(g);
         int bhi = fast_mode ? (16 * g + 8) : bin_bhi(g);
@@ -284,7 +285,7 @@ static double eval_pass(const FFTPlan *plan, const FFTPlan *plan64,
         }
     }
 
-    /* 2. Loop over c = 0..63 ONCE, sharing Ppos/Pneg across all 8 bins g = 0..7! */
+    /* Each c uses the same Ppos and Pneg across all eight bins. */
     double worst_rat = 0.0;
     int chk_c = 0, chk_beta = 0, chk_g = 0, chk_X = 0;
 
@@ -398,7 +399,6 @@ static double eval_pass(const FFTPlan *plan, const FFTPlan *plan64,
 }
 
 int main(int argc, char **argv) {
-    /* Usage: ./weighted_one poly n_fast n_cert lam1 [lam2 ...] */
     assert(argc >= 5 && fegetround() == FE_TONEAREST);
     int n_fast = atoi(argv[2]), n_cert = atoi(argv[3]);
     assert(n_fast >= 1 && n_cert >= 1);

@@ -1,4 +1,4 @@
-# Proof map for draft v8
+# Version 2 proof map
 
 The declaration names below omit the common prefix `EvenPowerDigits.`. The module paths and namespaces sometimes differ. For
 example, modules in `Dimension` use the namespace `Dim`. The two

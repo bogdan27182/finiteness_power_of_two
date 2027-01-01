@@ -2,7 +2,7 @@ import SearchCore
 import EvenPowerDigits.Lifting
 
 /-!
-Theorem 1.6. Soundness of the search computed in SearchCore.lean.
+Soundness of the bounded exponent search.
 The proof of the implication does not depend on the evaluation method.
 -/
 

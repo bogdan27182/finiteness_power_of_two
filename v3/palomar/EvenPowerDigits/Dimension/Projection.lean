@@ -118,7 +118,7 @@ theorem one_more (hu : U.Nonempty) {x y : G} (hx : x ∈ F) (hy : y ∈ F)
 
 end Orbit
 
-/-- Lemma 5.7. Repeated addition of sets with two choices modulo p fills
+/-- Repeated addition of sets with two choices modulo p fills
 the block, even when the sets of choices vary with the summand. -/
 theorem fill_block {p s : ℕ} [NeZero p] (hp : p.Prime) (hs : 1 ≤ s)
     (U : Finset (Level p s)) (hu : U.Nonempty) (F : ℕ → Finset (Level p s))

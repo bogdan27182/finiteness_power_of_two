@@ -1,6 +1,6 @@
 # Computational supplement
 
-Run these commands from the directory containing this file. The paper states the inequalities, their error bounds and the inductions that propagate the finite tests to arbitrary lengths. The C programs compute the finite tests.
+The C programs check the finite inequalities in Appendices A–E. The paper gives the error bounds and the inductions that extend the estimates to all lengths.
 
 ## Requirements
 
@@ -8,7 +8,9 @@ Use GCC with C11, 128-bit integer support, GNU Make, Bash, OpenMP, MPFR 4.2 or n
 
 The small checks need no special CPU instructions. The two programs `pair.c` and `check_last_cone.c` use AVX-512F and FMA. Large runs use x86-64 extended precision with at least 64 mantissa bits in long double. Allow at least 32 GiB of available memory for the moment calculations and 64 GiB for the largest slope calculations. Run the two large targets separately. Adjust `OMP_NUM_THREADS` to fit the machine.
 
-## What to run
+## Verification
+
+Run the following commands from `v3/verification/`.
 
 ```sh
 make quick
@@ -16,11 +18,11 @@ make moments
 make slopes
 ```
 
-* `make quick` runs the carry and mean comparisons, the single-digit Fourier tail test, the two-place interpolation check, the coefficient size check, the slope partition check and interval arithmetic for the final constants. It also checks the thresholds in the saved reports. A successful quick check alone does not reproduce the large computations.
+* `make quick` checks the carry and mean bounds, the single-digit Fourier tail, the two-place interpolation, the coefficient sizes, the slope partition and the final constants. For the large computations it checks thresholds in the saved reports.
 * `make moments` recomputes the boundary integrals in Appendix A, the large lift comparisons in B, the continuous polynomial, mass and transform tests in C, and all three correlation tests in E. It checks the resulting files against the stated thresholds.
 * `make slopes` recomputes the pointwise comparisons in Appendix D. This is the longest target. It runs both ordinary-digit sweeps, the refinements, the global weighted comparison and the slope-specific comparisons before checking the partition and exponent. The large convolutions can take many hours.
 
-The last two targets use independent output files. The archive of reported values in `results/` is read-only from the perspective of these commands. Fresh executables go in `build/` and fresh outputs in `rerun/`. Run `make programs` to compile the entire suite without starting large computations. The individual commands, including grid sizes, slope residues and iteration counts, appear in `reproduce.sh` and the Makefile. Elapsed times and last-place roundoff can vary with hardware and reduction order.
+The targets write executables to `build/` and reports to `rerun/`, leaving `results/` unchanged. Use `make programs` to compile all programs without running them. The Makefile and `reproduce.sh` specify the grid sizes, slope residues and iteration counts. Elapsed times and last-place roundoff can vary with hardware and reduction order.
 
 ## Inputs and proof map
 

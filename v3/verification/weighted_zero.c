@@ -1,4 +1,4 @@
-/* Six-place slope comparison. See Appendix D and reproduce.sh for the parameters. */
+/* Six-place slope bounds for q = 0. */
 #include <assert.h>
 #include <fenv.h>
 #include <math.h>

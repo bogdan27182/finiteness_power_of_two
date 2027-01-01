@@ -1,4 +1,3 @@
-// g++ -O3 -std=c++17 -fopenmp sparse.cpp -lgmpxx -lgmp -o sparse
 // All exponents with at most H nonzero period-coordinate digits are covered.
 #include <gmpxx.h>
 #include <omp.h>

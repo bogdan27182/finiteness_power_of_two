@@ -8,7 +8,7 @@ open Real Finset Filter EvenPowerDigits
 
 def places (l : ℕ) := ⌊3.82255 * (l:ℝ)⌋₊
 
-/-- The expanded digit product. Its multiplicative identity is proved in Lift.lean. -/
+/-- The digit product expanded as a sum over admissible words. -/
 def digitProduct (s : ℕ) (y : ℝ) : ℂ :=
   ∑ w ∈ words s, e (y*w)
 

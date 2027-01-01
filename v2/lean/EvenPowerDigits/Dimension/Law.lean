@@ -1,9 +1,9 @@
 import EvenPowerDigits.Dimension.PadicSeries
 
 /-!
-Cylinder probabilities for arbitrary one-digit distributions. In particular
-the largest mass computed in Balls.lean is the largest mass of a ball
-under the law of the independent, uniform digit series.
+Cylinder probabilities for arbitrary one-digit distributions. For independent
+uniform digits, the largest cylinder mass equals the largest mass of a ball
+under the law of the digit series.
 -/
 
 namespace EvenPowerDigits.Dim.System

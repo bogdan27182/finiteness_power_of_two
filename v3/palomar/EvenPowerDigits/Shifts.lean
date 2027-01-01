@@ -88,7 +88,7 @@ theorem card_masks (S : Finset ℕ) (K : ℕ) : (masks S K).card ≤ (S.card + 1
     simp only [sum_const, smul_eq_mul, pow_succ]
     exact le_of_eq (by ring)
 
-/-- Index l corresponds to J = l+1 in the paper. -/
+/-- Half-open interval between successive powers of five. -/
 def window (l : ℕ) := Ico (5^l) (5^(l+1) : ℕ)
 
 /-- Euclidean division gives the digits of the least nonnegative residue

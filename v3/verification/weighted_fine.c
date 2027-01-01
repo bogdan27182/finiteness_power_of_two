@@ -1,4 +1,4 @@
-/* Six-place slope comparison. See Appendix D and reproduce.sh for the parameters. */
+/* Six-place slope bounds with a variable number of bins. */
 #include <assert.h>
 #include <fenv.h>
 #include <math.h>
@@ -325,7 +325,7 @@ static double eval_pass(const R4Plan *plan, const R4Plan *plan64,
     memset(U_pos, 0, (size_t)L * P5 * D_cert * sizeof(double));
     double tk0 = omp_get_wtime();
 
-    /* 1. Build Kpos_all[g], Kneg_all[g] using PACKED 2-real-in-1-complex radix-4 FFT! */
+    /* One complex radix-4 FFT gives the transforms of both real kernels. */
     for (int g = 0; g < D_cert; g++) {
         int blo = fast_mode ? (step * g + step / 2) : bin_blo(g, D_cert);
         int bhi = fast_mode ? (step * g + step / 2) : bin_bhi(g, D_cert);
@@ -337,7 +337,7 @@ static double eval_pass(const R4Plan *plan, const R4Plan *plan64,
             int h = (s * invQ64) & 63;
             Cplx *kp = Kpos + (size_t)s * STRIDE;
             Cplx *kn = Kneg + (size_t)s * STRIDE;
-            /* Pack real kp + i * kn into kn temporarily, FFT once, unpack into kp and kn! */
+            /* Store kp + i * kn in kn until the two spectra are separated. */
             memset(kn, 0, (size_t)NFFT * sizeof(Cplx));
             int c_neg = (h + 1) & 63;
             int th_pos = (int)((theta * h) % P5);
@@ -415,7 +415,7 @@ static double eval_pass(const R4Plan *plan, const R4Plan *plan64,
     }
     double tk1 = omp_get_wtime();
 
-    /* 2. Loop over c = 0..63 ONCE, packing Ppos+i*Pneg and Work[beta]+i*Work[beta+32]! */
+    /* Pack Ppos and Pneg into one complex input for each c. */
     double worst_rat = 0.0;
     int chk_c = 0, chk_beta = 0, chk_g = 0, chk_X = 0;
     double tp_tot = 0.0, tm_tot = 0.0, tw_tot = 0.0;
@@ -469,7 +469,7 @@ static double eval_pass(const R4Plan *plan, const R4Plan *plan64,
             const Cplx *Kpos = Kpos_all + (size_t)g * L * STRIDE;
             const Cplx *Kneg = Kneg_all + (size_t)g * L * STRIDE;
 
-            /* Pack out_b[beta] + i * out_b[beta + 32] into Work[beta] (only 32 rows!) */
+            /* Work[beta] holds out_b[beta] + i * out_b[beta + 32]. */
             #pragma omp parallel for schedule(static)
             for (int t = 0; t < NFFT; t++) {
                 Cplx out_b[L];
@@ -547,7 +547,6 @@ static double eval_pass(const R4Plan *plan, const R4Plan *plan64,
 }
 
 int main(int argc, char **argv) {
-    /* Usage: ./weighted_fine poly q D_cert n_warm n_cert lam1 [lam2 ...] */
     assert(argc >= 7 && fegetround() == FE_TONEAREST);
     int q_lev = atoi(argv[2]);
     int D_cert = atoi(argv[3]);
@@ -584,12 +583,12 @@ int main(int argc, char **argv) {
     int invL_P5 = 1; while ((invL_P5 * L) % P5 != 1) invL_P5++;
     int64_t inv4 = 1; while ((4 * inv4) % NMOD != 1) inv4++;
 
-    int STRIDE = NFFT + 64; /* Break 64-way power-of-2 L1/L2 cache set aliasing! */
+    int STRIDE = NFFT + 64; /* Padding reduces cache conflicts between rows. */
     Cplx *Kpos_all = malloc((size_t)D_cert * L * STRIDE * sizeof(Cplx));
     Cplx *Kneg_all = malloc((size_t)D_cert * L * STRIDE * sizeof(Cplx));
     Cplx *Ppos = malloc((size_t)L * STRIDE * sizeof(Cplx));
     Cplx *Pneg = malloc((size_t)L * STRIDE * sizeof(Cplx));
-    Cplx *Work = malloc((size_t)32 * STRIDE * sizeof(Cplx)); /* Only 32 packed rows! */
+    Cplx *Work = malloc((size_t)32 * STRIDE * sizeof(Cplx)); /* Two real rows per complex row. */
     assert(Kpos_all && Kneg_all && Ppos && Pneg && Work);
 
     printf("Setup done in %.2fs (q=%d P5=%d Nmod=%d Nfft=%d D_cert=%d [%d-bin], threads=%d)\n",
@@ -612,7 +611,7 @@ int main(int argc, char **argv) {
         printf("\n=== Certifying %d-bin q=%d cone lam=%lld (mod %d, theta=%lld, d=%d) ===\n",
                NBIN, q_lev, (long long)(lam % NMOD), NMOD, (long long)theta, d_mod);
 
-        /* Phase 1: Ultra-fast 1-bin warm-start (D_cert=1, fast_mode=1) to converge V(c, a)! */
+        /* Estimate the initial weights V(c, a) with one bin per sign. */
         for (int c = 0; c < L; c++) for (int a = 0; a < P5; a++) {
             V1[v_idx(c, a, 0, P5, 2)] = 1.0;
             V1[v_idx(c, a, 1, P5, 2)] = 1.0;
@@ -637,7 +636,7 @@ int main(int argc, char **argv) {
         }
         reflect_V_from_pos(V, d_mod, P5, D_cert);
 
-        /* Phase 2: Full rigorous CERT(ALL) iterations (all grid points + curvature guard + direct audit!) */
+        /* Check all grid points with the curvature bound and direct sums. */
         double best_cert = 1e90;
         for (int it = 1; it <= n_cert; it++) {
             double mx = eval_pass(&plan, &plan64, p, P5, NMOD, D_cert, 0, V, U_pos,

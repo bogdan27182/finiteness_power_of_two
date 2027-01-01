@@ -1,7 +1,7 @@
 import EvenPowerDigits.Appendix.Logarithms
 
 /-! Rational bounds for the logarithms in Sections 2–6.
-The v2 recurrence evaluates the first 100 terms using natural numbers.
+The recurrence evaluates the first 100 terms using natural numbers.
 Each cross multiplication below reduces in the kernel. -/
 
 namespace CountingV3

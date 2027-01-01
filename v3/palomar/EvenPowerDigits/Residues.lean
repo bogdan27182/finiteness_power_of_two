@@ -5,7 +5,7 @@ public import EvenPowerDigits.Explicit.Rows
 @[expose] public section
 
 
-/-! Elementary counting identities of Sections 2 and 6. -/
+/-! Counting identities for words and their residue classes. -/
 
 namespace EvenPowerDigits
 

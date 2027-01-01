@@ -1,9 +1,9 @@
 # Counting powers of two with few odd decimal digits
 
-Lean 4 formalization of the mathematics of draft v8. The default target
-is `Paper`. It never runs the sparse search or the bounded exponent
-search. The guide `PROOF_MAP.md` covers the numbered equations, Sections
-1–9 and the appendix.
+The default target `Paper` checks the Lean proofs for version 2.
+The sparse and bounded exponent searches run separately.
+[Proof map](PROOF_MAP.md) lists the declarations for each numbered
+equation, Sections 1–9 and the appendix.
 
 ## What Lean proves
 
@@ -32,8 +32,8 @@ finiteness remains open.
 ## Check the proofs
 
 Lean 4.33.1 and Mathlib v4.33.1 are pinned in the toolchain and manifest.
-With Elan, Git, Bash and a C toolchain installed, run these commands from
-the directory containing `lakefile.toml`.
+With Elan, Git, Bash and a C toolchain installed, run both commands from
+`v2/lean/`.
 
 ```sh
 bash verify.sh cache

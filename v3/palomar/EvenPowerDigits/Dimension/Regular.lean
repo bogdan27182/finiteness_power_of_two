@@ -7,8 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 
 /-!
-The two forms of regularization in Lemma 5.8. Both forms are used in
-Dimension.Paper. The alternate proof uses the one-digit pruning in Pruning.
+Regularization with variable level spacing and with equal blocks.
 -/
 
 namespace EvenPowerDigits.Dim
@@ -167,7 +166,7 @@ private theorem log_bound (hp : 2 ≤ p) (d : ℕ) :
   have hl := (logb_le_logb (by norm_num : (1:ℝ) < 2) (by positivity) (by positivity)).mpr h
   rwa [logb_pow,logb_pow,hh,mul_one] at hl
 
-/-- Lemma 5.8, arbitrary level spacing at most 2s. -/
+/-- Regularization with arbitrary level spacing at most 2s. -/
 theorem regular_tree (hp : 2 ≤ p) (hs : 1 ≤ s) (hX : X.Nonempty) (levels : ℕ → ℕ)
     (h : ∀ i < L, levels i < levels (i+1) ∧ levels (i+1)-levels i ≤ 2*s) :
     ∃ Y ⊆ X, Y.Nonempty ∧ X.card / (3*s*logb 2 p)^L ≤ (Y.card:ℝ) ∧
@@ -181,7 +180,7 @@ theorem regular_tree (hp : 2 ≤ p) (hs : 1 ≤ s) (hX : X.Nonempty) (levels : �
   push_cast at hh
   linarith only [hh,one_le_mul_of_one_le_of_one_le hs' hl]
 
-/-- Lemma 5.8, equal blocks with the common first differing position.
+/-- Regularization with equal blocks and a common first differing position.
 Also works on the complete blocks if the final block is shorter. -/
 theorem regular_blocks (hp : 2 ≤ p) (hs : 1 ≤ s) (hX : X.Nonempty) :
     ∃ Y ⊆ X, Y.Nonempty ∧ X.card / (2*(s:ℝ)^2*logb 2 p)^(M/s) ≤ (Y.card:ℝ) ∧

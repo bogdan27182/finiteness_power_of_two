@@ -1,5 +1,4 @@
-// g++ -O3 -std=c++17 -fopenmp weighted_bounds.cpp -o weighted_bounds
-// Usage: weighted_bounds t iterations. The vector is regenerated from exact integers.
+// The vector is regenerated from exact integers.
 #include <omp.h>
 #include <algorithm>
 #include <cstdint>

@@ -1,12 +1,10 @@
 # Version 3 Lean proofs with finite hypotheses
 
-This Lean 4.33.1 project contains the finite grid reduction for Theorem 1.2
-and an earlier route to Theorem 1.1. For the proof of Theorem 1.1 from
-the analytic estimates in Appendix F, see the
-[standalone Lean 4.37.1 project](../palomar/README.md)
-and the [comparison instructions](../README.md).
+This Lean 4.33.1 project reduces Theorems 1.1 and 1.2 to finite tests.
+The [Lean 4.37.1 project](../palomar/README.md) proves Theorem 1.1
+from the analytic estimates in Appendix F.
 
-## What the kernel proves
+## Results and hypotheses
 
 For each fixed $K$, outside $o(X)$ positive steps $a \le X$ coprime to five,
 at most $O_K(X^{0.497853})$ indices $1 \le j \le X$ have $b+aj \ge 1$ and
@@ -17,7 +15,7 @@ The [public statements](CountingV3.lean) use namespace `CountingV3.Paper`.
 The [saved audit](../results/lean_audit.txt) prints the types, the definitions
 of the remaining hypotheses, and the transitive axiom dependencies.
 
-| Statement | Declaration | Hypotheses still to prove in Lean |
+| Statement | Declaration | External hypotheses |
 | --- | --- | --- |
 | Corollary 3.3, any fixed digit budget | `most_steps_fixed_K` | None |
 | Corollary 3.3, every digit even, multiplier one | `most_steps_even` | None |
@@ -27,16 +25,12 @@ of the remaining hypotheses, and the transitive axiom dependencies.
 | Fixed $K$ on most progressions, exponent $0.492762$ | `most_steps_sharp` | `Disc.Certificate` (finite) |
 | Corollary 6.2, individual patterns and their number | `individual_patterns`, `distinct_patterns` | `IndividualCertificates` (finite tests) |
 
-Theorem 1.2 uses a fixed grid. For Theorem 1.1, the public hypothesis
-`IndividualCertificates` has the five components below. The proof now
-derives every estimate over arbitrary lengths from these inputs.
-All comparisons are finite once the lengths, meshes and tables are
-specified. No witness for the joint hypothesis is supplied. The
-verification programs use other sufficient conditions for the paper.
-A successful Lean audit alone therefore gives no unconditional proof
-of the individual bound.
+Theorem 1.2 uses a fixed grid. For Theorem 1.1, Lean derives the estimates
+at arbitrary lengths from the five components of `IndividualCertificates`.
+The C programs check different sufficient conditions. The saved reports
+therefore leave `IndividualCertificates` unproved.
 
-| Input | Data a numerical verifier would have to supply |
+| Input | Required data |
 | --- | --- |
 | `PairGrid.Classes` | Five classes, their parameters, a cover of residues modulo $5^8$ and tables for the two-place rows |
 | `Slope.LiftData` | Shifted moment grids of orders $1,2,7/2$ at rates $1.582161,\sqrt{2.56365},1.761024$ |
@@ -44,16 +38,14 @@ of the individual bound.
 | `Projected.SupGrid` | A shifted supremum grid with rate $2.500032$ |
 | `Projected.Sample.Certificate` | Three polynomial approximations with error bounds and tests for the one-digit, lower and upper frequency tables |
 
-The last four inputs include choices of lengths and grid sizes.
-A direct check at a sufficiently long block length may be impractical.
-The audit checks the deductions, including the error estimates. It
-does not determine whether feasible witnesses exist.
+The last four inputs require a choice of lengths and grid sizes.
+For long blocks a direct grid check may be impractical.
 
 ## Reproduce the checks
 
 Use Elan, Git, Bash and a C toolchain. The project pins Lean and Mathlib to
-v4.33.1. Keep the two version directories together. Lake imports the
-previous project's sources from `../../v2/lean/`.
+v4.33.1 and imports the [version 2 library](../../v2/lean/README.md).
+Run both commands from `v3/lean/`.
 
 ```sh
 bash verify.sh cache
@@ -191,12 +183,6 @@ the moment induction with the initial zero frequencies removed.
 by the binary characters. `BlockTail.lean` bounds a final incomplete
 block. The conclusion `maximal_uniform` in `Maximal.lean` gives a
 simultaneous majorant for every carry and shift, with rate $4.17643$.
-
-These finite conditions include choices of block lengths, grids and
-coefficients. The formalization proves sufficiency. It does not construct
-these data. The tests differ from the ones used in the appendices.
-A direct grid at a long block length can be prohibitively large. The
-saved C reports do not establish the new tests.
 
 ### The projected quadratic term
 
@@ -336,9 +322,9 @@ Thus two extra places cost at most $34.2225=5.85^2$. A single unpaired
 place costs at most 15. The branch weights at valuation $v$ sum to at most
 $3^v$, and the extension count costs $O(2.500001^v)$. For $p=3.82255$,
 `tail_lt` proves
-\[
+$$
   \frac{3\cdot 2.500001\cdot 5.85^{p-1}}{5 R(p)}<1 .
-\]
+$$
 This gives `uniform_sum` directly from `Balanced`. The two-place
 bound only handles the valuation sum. The estimates needed on the
 balanced blocks remain as described above.

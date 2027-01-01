@@ -1,4 +1,3 @@
-/* gcc -O3 -march=native -ffp-contract=off -fopenmp certify_phi_zero.c -lm -o certify_phi_zero */
 #include <assert.h>
 #include <math.h>
 #include <stdint.h>

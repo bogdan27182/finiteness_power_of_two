@@ -1,7 +1,7 @@
 import CountingV3
 import AuditSupport
 
-/-! Audit all imported v3 declarations and the v2 modules they use. -/
+/-! Audit the imported declarations and their dependencies. -/
 open Lean
 
 set_option maxHeartbeats 0 in

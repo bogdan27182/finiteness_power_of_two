@@ -17,7 +17,7 @@ open scoped Topology
 
 variable (S : System) {q : ℕ} {ε : ℝ}
 
-/-- The two estimates for α force the inequality at the end of Section 5.
+/-- Compare the two estimates for α.
 The sampling depths n are multiples of es. -/
 theorem incompatible_rates (hq : 2 ≤ q) (hη : 0 < η S hq) (hε : 0 < ε)
     (hu : ε ≤ gain S hq/100) :
@@ -70,7 +70,7 @@ theorem class_rate : S.ν = max 0 (log S.D.card - log S.P) := by
   rw [max_eq_right (by linarith)]
   linarith
 
-/-- Theorem 5.1 by the two regularizations and the light-leaf comparison. -/
+/-- Dimension formula from the two regularizations and the light-leaf comparison. -/
 theorem dimension :
     Tendsto (fun t : ℕ => -logb S.p (S.maxMass t) / t) atTop
       (𝓝 (min 1 (logb S.p S.D.card / S.e))) ∧

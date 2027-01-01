@@ -14,8 +14,7 @@ noncomputable section
 open Finset
 open scoped Pointwise Classical
 
-/-- The bijection used before the proof of Corollary 5.2. No carry is
-produced when the prescribed positions of a word in D are raised by 5. -/
+/-- Adding five to a digit less than five leaves every other digit unchanged. -/
 theorem digit_add_five {x i : ℕ} (h : digit x i < 5) (k : ℕ) :
     digit (x + 5*10^i) k = if k = i then digit x i + 5 else digit x k := by
   have he : digit (x+5*10^i) i = digit x i + 5 := by

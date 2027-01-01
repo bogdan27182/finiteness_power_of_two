@@ -4,7 +4,7 @@ module
 
 @[expose] public section
 /-!
-Exact integer calculations from the numerical appendix.
+Exact integer calculations for the transfer bounds.
 No floating point operations, numerical data files or external solvers.
 -/
 
@@ -78,7 +78,7 @@ def Mode.exponent : Mode → Nat
   | .fourth => 4
   | .peak => 1
 
-/-- d+1 is the paper's residue depth. The last two fields of a test
+/-- The residue depth is d+1. The last two fields of a test
 identify a proposed maximizer, never used to generate the vector. -/
 structure Parameters where
   p : Mode

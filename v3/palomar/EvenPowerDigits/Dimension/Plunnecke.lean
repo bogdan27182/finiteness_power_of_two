@@ -48,7 +48,7 @@ theorem petridis_subset (hA : A.Nonempty) (hK : 0 ≤ K) (h : ((A+H).card:ℝ) �
     rw [pow_succ]
     ring
 
-/-- Lemma 5.6. Take a largest admissible subset. If the remainder has at
+/-- Take a largest admissible subset. If the remainder has at
 least half the size, it supplies a disjoint nonempty extension. -/
 theorem plunnecke (hA : A.Nonempty) (hK : 0 ≤ K)
     (h : ((A+H).card:ℝ) ≤ K * A.card) (k : ℕ) :

@@ -6,14 +6,9 @@ public import x_lemmas
 
 
 /-!
-Selected results from *Counting powers of two with few odd decimal digits*.
-
 The digit positions are sets of natural numbers. The proof of the counting
 bound uses an injection into the product of admissible endings and period
-indices. The last three comparisons concern the constants in Appendix A.
-They do not establish the analytic estimates or the finite vector bounds.
-
-The modules in EvenPowerDigits build on these results.
+indices. The final comparisons check the constants in the decay estimates.
 -/
 
 namespace EvenPowerDigits
@@ -44,7 +39,7 @@ theorem oddPositions_double (x : ℕ) :
     have : digit x i < 10 := Nat.mod_lt _ (by decide)
     omega
 
-/-- Equation (1), including the possible extra leading digit. -/
+/-- Count odd digits after doubling, including the possible extra leading digit. -/
 theorem doubling_count (x : ℕ) :
     (oddPositions (2 * x)).ncard = (largePositions x).ncard := by
   rw [oddPositions_double, Set.ncard_image_of_injective _ Nat.succ_injective]
@@ -84,7 +79,7 @@ private theorem cycle_bijective (s : ℕ) : Function.Bijective (unitCycle s) := 
       Nat.totient_prime_pow (by decide : Nat.Prime 5) (Nat.succ_pos s)]
     exact Nat.mul_comm _ _
 
-/-- Lemma 2.1, with j = s+1. The witness is unique within one complete period. -/
+/-- Each admissible ending of length s+1 occurs once in a complete period. -/
 theorem ending_iff (s W : ℕ) (hW : W < 10^(s+1)) :
     (∃! i : Fin (4*5^s), 2^(s+1+i.val) % 10^(s+1) = W) ↔
       2^(s+1) ∣ W ∧ ¬ 5 ∣ W := by
@@ -133,7 +128,7 @@ noncomputable def admissibleWords (j K : ℕ) : Finset ℕ :=
 noncomputable def powerCount (K X : ℕ) : ℕ :=
   ((Finset.Icc 1 X).filter fun n => (oddPositions (2^n)).ncard ≤ K).card
 
-/-- Lemma 2.2, written for S_K(N+1) and j=s+1. The factor
+/-- One-block bound for S_K(N+1) and j=s+1. The factor
 N / P + 1 equals the ceiling of (N + 1) / P for positive P. -/
 theorem one_block_count (s K N : ℕ) :
     powerCount K (N+1) ≤
@@ -186,7 +181,7 @@ theorem one_block_count (s K N : ℕ) :
   rw [← shift, ← Finset.card_filter_add_card_filter_not (s := A) (fun m => m < s+1)]
   exact Nat.add_le_add small large
 
-/-- The two decay tests in Appendix A, before the final comparison of exponents. -/
+/-- Geometric decay estimate for the comparison of exponents. -/
 theorem geometric_rate_real :
     (6 / 5 : ℝ)^8 * 2.500012 < 3.295^4 * 1.41 := by
   norm_num
@@ -200,7 +195,7 @@ theorem exponent_integer :
     2500012^20000 * 1000^600 < 2007^600 * 5^11127 * 1000000^20000 := by
   decide +kernel
 
-/-- The strict gap in Theorem 1.2 needed to absorb the fixed power of log X. -/
+/-- The strict gap absorbs a fixed power of log X. -/
 theorem exponent_lt :
     Real.log 2.500012 / Real.log 5 -
       3 / 100 * (Real.log 2.007 / Real.log 5) < 0.55635 := by

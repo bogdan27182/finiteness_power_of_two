@@ -1,4 +1,3 @@
-// Build: g++ -O3 -std=c++17 -fopenmp affine.cpp -lgmpxx -lgmp -o affine
 #include <gmpxx.h>
 #include <omp.h>
 #include <algorithm>

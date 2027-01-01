@@ -1,4 +1,4 @@
-// Build with c++ -O3 -std=c++17. All histograms include leading zeroes.
+// All histograms include leading zeroes.
 #include <cstdint>
 #include <cstdlib>
 #include <algorithm>

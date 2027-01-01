@@ -1,5 +1,4 @@
 /* Piecewise linear upper bound for the k=2 transition in Appendix D.
-   gcc -O3 -march=native -fopenmp check_last_cone.c -lmpfr -lgmp -lm
    Needs AVX512F, MPFR 4.2, IEEE round-to-nearest and no fast-math.
    Arguments are r q Lambda2 iterations [stopping bound].
    The all-cone scan is invoked with "sweep threshold max_q". */
@@ -36,8 +35,8 @@ static double entry(int k, int s, int j) {
     int n=k*M*N+s;
     return .25*abs_g(n)*abs_g(10*n)*tent(k,s,j);
 }
-/* The 16-subinterval pad below is verified independently on a finer
-   grid by check_kernel.c. Run that check before using these kernels. */
+/* The padding for 16 subintervals requires an independent check
+   on a finer grid before these kernels can be used. */
 static void build_kernels(void) {
     mpfr_init2(z,160);
     for (int k=0;k<100;k++) {

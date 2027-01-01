@@ -5,7 +5,7 @@ public import EvenPowerDigits.DigitTest
 @[expose] public section
 
 
-/-! The polynomial in Section 4. The estimates on the continuum and the
+/-! Trigonometric polynomial. The estimates on the continuum and the
 mean over each progression are separate hypotheses in this module. -/
 
 namespace EvenPowerDigits

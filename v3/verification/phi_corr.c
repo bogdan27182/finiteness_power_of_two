@@ -1,6 +1,6 @@
 /* Cubic moment of the autocorrelation of Phi^2.
-   As in condition.c but with a norm on five values defined by twelve
-   copies, sharing a displacement between each pair of squares. */
+   The norm on five values uses twelve copies, with a common
+   displacement for each pair of squares. */
 #define main phi_moment_main
 #include "condition.c"
 #undef main

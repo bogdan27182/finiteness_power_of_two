@@ -2,9 +2,8 @@
 
 Bogdan Dumitru
 
-This project formalizes two statements from the version 3 manuscript. Read
-`Challenge.lean` for the precise quantifiers and all the hypotheses.
-`Solution.lean` supplies both proofs.
+[Challenge.lean](Challenge.lean) states the two results in Appendix F.
+[Solution.lean](Solution.lean) proves them under the hypotheses below.
 
 | Declaration | Bound | Remaining hypotheses |
 | --- | --- | --- |
@@ -25,8 +24,8 @@ The second theorem gives the deduction of Theorem 1.1 from analytic
 hypotheses. Assuming the estimates specified below, for every real $X\ge 2$
 the number of positive integers $n\le X$ with $d(2^n)\le K$ is at most
 $C_K X^{0.504513}$. At $K=0$ every digit must be even. Neither result
-settles finiteness. The sharper most-steps exponent $0.492762$ has a
-separate conditional proof in the development and is outside this comparison.
+settles finiteness. The [proof for exponent $0.492762$](../lean/README.md)
+on most steps assumes a finite grid certificate.
 
 ## Proof and numerical evidence
 
@@ -50,14 +49,15 @@ and applies Hölder with exponents $3/2$ and $3$.
 finite grid and prove the joint coefficient estimates. The cutoff may
 depend on the grid. The constants in the final bound cannot.
 
-### Where the individual proof starts
+### Hypotheses for the individual bound
 
 `NumericalInputs` states the analytic conclusions used from Appendices B–E.
 The numerical programs make finite comparisons. The arguments in those
 appendices that propagate the comparisons to every length, the construction
 of the Fourier weights, and the error analysis for the programs remain
-outside the formal proof. A successful Comparator run establishes the
-conditional implication. It supplies no witness for `NumericalInputs`.
+outside the formal proof. Comparator checks the implication from
+`NumericalInputs`. The [computational supplement](../verification/README.md)
+describes the finite tests.
 
 | Hypothesis in the challenge | Evidence in the manuscript and computational supplement |
 | --- | --- |
@@ -88,17 +88,10 @@ The stated bounds allow a uniform multiplicative constant because the
 manuscript uses big-O estimates. The finite slope classes may include
 nonunits, which are ignored in every affine test.
 
-The [version 2 preprint](https://hexagonmath.org/2612.03265v2) provides
-the earlier carry method. The version 3 manuscript is a separate revision.
-The computational supplement is in `v3/verification/` of
-`bogdan27182/finiteness_power_of_two` at
-`f7b9662b53c0f50f90deddb691de022f4dad1528`. The two trees can be checked
-out independently. No C executable or numerical output is loaded by Lean.
-
-## Reproduction
+## Checking the proofs
 
 Use an unprivileged Linux account with Git, Elan, Bash and Bubblewrap.
-From a fresh checkout with the pinned Lean and Mathlib versions, run
+Run the following command from `v3/palomar/` with Lean and Mathlib 4.37.1.
 
 ```sh
 bash verify.sh cache
@@ -108,20 +101,5 @@ With a populated Mathlib cache, run `bash verify.sh`. The script runs
 sandboxed `lake comparator`, exports the two named declarations from each
 module, and runs `con-ron --verified --compare` on those exports. The
 permitted axioms are `propext`, `Quot.sound` and `Classical.choice`.
-The two placeholders in `Challenge.lean` are the statements that Comparator
-requires the solution to justify. The proof imports
-`CountingV3/Statement.lean`, which repeats the definitions for independent
-comparison. There is no import of the challenge in the solution.
-
-The project follows the [Palomar contribution guide](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
-and pins a version in the [toolchain list](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/toolchains.json)
-and [rendering list](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/verso-toolchains.json).
-The checks above are local. Registry review is a separate process.
-
-## Use of generative AI
-
-The author directed the investigation. Generative AI assisted with the
-mathematical arguments, numerical programs and manuscript. OpenAI Codex
-developed and ported Lean proofs, prepared the comparison and ran the
-mechanical checks. The provenance and review status are in
-`formalization.yaml`.
+The solution imports independent definitions from `CountingV3/Statement.lean`.
+Lean reads no numerical reports during the comparison.

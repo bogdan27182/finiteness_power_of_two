@@ -1,5 +1,5 @@
-/* Threshold checks on the numerical reports. Recompute the underlying
-   comparisons with reproduce.sh. Never use these tests in their place. */
+/* Check thresholds in the numerical reports. The underlying comparisons
+   require separate computation. */
 #include <assert.h>
 #include <math.h>
 #include <stdio.h>

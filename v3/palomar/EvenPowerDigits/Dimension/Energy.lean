@@ -5,8 +5,7 @@ public import EvenPowerDigits.Dimension.Counting
 @[expose] public section
 
 
-/-! Additive energy, popular differences and the iteration step of Lemma 5.5.
-The lemmas allow an arbitrary abelian group. -/
+/-! Additive energy, popular differences and the iteration step in an abelian group. -/
 
 namespace EvenPowerDigits.Dim
 

@@ -1,5 +1,4 @@
 // Independent verifier with ordinary residues modulo 10^80. No 5-adic digit slopes.
-// g++ -O3 -std=c++17 -fopenmp sparse_independent.cpp -lgmpxx -lgmp -o sparse_independent
 #include <gmpxx.h>
 #include <omp.h>
 #include <algorithm>

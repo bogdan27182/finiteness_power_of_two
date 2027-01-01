@@ -87,7 +87,7 @@ theorem absorb (K : ℕ) {r R : ℝ} (hr : 0 < r) (h : r < R) :
 
 end Dim
 
-/-- Theorem 1.3, the word count, also valid at length zero. -/
+/-- Word count, including words of length zero. -/
 theorem one_block_words (K : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ C : ℝ, 0 < C ∧ ∀ j : ℕ, ∀ u : ℤ,
       ((exceptional j u K).card : ℝ) ≤ C * ((5/2:ℝ) * (5:ℝ)^δ)^j := by
@@ -101,7 +101,7 @@ theorem one_block_words (K : ℕ) {δ : ℝ} (hδ : 0 < δ) :
   refine (exceptional_le j u K (by positivity) (hf j)).trans ?_
   linarith only [mul_le_mul_of_nonneg_left (hb j) hC.le]
 
-/-- Theorem 1.3, the power count for every real cutoff X ≥ 2. -/
+/-- Power count for every real cutoff X ≥ 2. -/
 theorem one_block_counting {ε : ℝ} (hε : 0 < ε) : CountingBound (1-logb 5 2+ε) := by
   have h : (5:ℝ)/2 < (5:ℝ)^(1-logb 5 2+ε) := by
     rw [rpow_add (by norm_num),rpow_sub (by norm_num),rpow_one,

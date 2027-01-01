@@ -6,7 +6,7 @@ public import EvenPowerDigits.Dimension.Counting
 
 
 /-! A dense graph contains a large set of vertices in one neighbourhood
-with many short walks between any two of them (Lemma 5.4). -/
+with many short walks between any two of them. -/
 
 namespace EvenPowerDigits.Dim
 
@@ -145,7 +145,7 @@ private theorem four_step (hs : ∀ x y, R x y → R y x)
   exact mem_filter.mpr ⟨mem_filter.mpr ⟨mem_product.mpr ⟨hp,hq⟩,
     by rw [he,hf]; abel⟩,by rw [he]; abel⟩
 
-/-- Lemma 5.4, including the neighbourhood restriction on the selected set. -/
+/-- The selected set lies in a single neighbourhood. -/
 theorem neighborhood (hH : H.Nonempty)
     (hs : ∀ x y, R x y → R y x) (hβ : 0 < β)
     (he : β * H.card^2 ≤ ∑ u ∈ H, ((nbr H R u).card:ℝ))

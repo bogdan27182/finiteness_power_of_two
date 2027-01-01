@@ -1,6 +1,5 @@
 /*
  * Independent tree search for powers of 2 with all decimal digits in {0,1,2,3,4}.
- * The original implementation was generated with Gemini independently of bounded.c.
  *
  * Mathematical basis:
  *   For m >= j >= 1, digit (j-1) (0-indexed from units digit) of 2^m is <= 4 iff
@@ -211,7 +210,7 @@ typedef struct {
 static void extend_single(uint64_t m, int j, uint64_t y, Stats *st) {
     uint64_t dm = num_digits_2m(m);
     if ((uint64_t)j >= dm && m >= (uint64_t)j) {
-        /* All dm digits of 2^m are <= 4! */
+        /* All dm digits of 2^m are at most four. */
         if (st->n_sol < 64)
             st->solutions[st->n_sol++] = m;
     }

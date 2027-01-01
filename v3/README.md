@@ -5,15 +5,7 @@ for which $2^n$ has at most $K$ odd decimal digits by $O_K(X^{0.504513})$.
 Theorem 1.2 and Corollary 3.3 concern exponents in arithmetic
 progressions. In both results the exceptional steps may include one.
 
-## Proof materials
-
-| Directory | Contents |
-| --- | --- |
-| [verification/](verification/README.md) | C programs, coefficient table, saved reports and reproduction commands |
-| [palomar/](palomar/README.md) | Lean 4.37.1 project with the two statements in Appendix F |
-| [lean/](lean/README.md) | Earlier Lean 4.33.1 development, including the grid reduction for Theorem 1.2 |
-
-## Evidence for each result
+## Numerical results and Lean proofs
 
 | Result | Where to check the bound | Lean statement and assumptions |
 | --- | --- | --- |
@@ -22,8 +14,7 @@ progressions. In both results the exceptional steps may include one.
 | Corollary 3.3, $0.497853$ for most steps | The second-moment argument in Section 3 | [`DecimalPowers.most_steps`](palomar/Solution.lean) has no numerical hypotheses. |
 
 The angular report covers 25,600 cells on the half-circle. Reflection
-gives the 51,200 cells on the full circle in the Lean statement. The
-reported numerical bounds are separate from the formal proof.
+gives the 51,200 cells on the full circle in the Lean statement.
 
 ## Numerical checks
 
@@ -32,16 +23,12 @@ recomputes the small comparisons and checks thresholds in the saved
 reports for the large calculations. The [verification guide](verification/README.md)
 gives the commands to rerun those calculations.
 
-## Lean statements in Appendix F
+## Appendix F (Lean 4.37.1)
 
-The [challenge](palomar/Challenge.lean) states all hypotheses.
-The [solution](palomar/Solution.lean) proves both declarations.
-
-The individual proof uses the third moment and the decimal alias bound for
-the five-place weights, the six-place slope bounds and three correlations.
-The analytic hypotheses include estimates at unbounded lengths. The C
-programs supply finite comparisons. The paper gives the error analysis and
-the arguments extending these comparisons to all lengths.
+The [Lean guide](palomar/README.md) lists the estimates in `NumericalInputs`
+and the reports for each one. The C programs check finite comparisons.
+The paper gives the error analysis and the arguments extending these
+comparisons to all lengths.
 
 To check the two statements on Linux with Git, Elan, Bash and Bubblewrap,
 run the following command from the repository root.
@@ -50,10 +37,11 @@ run the following command from the repository root.
 bash v3/palomar/verify.sh cache
 ```
 
-This runs Lean's Comparator and the independent con-ron kernel.
-Both accepted the statements in the project preserved here.
+The script compares the statements in [Challenge.lean](palomar/Challenge.lean)
+with the proofs in [Solution.lean](palomar/Solution.lean) using Comparator
+and the independent con-ron kernel.
 
-## Additional Lean proofs
+## Finite grid estimates (Lean 4.33.1)
 
 The [Lean 4.33.1 project](lean/README.md) includes the grid reduction
 for Theorem 1.2. It also contains an alternative deduction of

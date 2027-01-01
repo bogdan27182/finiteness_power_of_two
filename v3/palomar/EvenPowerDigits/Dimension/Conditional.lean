@@ -24,7 +24,7 @@ theorem split_mass (n t u : ℕ) (h : u ≤ S.e*(n+t)) (x : Level S.p u) :
   rw [← S.prefix_eq h,prefixMass,hits,words,language_sum S.base_pos,
     ← sum_div,div_div,pow_add,mul_comm ((S.D.card:ℝ)^t)]
 
-/-- Lemma 5.3(a) on every cyclic quotient, a mixture over the prefixes. -/
+/-- The mass on a cyclic quotient is a mixture over prefixes. -/
 theorem mass_convolution (n t : ℕ) (x : Level S.p t) :
     S.mass t x =
       (∑ w ∈ S.words n, ∑ y : Level S.p t,
@@ -88,7 +88,7 @@ theorem deep_bound (n t : ℕ) (x : Level S.p (S.e*n+t)) :
   exact div_le_div_of_nonneg_right (sum_le_sum fun w _ => S.one_prefix_bound n t w x)
     (by positivity)
 
-/-- Lemma 5.3(c) for nested residue classes. -/
+/-- Relative mass bound for nested residue classes. -/
 theorem relative_bound (h : t ≤ u) (x : Level S.p u) :
     S.mass u x ≤ S.mass t (proj t x) * S.maxMass (u - S.e * (t ⌈/⌉ S.e)) := by
   let k := t ⌈/⌉ S.e
@@ -125,7 +125,7 @@ theorem separatedDepth_lt : S.base < S.p^S.separatedDepth := by
   rw [Real.rpow_natCast] at this
   exact_mod_cast this
 
-/-- Lemma 5.3(d), including the empty word. -/
+/-- Separation of words at a fixed depth, including the empty word. -/
 theorem separated (n : ℕ) :
     Set.InjOn (fun w : ℕ => (w : Level S.p (S.separatedDepth*n))) ↑(S.words n) := by
   have ht (w) (hw : w ∈ S.words n) : w < S.p^(S.separatedDepth*n) := by

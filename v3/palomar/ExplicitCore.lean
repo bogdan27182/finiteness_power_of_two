@@ -3,7 +3,7 @@ module
 
 
 @[expose] public section
-/-! Exact integer calculations for Section 6 and the last part of the appendix.
+/-! Exact integer calculations for the explicit bounds.
 The certificates are generated in memory. All comparisons use unbounded naturals. -/
 
 namespace EvenPowerDigits.Explicit

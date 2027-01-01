@@ -1,6 +1,4 @@
-/* gcc -O3 -march=native -ffp-contract=off -fopenmp certify_sparse.c -lmpfr -lgmp -lm -o certify_sparse
-   ./certify_sparse coeffs.txt grid_bits renewal_depth [certificate.txt]
-   The checker first repairs local deficits, then rechecks the resulting
+/* The checker first repairs local deficits, then rechecks the resulting
    coefficients independently. The final uniform correction is positive.
    The floating point guards for this checker are explained in Appendix C. */
 #include <assert.h>

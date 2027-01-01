@@ -99,7 +99,7 @@ theorem fiber_le_tested (l : ℕ) (τ : ℤ) :
     change (10*X+a)/10 = X
     omega
 
-/-- Equation (4) with explicit constants uniform in the integer shift. -/
+/-- Upper and lower bounds uniform in the integer shift. -/
 theorem period_bounds_of_check {v : ℕ → ℕ}
     (hc : Certificate.allRows (Certificate.test v 524288 314573 2499988 2500012 1000000)
       20 0 = true) (l : ℕ) (τ : ℤ) :

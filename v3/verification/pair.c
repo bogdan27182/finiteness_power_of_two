@@ -1,5 +1,4 @@
-/* Cubic Bernstein certificate for the second moment of Phi.
-   gcc -O3 -march=native -mprefer-vector-width=512 -ffp-contract=off -fopenmp -Wall -Wextra pair.c -lmpfr -lgmp -lm -o pair */
+/* Cubic Bernstein certificate for the second moment of Phi. */
 #include <assert.h>
 #include <fenv.h>
 #include <immintrin.h>

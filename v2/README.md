@@ -8,7 +8,7 @@ $2^n$ has at most $K$ odd decimal digits is $O_K(X^{0.55635})$.
 For $1 \le n \le 10^{21}+1$, the power $2^n$ has only even digits exactly when
 $n=1,2,3,6,11$. Finiteness without a restriction on the exponent remains open.
 
-## What to check
+## Proofs and numerical results
 
 | Result | Lean proof | Numerical calculation |
 | --- | --- | --- |
@@ -27,8 +27,8 @@ results separately. See the [proof map](lean/PROOF_MAP.md) and
 
 ## Quick checks
 
-Run commands from the repository root. Python 3.9 or later and the standard
-library suffice for the following checks.
+Run all commands in this guide from `v2/`. The quick checks use GNU Make
+and Python 3.9 or later with the standard library.
 
 ```sh
 make check
@@ -37,8 +37,9 @@ python3 certificates/transfer_bounds.py --small
 
 The first command compares the saved runs, prints the counts in Tables 1
 and 2, counts admissible words through length 12, verifies the four
-displayed endings and checks the rational bounds in Section 6. The second regenerates the short certificate for the
-exponent $0.55851$. Neither command runs an exponent search.
+displayed endings and checks the rational bounds in Section 6. The second
+regenerates the short certificate for the exponent $0.55851$. Neither
+command runs an exponent search.
 
 ## Lean 4
 

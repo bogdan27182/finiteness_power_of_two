@@ -150,7 +150,7 @@ theorem cost_ge (hα : 0 < α) (ha : α ≤ 1) (r : ℕ) : 1 ≤ cost α r := by
   have hx : 1 ≤ 4/α := (one_le_div hα).mpr (by linarith)
   exact one_le_mul_of_one_le_of_one_le (by norm_num) (one_le_pow₀ (one_le_pow₀ hx))
 
-/-- Lemma 5.5. We take T at least one with T^r ≥ |A|/|B|, so T = L^(1/r)
+/-- We take T at least one with T^r ≥ |A|/|B|, so T = L^(1/r)
 is allowed. The explicit cost is the same for the size and growth tests. -/
 theorem small_sumsets (hA : A.Nonempty) (hB : B.Nonempty)
     (hα : 0 < α) (ha : α ≤ 1)

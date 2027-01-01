@@ -13,8 +13,7 @@ noncomputable section
 open Finset Real
 open scoped Pointwise Classical
 
-/-! Proof with the precise shift bijection and the cutoff
-⌊log₅ X⌋ + 2 from Section 5. -/
+/-! One-block bound using the shift bijection and the cutoff ⌊log₅ X⌋ + 2. -/
 
 theorem largest_uniform {r : ℝ} (hr : 5/2 < r) :
     ∃ C : ℝ, 0 < C ∧ ∀ j, Dim.five.M j ≤ C * r^j := by

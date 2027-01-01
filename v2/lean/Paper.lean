@@ -31,7 +31,7 @@ import EvenPowerDigits.Tables.Initial
 import EvenPowerDigits.TwoAdic.Iterations
 
 /-!
-# Counting powers of two with few odd decimal digits, draft v8
+# Counting powers of two with few odd decimal digits
 
 Theorems 1.1–1.4 and the bound and finiteness in Theorem 1.5.
 For the finite classifications the inputs are explicit hypotheses.
@@ -51,7 +51,7 @@ theorem counting (K : ℕ) :
         ≤ C * X^(0.55635:ℝ) :=
   counting_of_bound Statements.full.2.2 K
 
-/-- Theorem 1.2. See Statements.Blocks for the definitions in terms of J. -/
+/-- Theorem 1.2. Two-block bounds. -/
 theorem two_blocks :
     α < 0.55635 ∧
     ∃ C D : ℝ, 0 < C ∧ 0 < D ∧ ∃ J₀ : ℕ, 1 ≤ J₀ ∧ ∀ J ≥ J₀, ∀ τ : ℤ,
