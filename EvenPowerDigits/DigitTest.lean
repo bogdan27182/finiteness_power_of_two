@@ -5,7 +5,7 @@ public import EvenPowerDigits.Progressions
 @[expose] public section
 
 
-/-! The three-digit arcs and the majorant for the second block, Section 4. -/
+/-! Three-digit arcs and the majorant for the second block. -/
 
 namespace EvenPowerDigits
 

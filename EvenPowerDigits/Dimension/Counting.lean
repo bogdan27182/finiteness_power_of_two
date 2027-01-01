@@ -5,7 +5,7 @@ public import Mathlib.Tactic
 @[expose] public section
 
 
-/-! Elementary counting inequalities for the finite groups in Section 5. -/
+/-! Elementary counting inequalities for finite groups. -/
 
 namespace EvenPowerDigits.Dim
 

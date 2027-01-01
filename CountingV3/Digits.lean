@@ -12,8 +12,6 @@ noncomputable section
 open Finset EvenPowerDigits EvenPowerDigits.Statements
 open scoped Classical
 
--- The digit-count lemma from v2 Statements/Decimal, included locally to
--- avoid importing the unrelated v2 two-block and effective certificates.
 /-- Relate the zero-padded digit definition to the ordinary, unpadded
 decimal expansion. This works for any test that rejects a padding zero. -/
 theorem count_positions (p : ℕ → Bool) (hp : p 0 = false) (x : ℕ) :

@@ -1,25 +1,25 @@
 version: v0.4
 project:
-  name: Counting powers of two with few odd decimal digits
+  name: Improved bounds for powers of two with few odd decimal digits
   description: >-
-    For each fixed nonnegative integer K, all but o(X) positive steps a up
-    to X coprime to five have the following property. Uniformly in the
-    integer translation b and the natural multiplier m coprime to five,
-    at most O_K(X^0.497853) indices j between 1 and X have b+a*j positive
-    and m times 2^(b+a*j) with at most K odd decimal digits. This result
-    is unconditional. A second theorem proves the bound O_K(X^0.504513)
-    for the number of positive n up to X with at most K odd digits in 2^n,
-    conditional on explicit analytic bounds on shifted digit sums, Fourier
-    weights, slope classes and three correlations. Those hypotheses include
-    estimates at unbounded lengths. The external numerical comparisons
-    and their propagation to those hypotheses are outside the Lean proof.
-    Neither theorem establishes finiteness.
+    Fix a nonnegative integer K. For all but o(X) positive steps a up to X
+    coprime to five, at most O_K(X^0.497853) indices j between 1 and X
+    have b+aj positive and m times 2^(b+aj) with at most K odd decimal
+    digits. The same exceptional set works for every integer b and every
+    positive integer m coprime to five. This theorem is unconditional.
+    The exceptional set may contain step one. For the original counting
+    problem, Lean derives the bound O_K(X^0.504513) for the number of
+    positive integers n up to X for which 2^n has at most K odd decimal
+    digits, assuming explicit bounds on shifted digit sums, Fourier
+    weights, slope classes and three correlations. The finite computations
+    and the arguments extending them to all lengths are outside Lean.
+    Finiteness for K = 0 remains open.
   authors: ["Bogdan Dumitru"]
   responsible_maintainers: ["Bogdan Dumitru"]
   license: null  # Pending the author's license selection.
 classification:
   arxiv: [math.NT]
-  msc2020: ["11A63"]
+  msc2020: ["11A63", "11L07"]
 automation:
   methods:
     - method: agent
@@ -40,16 +40,18 @@ review:
     No independent review of these two formal statements against the
     final manuscript is claimed. Kernel checks address their formal validity.
 sources:
-  - title: Counting powers of two with few odd decimal digits (version 3 manuscript)
+  - title: Improved bounds for powers of two with few odd decimal digits
     type: paper
     authors: ["Bogdan Dumitru"]
     relationship: formalizes
     note: >-
-      Unpublished revision. Corollary 3.3 and the deduction of Theorem 1.1
-      conditional on the estimates from Sections 5 and 6. The analytic
-      inputs are grouped as described in README.md. The computational
-      supplement is v3/verification at f7b9662b53c0f50f90deddb691de022f4dad1528.
-  - title: Counting powers of two with few odd decimal digits (version 2)
+      Appendix F identifies the two declarations. DecimalPowers.most_steps
+      proves Corollary 3.3. DecimalPowers.individual proves Theorem 1.1
+      assuming CountingV3.Projected.NumericalInputs. The estimates in
+      Appendices B–E and the sharper exponent 0.492762 for most steps in
+      Theorem 1.2 are outside this comparison. The computational supplement
+      is in v3/verification at b25c07287702c5e122e103abcebed8b5572df7d4.
+  - title: Counting powers of two with few odd decimal digits
     type: paper
     authors: ["Bogdan Dumitru"]
     relationship: adapts

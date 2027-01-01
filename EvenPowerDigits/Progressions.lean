@@ -6,7 +6,7 @@ public import EvenPowerDigits.Period
 @[expose] public section
 
 
-/-! The last summation in Theorem 1.2. The class estimate is stated without
+/-! Summation over residue classes. The class estimate is stated without
 division so that it applies to empty classes as well. -/
 
 namespace EvenPowerDigits
@@ -39,7 +39,7 @@ theorem both_subset (height : ℕ → ℕ) (l : ℕ) (τ : ℤ) (a : ℕ) :
   obtain ⟨hw,hd⟩ := mem_filter.mp hm
   exact mem_filter.mpr ⟨mem_filter.mpr ⟨hw, fun i hi => hd i (mem_union_left _ hi)⟩, ha⟩
 
-/-- The uniform class saving in Theorem 1.2, with no counting conclusion built in. -/
+/-- Uniform saving within each residue class. -/
 def ClassSaving (height : ℕ → ℕ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ᶠ l : ℕ in atTop, ∀ τ : ℤ, ∀ a < classModulus l,
     (2.007:ℝ)^(height (l+1)) * (bothClass height l τ a).card ≤

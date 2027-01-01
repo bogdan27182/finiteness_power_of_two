@@ -13,7 +13,8 @@ theorem carry (x i : ℕ) : digit (2*x) (i+1) % 2 = digit x i / 5 := by
   simp only [digit, hd, Nat.mul_div_mul_left _ _ (by decide : 0 < 2), ← Nat.div_div_eq_div_mul]
   omega
 
-/-- Lemma 1, using zero-padded decimal digits (including the top carry). -/
+/-- Doubling gives only even digits precisely when every original digit is at most four.
+Zero padding includes the top carry. -/
 theorem doubling (x : ℕ) : (∀ i, digit (2*x) i % 2 = 0) ↔ (∀ i, digit x i ≤ 4) := by
   constructor
   · intro h i
@@ -39,7 +40,8 @@ private theorem order_two (s : ℕ) : orderOf (2 : ZMod (5^(s+1))) = 4*5^s := by
   rw [orderOf_pow_of_dvd (by decide) hd] at h16
   omega
 
-/-- Lemma 2, both directions, for j=s+1 (including exponents equal to j). -/
+/-- Equality of the last s+1 digits is equivalent to congruence of the exponents
+modulo the period, starting at exponent s+1. -/
 theorem endings (s m n : ℕ) (hm : s+1 ≤ m) (hn : s+1 ≤ n) :
     2^m % 10^(s+1) = 2^n % 10^(s+1) ↔ m ≡ n [MOD 4*5^s] := by
   change 2^m ≡ 2^n [MOD 10^(s+1)] ↔ _
@@ -148,7 +150,7 @@ private theorem fiveDigits (k : ℕ) (y : ℤ) :
   norm_num only at h1 h2 h3 h4 ⊢
   simp only [h1,h2,h3,h4]; dsimp [n] at *; linarith
 
-/-- Lemma 5, appending the high digit, in an integral form without halves. -/
+/-- Integer recurrence for appending the high digit. -/
 theorem lift_count (k : ℕ) (u : ℤ) : 2*f (k+1) u = 5*f k u + D k u := by
   let E := fun x : ℤ => hit (2^(k+1)) (x-u)
   let O := fun x : ℤ => hit (2^(k+1)) (x-u-2^k)
@@ -194,7 +196,7 @@ theorem strip (k : ℕ) (x v a u : ℤ) (hv : 2^(k+1) ∣ 10*v+a-u) :
       simp only [hit, show (2:ℤ)^(k+1)=2*2^k by rw [pow_succ'],
         show 10*(x-v)=2*(5*(x-v)) by ring, mul_dvd_mul_iff_left (by decide : (2:ℤ)≠0), iff5]
 
-/-- Lemma 5, stripping the units digit. The parity-compatible terms use the
+/-- Strip the units digit. The parity-compatible terms use the
     finite-quotient representative of the 2-adic parent at the needed precision. -/
 theorem difference_transfer (k : ℕ) (u : ℤ) :
     D (k+1) u = ∑ a : Fin 5, if 2 ∣ u-(a:ℤ) then D k (parent k u a) else 0 := by

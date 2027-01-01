@@ -5,7 +5,7 @@ public import EvenPowerDigits.Explicit.Rates
 @[expose] public section
 
 
-/-! The logarithm remainder used at the end of the appendix. -/
+/-! Remainder bound for the logarithm series. -/
 
 namespace EvenPowerDigits.Explicit
 

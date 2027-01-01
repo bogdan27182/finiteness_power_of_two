@@ -4,8 +4,7 @@ module
 
 @[expose] public section
 /-!
-Efficient finite tests for Section 8. This file only uses Lean's natural
-numbers. The soundness proof is in EvenPowerDigits/Search/Bounded.lean.
+Finite tests for admissible endings using natural number arithmetic.
 
 An index i represents m = 80 + i + 4·5^8 t. The search first tests nine
 digits, then visits the compatible lifts up to depth 19. At that depth

@@ -5,8 +5,7 @@ public import EvenPowerDigits.Counting
 @[expose] public section
 
 
-/-! The two choices of second block from Theorem 1.2 and Remark 4.4.
-Only the upper estimate for the shifted sets is needed for Theorem 1.1. -/
+/-! Upper estimates for shifted sets with two choices of the second block. -/
 
 namespace EvenPowerDigits
 
@@ -34,7 +33,7 @@ theorem blocks_size (height : ℕ → ℕ) (l : ℕ) :
     · exact mem_range.mpr (mem_Ico.mp hi).2
   exact (card_le_card hs).trans (by rw [card_range]; unfold topIndex; omega)
 
-/-- The upper estimate just before substituting the value of h in Section 4. -/
+/-- Upper estimate with the height of the second block left as a parameter. -/
 def BlockEstimate (height : ℕ → ℕ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ᶠ l : ℕ in atTop, ∀ τ : ℤ,
     ((tested l (blocks height l) τ).card : ℝ) ≤

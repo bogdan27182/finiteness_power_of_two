@@ -8,7 +8,7 @@ public import Mathlib.Algebra.Order.Floor.Div
 @[expose] public section
 
 
-/-! The period and ceiling formulations of Section 2, including real cutoffs. -/
+/-! Period and ceiling bounds for integer and real cutoffs. -/
 
 namespace EvenPowerDigits
 
@@ -53,7 +53,7 @@ theorem reduction_nat {j : ℕ} (hj : 1 ≤ j) (K N : ℕ) :
   rw [← powerCount_succ,ceil_period _ _ (by unfold period;positivity)]
   exact one_block_count s K N
 
-/-- Lemma 2.2, with the displayed ceiling for an arbitrary real cutoff N. -/
+/-- Ceiling bound for an arbitrary real cutoff N. -/
 theorem reduction {j : ℕ} (hj : 1 ≤ j) (K : ℕ) {N : ℝ} (hN : 0 ≤ N) :
     ((range (⌊N⌋₊+1)).filter fun m => (largePositions (2^m)).ncard ≤ K).card ≤
       j + (admissibleWords j K).card * ⌈(N+1) / period j⌉₊ := by
