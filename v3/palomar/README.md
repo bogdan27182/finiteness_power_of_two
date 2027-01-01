@@ -1,7 +1,5 @@
 # Counting powers of two with few odd decimal digits
 
-Bogdan Dumitru
-
 [Challenge.lean](Challenge.lean) states the two results in Appendix F.
 [Solution.lean](Solution.lean) proves them under the hypotheses below.
 

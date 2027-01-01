@@ -1,7 +1,5 @@
 # Counting powers of two with few odd decimal digits
 
-Bogdan Dumitru
-
 For every fixed $K \ge 0$, the number of exponents $1 \le n \le X$ for which
 $2^n$ has at most $K$ odd decimal digits is $O_K(X^{0.55635})$.
 

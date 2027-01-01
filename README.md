@@ -1,7 +1,5 @@
 # Counting powers of two with few odd decimal digits
 
-Bogdan Dumitru
-
 For a fixed integer $K \ge 0$, let $S_K(X)$ count the positive integers
 $n \le X$ for which $2^n$ has at most $K$ odd decimal digits.
 When $K=0$ every digit must be even. Whether there are finitely many
